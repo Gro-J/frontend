@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+ STEP 7-9. 파일 첨부 · 숨은 값 · 버튼 종류
+==============================================================
+ 📍 학습 순서 : 1-1 → 2-1 ~ 2-9 → 3-1 ~ 3-4 → 4-1 ~ 4-3 → 5-1 ~ 5-9 → 6-1 ~ 6-10 → 7-1 ~ 7-10
+               (지금 : 7-9  ·  45 / 46)
+               ◀ 이전 : 7-8 입력 검사 required · minlength · pattern
+               ▶ 다음 : 7-10 종합 실습 : 카페 예약 폼
+ 🎯 학습 목표 : 파일 첨부(file)와 숨은 값(hidden)을 다루고, submit · reset · button 세 가지 버튼의 차이를 안다.
+ 🆕 새로 배우는 것 : type="file", accept · multiple, enctype, type="hidden", submit · reset · button
+ ▶ 실행 방법 : 이 파일을 브라우저로 열기 (탐색기에서 더블클릭)
+               → 코드를 고친 뒤 저장(Ctrl+S)하고 브라우저 새로고침(F5)
+ 📖 교안 : 교안.html 의 'STEP 7' 탭
+==============================================================
+-->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>폼 다루기 9</title>
+    <style>
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>리뷰 남기기</h1>
+    <!-- 파일을 보낼 때 필요한 두 가지
+         method="post"                 : 파일은 주소에 붙일 수 없으므로 POST
+         enctype="multipart/form-data" : 파일을 여러 조각으로 나눠 담는 전송 방식 -->
+    <form action="result.html" method="post" enctype="multipart/form-data">
+      <!-- hidden : 화면에는 안 보이지만 함께 전송되는 값 -->
+      <input type="hidden" name="event" value="winter-review" />
+
+      <label for="title">한 줄 리뷰</label>
+      <input type="text" id="title" name="title" />
+
+      <!-- file : 파일 선택
+           accept="image/*" : 이미지 파일만 고를 수 있게
+           multiple         : 여러 개 선택 가능 -->
+      <label for="photos">사진 첨부 (여러 장 가능)</label>
+      <input type="file" id="photos" name="photos" accept="image/*" multiple />
+
+      <p>
+        <!-- submit : 폼 제출 -->
+        <button type="submit">등록</button>
+        <!-- reset : 입력한 내용을 처음 상태로 되돌림 -->
+        <button type="reset">다시 쓰기</button>
+        <!-- button : 아무 일도 하지 않음 (나중에 JavaScript 로 동작 연결, HTML 2-7 복습) -->
+        <button type="button">미리보기</button>
+      </p>
+    </form>
+  </body>
+<!--
+==============================================================
+ ✏️ 스스로 해보기
+   [과제 1] 사진 첨부를 눌러 이미지가 아닌 파일(예: .txt)이 보이는지 확인해 보세요.
+   [과제 2] 글과 파일을 넣고 '다시 쓰기' 를 눌러 보세요.
+   [과제 3] 개발자 도구 Elements 에서 hidden 입력을 찾아보세요. 화면에는 보이나요?
+   [과제 4] accept 를 ".pdf" 로 바꿔 PDF 만 고를 수 있게 해 보세요.
+==============================================================
+-->
+</html>
