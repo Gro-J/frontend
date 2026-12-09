@@ -11,7 +11,35 @@
     <!-- 한글이 깨지지 않도록 UTF-8 (HTML 1-1 복습) -->
     <meta charset="UTF-8" />
     <title>표 만들기 8</title>
-    
+    <style>
+      table,
+      th,
+      td{
+        border : 1px solid #000000;
+      }
+      table {
+        border-collapse : collapse;
+      }
+      th, td {
+        padding : 8px 10px;
+      }
+      thead th {
+        background-color : #3ec54b;
+        color : #fff;
+      }
+      tbody tr:nth-child(even) {
+        background-color : #d0f4d0;
+      }
+      tbody tr:hover {
+        background-color : #a0e0a0;
+      }
+      .num {
+        text-align : center;
+      }
+      tfoot {
+        font-weight : bold;
+      }
+    </style>
   </head>
   <body>
     <table>
