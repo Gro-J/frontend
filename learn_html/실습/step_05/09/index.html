@@ -20,11 +20,40 @@
     <meta charset="UTF-8" />
     <title>표 만들기 9 - 주간 시간표</title>
     <style>
-     
+      table {
+      border-collapse : collapse;
+      }
+      table, th, td {
+        border : 1px solid #000000;
+      }
+      th, td {
+        padding : 8px 10px;
+      }
+      thead th {
+        background-color :#00aeff;
+        color : #fff;
+      }
+      .lunch {
+        background-color : #a4dcff;
+        color : #003cff;
+        text-align : center;
+      }
+      tbody tr:nth-child() {
+        background-color : #d0f4ff;
+      }
+      .project {
+        background-color : #a4dcff;
+        color : #000;
+        text-align : center;
+      }
+      tbody th {
+        background-color : #a4dcff;
+        color : #000;
+      }
     </style>
   </head>
   <body>
-    <table>
+    <table border="'1">
       <caption>코딩 교실 주간 시간표</caption>
       <thead>
         <tr>
