@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+ STEP 7-3. 숫자 · 날짜 · 범위 · 색 입력
+==============================================================
+ 📍 학습 순서 : 1-1 → 2-1 ~ 2-9 → 3-1 ~ 3-4 → 4-1 ~ 4-3 → 5-1 ~ 5-9 → 6-1 ~ 6-10 → 7-1 ~ 7-10
+               (지금 : 7-3  ·  39 / 46)
+               ◀ 이전 : 7-2 글자 입력 종류 : text · email · password · tel · url
+               ▶ 다음 : 7-4 하나만 고르기 radio · 여러 개 고르기 checkbox
+ 🎯 학습 목표 : number · date · time · range · color 입력과 min · max · step · value 속성을 사용한다.
+ 🆕 새로 배우는 것 : type="number", type="date", type="time", type="range", type="color", min · max · step · value
+ ▶ 실행 방법 : 이 파일을 브라우저로 열기 (탐색기에서 더블클릭)
+               → 코드를 고친 뒤 저장(Ctrl+S)하고 브라우저 새로고침(F5)
+ 📖 교안 : 교안.html 의 'STEP 7' 탭
+==============================================================
+-->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>폼 다루기 3</title>
+    <style>
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>카페 예약</h1>
+    <form action="result.html" method="get">
+      <!-- number : 숫자 입력
+           min="1" max="8" : 1 ~ 8 명까지
+           value="2"       : 기본값 2 -->
+      <label for="people">인원</label>
+      <input type="number" id="people" name="people" min="1" max="8" value="2" />
+
+      <!-- date : 달력에서 날짜 선택 -->
+      <label for="day">날짜</label>
+      <input type="date" id="day" name="day" />
+
+      <!-- time : 시간 선택
+           step="1800" : 1800초 = 30분 간격 -->
+      <label for="at">시간</label>
+      <input type="time" id="at" name="at" min="09:00" max="21:00" step="1800" />
+
+      <!-- range : 슬라이더 (0 ~ 100, 10 간격) -->
+      <label for="sweet">당도 (0 ~ 100)</label>
+      <input type="range" id="sweet" name="sweet" min="0" max="100" step="10" value="50" />
+
+      <!-- color : 색 고르기 창 (값은 #ff8800 같은 색 코드) -->
+      <label for="cup">컵 색상</label>
+      <input type="color" id="cup" name="cup" value="#7c3aed" />
+
+      <p><button type="submit">예약하기</button></p>
+    </form>
+  </body>
+<!--
+==============================================================
+ ✏️ 스스로 해보기
+   [과제 1] 인원에 10 을 입력하고 제출해 보세요. 어떻게 되나요?
+   [과제 2] 날짜를 고르고 제출한 뒤, 주소창에 날짜가 어떤 형식으로 붙는지 확인해 보세요.
+   [과제 3] range 의 step 을 25 로 바꾸면 슬라이더가 어떻게 움직이나요?
+==============================================================
+-->
+</html>
