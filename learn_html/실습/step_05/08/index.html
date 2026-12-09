@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+ STEP 5-8. CSS 로 읽기 좋은 표 (줄무늬 · hover · 정렬)
+==============================================================
+ 
+
+-->
+<html lang="ko">
+  <head>
+    <!-- 한글이 깨지지 않도록 UTF-8 (HTML 1-1 복습) -->
+    <meta charset="UTF-8" />
+    <title>표 만들기 8</title>
+    
+  </head>
+  <body>
+    <table>
+      <caption>코린이 카페 주문 내역</caption>
+      <thead>
+        <tr>
+          <th>메뉴</th>
+          <th>수량</th>
+          <th>금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>아이스 아메리카노</td>
+          <!-- class="num" : 숫자 칸 → 오른쪽 정렬 -->
+          <td class="num">2</td>
+          <td class="num">9,000원</td>
+        </tr>
+        <tr>
+          <td>카페라떼</td>
+          <td class="num">1</td>
+          <td class="num">4,500원</td>
+        </tr>
+        <tr>
+          <td>치즈 케이크</td>
+          <td class="num">1</td>
+          <td class="num">5,500원</td>
+        </tr>
+        <tr>
+          <td>와플</td>
+          <td class="num">1</td>
+          <td class="num">4,000원</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">합계</th>
+          <td class="num">23,000원</td>
+        </tr>
+      </tfoot>
+    </table>
+  </body>
+<!--
+==============================================================
+ ✏️ 스스로 해보기
+   [과제 1] 줄무늬를 홀수 번째 행(odd)으로 바꿔 보세요.
+   [과제 2] tbody 를 빼고 tr:nth-child(even) 로만 쓰면 thead 나 tfoot 행에도 적용되는지 확인해 보세요.
+   [과제 3] 마우스를 올린 행의 글자를 굵게 만들어 보세요.
+   [과제 4] (도전) caption 을 표 아래로 옮겨 보세요. (힌트: caption-side)
+==============================================================
+-->
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+ STEP 7-7. 입력 묶기 fieldset · legend
+==============================================================
+ 📍 학습 순서 : 1-1 → 2-1 ~ 2-9 → 3-1 ~ 3-4 → 4-1 ~ 4-3 → 5-1 ~ 5-9 → 6-1 ~ 6-10 → 7-1 ~ 7-10
+               (지금 : 7-7  ·  43 / 46)
+               ◀ 이전 : 7-6 여러 줄 입력 textarea
+               ▶ 다음 : 7-8 입력 검사 required · minlength · pattern
+ 🎯 학습 목표 : fieldset 과 legend 로 관련 있는 입력들을 묶어 긴 폼을 읽기 쉽게 만든다.
+ 🆕 새로 배우는 것 : <fieldset>, <legend>
+ ▶ 실행 방법 : 이 파일을 브라우저로 열기 (탐색기에서 더블클릭)
+               → 코드를 고친 뒤 저장(Ctrl+S)하고 브라우저 새로고침(F5)
+ 📖 교안 : 교안.html 의 'STEP 7' 탭
+==============================================================
+-->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>폼 다루기 7</title>
+  </head>
+  <body>
+    <h1>주문서</h1>
+    <form action="result.html" method="get">
+      <!-- fieldset : 관련 입력 묶음 (1) 주문자 정보 -->
+      <fieldset>
+        <!-- legend : 묶음의 제목 -->
+        <legend>주문자 정보</legend>
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name" />
+        <label for="phone">전화번호</label>
+        <input type="tel" id="phone" name="phone" />
+      </fieldset>
+
+      <!-- (2) 받는 방법 : radio 그룹을 fieldset 으로 묶으면
+               legend 가 '질문' 역할을 합니다 -->
+      <fieldset>
+        <legend>받는 방법</legend>
+        <input type="radio" id="pickup" name="how" value="pickup" checked />
+        <label for="pickup">매장 픽업</label>
+        <input type="radio" id="delivery" name="how" value="delivery" />
+        <label for="delivery">배달</label>
+      </fieldset>
+
+      <p><button type="submit">주문하기</button></p>
+    </form>
+  </body>
+<!--
+==============================================================
+ ✏️ 스스로 해보기
+   [과제 1] '결제 방법 (카드 / 현금)' fieldset 을 하나 더 만들어 보세요.
+   [과제 2] fieldset 에 disabled 속성을 넣으면 어떻게 되나요?
+==============================================================
+-->
+</html>
