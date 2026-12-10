@@ -7,7 +7,11 @@
         완성 후 index.html 을 브라우저로 열어 교안의 '실행 결과 미리보기' 와 같은지 비교하세요.
    ============================================================== */
 /* my-class1 을 가진 요소 → 글자 빨간색 */
-/* ✏️ 코드 3줄 */
+.my-class1 {
+  color: red;
+}
 /* my-class2 를 가진 요소 → 배경색 cadetblue (청회색)
    paragraph 1 은 두 class 를 모두 가져서 두 규칙이 합쳐집니다 */
-/* ✏️ 코드 3줄 */
+.my-class2 {
+  background-color: cadetblue;
+}
