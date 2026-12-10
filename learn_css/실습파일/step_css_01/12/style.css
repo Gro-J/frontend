@@ -9,4 +9,6 @@
 /* 선택자 사이의 공백 = '안에 있는' (후손)
    div 안에 있는 모든 p 를 선택 → child 1, child 2, grandchild (원본 주석) */
 /* div 후손 요소 중 p 요소 */
-/* ✏️ 코드 3줄 */
+div p {
+  color: red;
+}
