@@ -1,0 +1,214 @@
+
+        /* =========================================
+           0. 공통 값(변수) — 색과 여백을 한곳에서 관리
+           ========================================= */
+        :root {
+            --line: #C8C8C8;        /* 구분선 */
+            --text: #181818;        /* 기본 글자 */
+            --text-sub: #383838;    /* 보조 글자 */
+            --text-muted: #6C6C6C;  /* 흐린 글자 */
+            --input-line: #CCCCCC;  /* 입력창 테두리 */
+            --focus: rgba(82, 168, 236, 0.8);
+            --gap: 20px;            /* 본문 기본 여백 */
+        }
+
+        /* =========================================
+           1. 초기화
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;   /* width/height에 padding·border 포함 */
+        }
+        body, input, button {
+            font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
+        }
+        a  { text-decoration: none; color: inherit; }
+        li { list-style: none; }
+        img { display: block; max-width: 100%; }
+
+        /* =========================================
+           2. 기본 클래스
+           ========================================= */
+        .pull-left  { float: left; }
+        .pull-right { float: right; }
+
+        /* =========================================
+           3. 페이지 틀
+           ========================================= */
+        body {
+            width: 960px;
+            margin: 0 auto;
+            background: #E6E6E6;
+            color: var(--text);
+        }
+        #page-wrapper {
+            margin: 40px 0;
+            padding: 10px 20px;          /* 안쪽 너비 = 960 - 40 = 920px */
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 6px rgba(100, 100, 100, 0.3);
+        }
+
+        /* =========================================
+           4. 헤더
+           ========================================= */
+        #main-header { padding: 40px 50px; }
+        .master-title {
+            font-size: 30px;
+        }
+        .master-description {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-sub);
+        }
+
+        /* =========================================
+           5. 내비게이션 + 풀다운 메뉴
+           ========================================= */
+        #main-navigation {
+            height: 42px;                /* 내용 40px + 위아래 선 1px씩 */
+            margin-bottom: var(--gap);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        /* 바깥 메뉴(부모) */
+        .outer-menu-item {
+            float: left;
+            position: relative;          /* 자식 .inner-menu의 기준점 */
+        }
+        .outer-menu-item:hover {
+            background: black;
+            color: white;
+        }
+        .menu-title {
+            display: block;
+            height: 40px;
+            line-height: 40px;
+            padding: 0 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* 안쪽 메뉴(자식) — 평소엔 숨김 */
+        .inner-menu {
+            display: none;
+            position: absolute;
+            top: 100%;                   /* 부모 바로 아래 */
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            text-align: center;
+        }
+        /* 부모에 마우스를 올리면 자식 표시 */
+        .outer-menu-item:hover > .inner-menu {
+            display: block;
+        }
+        .inner-menu-item > a {
+            display: block;
+            padding: 5px 10px;
+            color: black;
+        }
+        .inner-menu-item > a:hover {
+            background: black;
+            color: white;
+        }
+
+        /* =========================================
+           6. 검색창
+           ========================================= */
+        .search-bar {
+            display: flex;               /* 입력창 + 버튼 나란히 */
+            padding: 7px 0;
+        }
+        .input-search,
+        .input-search-submit {
+            height: 26px;                /* 둘 다 같은 높이(border-box) */
+            border: 1px solid var(--input-line);
+            font-size: 12px;
+        }
+        .input-search {
+            width: 120px;
+            padding-left: 10px;
+            border-radius: 15px 0 0 15px;
+            background: #FFFFFF;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+            color: #555555;
+        }
+        .input-search:focus {
+            position: relative;
+            z-index: 1;                  /* 버튼보다 위 → 파란 테두리 다 보임 */
+            border-color: var(--focus);
+            outline: 0;
+        }
+        .input-search-submit {
+            width: 50px;
+            margin-left: -1px;           /* 테두리 1px 겹치기 */
+            border-radius: 0 15px 15px 0;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           7. 본문 영역 (본문 710px + 간격 10px + 사이드 200px = 920px)
+           ========================================= */
+        #content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;     /* 위쪽 줄 맞춤 */
+        }
+        #main-section { width: 710px; }
+        #main-aside   { width: 200px; }
+
+        /* 글(article) */
+        article {
+            padding: 0 10px var(--gap);
+            border-bottom: 1px solid var(--line);
+        }
+        .article-header { padding: var(--gap) 0; }
+        .article-title {
+            padding-bottom: 10px;
+            font-size: 25px;
+            font-weight: 500;
+        }
+        .article-date { font-size: 13px; }
+        .article-body {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .article-body img { margin-bottom: 15px; }
+        .article-body p + p { margin-top: 15px; }
+
+        /* 사이드 메뉴 */
+        #main-aside {
+            padding: var(--gap) 10px 0 15px;   /* 위 20px = 글 제목과 같은 높이 */
+            border-left: 1px solid var(--line);
+        }
+        .aside-list { padding-bottom: 30px; }
+        .aside-list > h3 {
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .aside-list li a {
+            display: block;
+            padding: 4px 0 4px 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .aside-list li a:hover { color: black; }
+
+        /* =========================================
+           8. 푸터
+           ========================================= */
+        #main-footer {
+            padding: var(--gap) 0 10px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+  
