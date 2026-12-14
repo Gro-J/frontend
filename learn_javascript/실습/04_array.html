@@ -20,24 +20,35 @@
     -->
     <script>
         // TODO 1 : 배열 cart = ['키보드', '마우스', '모니터'] 를 만들고 출력
-
+        let cart = ['키보드', '마우스', '모니터'];
+        console.log('장바구니 : ' + cart.join(','));
         // TODO 2 : 첫 번째 상품 출력   💡 인덱스는 0 부터
+        console.log('첫 상품 : ' + cart[0]);
 
         // TODO 3 : 두 번째 상품을 '무선 마우스' 로 바꾸고 배열 출력
+        cart[1] = '무선 마우스';
+        console.log('변경 후 : ' + cart.join(','));
 
         // TODO 4 : length 로 개수 출력
-
+        console.log('개수 : ' + cart.length);
         // TODO 5 : push 로 'USB 허브' 추가 → 개수 다시 출력
+        cart.push('USB 허브');
+        console.log('추가 후 개수 : ' + cart.length);
 
         // TODO 6 : 마지막 상품 출력   💡 마지막 인덱스 = length - 1
+        console.log('마지막 상품 : ' + cart[cart.length - 1]);
 
         // TODO 7 : includes 로 '모니터' 가 들어 있는지 출력
+        console.log('모니터 있음? ' + cart.includes('모니터'));
 
         // TODO 8 : 없는 인덱스 cart[10] 을 출력해 보기 → 에러일까, undefined 일까?
+        console.log('cart[10] : ' + cart[10]);
 
         // TODO 9 : 여러 자료형을 섞은 배열 [273, '문자열', true, [32, 103]] 을 만들고 길이 출력
         //          💡 배열 안의 배열 [32, 103] 은 요소 1개로 센다
-
+        let mixedArray = [273, '문자열', true, [32, 103]];
+        console.log('섞인 배열 : ' + mixedArray.join(','));
+        console.log('길이 : ' + mixedArray.length);
         // 🤔 생각해 보기
         //   1) cart[cart.length] 에 값을 넣으면 어떻게 될까?
         //   2) 원본 array_basic.html 의 alert 결과에서 {} 는 왜 [object Object] 로 보일까?
