@@ -21,20 +21,42 @@
     -->
     <script>
         // TODO 1 : 상수 SHIPPING_FEE = 3000, FREE_SHIPPING = 50000
-
+        const SHIPPING_FEE = 3000;
+        const FREE_SHIPPING = 50000;
         // TODO 2 : 배열 cart (상품 객체 4개) 와 변수 grade = 'VIP'
         //          { name: '키보드',     price: 59000,  qty: 1, stock: 5 }
         //          { name: '마우스패드', price: 9500,   qty: 2, stock: 20 }
         //          { name: '모니터',     price: 219000, qty: 1, stock: 0 }   ← 품절
         //          { name: 'USB 케이블', price: 5000,   qty: 2, stock: 8 }
+        const cart = [
+            { name: '키보드', price: 59000, qty: 1, stock: 5 },
+            { name: '마우스패드', price: 9500, qty: 2, stock: 20 },
+            { name: '모니터', price: 219000, qty: 1, stock: 0 },
+            { name: 'USB 케이블', price: 5000, qty: 2, stock: 8 }
+        ];
+        let grade = 'VIP';
 
-        // TODO 3 : 함수 discountRate(grade) — 'VIP' 면 0.1, 'GOLD' 면 0.05, 그 외 0 을 return  (조건문)
+        // TODO 3 : discountRate(grade) — 'VIP' 면 0.1, 'GOLD' 면 0.05, 그 외 0 을 return (조건문)
+        const discountRate = (grade) => {
+            if (grade === 'VIP') return 0.1;
+            if (grade === 'GOLD') return 0.05;
+            return 0;
+        };
 
-        // TODO 4 : 함수 subtotal(items) — for 문으로 price × qty 를 모두 더해 return  (반복 · 누적)
+        // TODO 4 : subtotal(items) — for 문으로 price × qty 를 모두 더해 return (반복 · 누적)
+        const subtotal = (items) => {
+            let total = 0;
+            for (const item of items) {
+                total += item.price * item.qty;
+            }
+            return total;
+        };
 
-        // TODO 5 : 함수 won(n) — n.toLocaleString('ko-KR') + '원' 을 return  (88000 → '88,000원')
+        // TODO 5 : won(n) — n.toLocaleString('ko-KR') + '원' 을 return (88000 → '88,000원')
+        const won = (n) => n.toLocaleString('ko-KR') + '원';
 
-        // TODO 6 : 품절 제외 — available = cart.filter(콜백)   콜백은 item.stock > 0 을 return
+        // TODO 6 : 품절 제외 — available = cart.filter(콜백), 콜백은 item.stock > 0 을 return
+        const available = cart.filter((item) => item.stock > 0);
 
         // TODO 7 : 금액 계산
         //          sum = subtotal(available)
@@ -42,11 +64,28 @@
         //          afterDiscount = sum - discount
         //          shipping = afterDiscount 가 FREE_SHIPPING 미만이면 SHIPPING_FEE, 아니면 0   (삼항 연산자 ? :)
         //          pay = afterDiscount + shipping
+        const sum = subtotal(available);
+        const discount = Math.round(sum * discountRate(grade));
+        const afterDiscount = sum - discount;
+        const shipping = afterDiscount < FREE_SHIPPING ? SHIPPING_FEE : 0;
+        const pay = afterDiscount + shipping;
 
         // TODO 8 : 출력
         //          ① console.table(available.map(콜백))  — 콜백은 { 상품, 가격, 수량, 금액 } 객체를 return
         //          ② 품절 제외 개수 · 상품 합계 · 할인 · 배송비 · 결제 금액을 console.log 로 (won 함수 사용)
         //          ③ alert('결제 금액 : ' + won(pay))
+        console.table(available.map((item) => ({
+            상품: item.name,
+            가격: item.price,
+            수량: item.qty,
+            금액: item.price * item.qty
+        })));
+        console.log('품절 제외:', cart.length - available.length, '개');
+        console.log('상품 합계:', won(sum));
+        console.log('할인:', won(discount));
+        console.log('배송비:', won(shipping));
+        console.log('결제 금액:', won(pay));
+        alert('결제 금액 : ' + won(pay));
 
         // 🤔 생각해 보기
         //   1) 쿠폰(정액 2,000원 할인)을 추가하려면 어느 부분을 고치면 될까?
