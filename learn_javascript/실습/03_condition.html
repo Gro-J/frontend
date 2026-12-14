@@ -19,25 +19,62 @@
         // TODO 1 : if ~ else — 오전 / 오후
         //          ① hours = new Date().getHours()
         //          ② hours < 12 이면 'N시 → 오전입니다.' 아니면 'N시 → 오후입니다.'
+        let hours = new Date().getHours();
+        if (hours < 12) {
+            console.log(`${hours}시 → 오전입니다.`);
+        } else {
+            console.log(`${hours}시 → 오후입니다.`);
+        }
 
         // TODO 2 : else if — 점수 → 학점
         //          ① score = 85, grade 선언
         //          ② 90 이상 A / 80 이상 B / 70 이상 C / 그 외 F
         //          ③ '85점 → B' 출력
         //          💡 큰 기준부터 검사해야 한다. 순서를 거꾸로 쓰면 어떻게 될까?
-
+        let score = 85;
+        let grade;
+        if (score >= 90) {
+            grade = 'A';
+        } else if (score >= 80) {
+            grade = 'B';
+        } else if (score >= 70) {
+            grade = 'C';        
+        } else {
+            grade = 'F';
+        }
+        console.log(`${score}점 → ${grade}`);
+        // alert(`${score}점 → ${grade}`);
         // TODO 3 : && — 월 → 계절 (원본 note_logic.html)
         //          ① month = new Date().getMonth() + 1   ⚠ getMonth() 는 0 ~ 11
         //          ② 3~5 봄 / 6~8 여름 / 9~11 가을 / 그 외 겨울
         //          💡 3 <= month <= 5 처럼 쓰면 안 된다 → 3 <= month && month <= 5
-
+        let month = new Date().getMonth() + 1;
+        if (3 <= month && month <= 5) {
+            console.log(`${month}월 → 봄`);
+        } else if (6 <= month && month <= 8) {
+            console.log(`${month}월 → 여름`);
+        } else if (9 <= month && month <= 11) {
+            console.log(`${month}월 → 가을`);
+        } else {
+            console.log(`${month}월 → 겨울`);
+        }
         // TODO 4 : % — number = 7 이 짝수인지 홀수인지
         //          number % 2 === 0 이면 짝수
-
+        let number = 7;
+        if (number % 2 === 0) {
+            console.log(`${number} 은 짝수`);
+        } else {
+            console.log(`${number} 은 홀수`);
+        }   
         // TODO 5 : || — 주말 판별
         //          ① day = new Date().getDay()   (0 = 일요일, 6 = 토요일)
         //          ② 0 또는 6 이면 '오늘은 주말', 아니면 '오늘은 평일'
-
+        let day = new Date().getDay();
+        if (day === 0 || day === 6) {
+            console.log('오늘은 주말');
+        } else {
+            console.log('오늘은 평일');
+        }
         // 🤔 생각해 보기
         //   1) 원본 condition_duplication.html (중첩 if) 과 condition_ifelseif.html 은 결과가 같다. 어느 쪽이 읽기 쉬울까?
         //   2) == 와 === 의 차이는? ('7' == 7 과 '7' === 7)
