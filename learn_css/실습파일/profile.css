@@ -1,0 +1,87 @@
+/* 페이지 전체: 분홍 배경 + 카드를 가운데 배치 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #87ceeb;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* 카드: 흰 배경, 둥근 모서리, 그림자 */
+.card {
+  width: 330px;
+  background-color: #fff;
+  border-radius: 30px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.45);
+  padding-bottom: 28px;
+}
+
+/* 상단 배너: 남색 우주 배경 (별은 radial-gradient 로 표현) */
+.banner {
+  position: relative;
+  height: 150px;
+  margin-bottom: 100px; /* 프로필 사진이 걸쳐지는 공간 */
+  background-color: #15264f;
+  background-image:
+    radial-gradient(circle at 20% 30%, #e86b5f 0 6px, transparent 7px),
+    radial-gradient(circle at 70% 25%, #b8c4e8 0 5px, transparent 6px),
+    radial-gradient(circle at 88% 60%, #ff7a3d 0 22px, transparent 23px),
+    radial-gradient(circle at 12% 15%, #6b8cff 0 24px, transparent 25px);
+  /* 배너 이미지를 쓰려면 위 background-image 대신:
+     background: url("banner.jpg") center / cover; */
+}
+
+/* 프로필 원형 사진: 배너 아래로 반쯤 걸치게 */
+.profile {
+  position: absolute;
+  left: 50%;
+  bottom: -100px;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #fff url("profile.png") 50% 62% / cover no-repeat; /* 얼굴~상반신이 보이도록 */
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* 이름 */
+.name {
+  margin: 0 0 22px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+/* 버튼: 노란 알약 모양 */
+.follow-btn button {
+  width: 284px;
+  height: 56px;
+  border: none;
+  border-radius: 28px;
+  background-color: #f8d24c;
+  color: #000;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.follow-btn button:hover {
+  background-color: #f2c52a;
+}
+
+/* 설명 문구 */
+.desc {
+  margin: 28px 24px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #111;
+}

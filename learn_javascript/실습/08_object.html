@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 08 · 객체</title>
+    <!--
+    =====================================================================
+     [실습 08] 객체 — 이름(키)과 값의 묶음 · 메서드 · this · for in
+    =====================================================================
+     ✅ 완성 기준 (콘솔)
+        제품명 : 7D 건조 망고 / 원산지 : 필리핀 / 공백 키 : 273
+        재고 : 7 / 할인 : true
+        서유미가 밥을/를 먹습니다.
+        제품명 … 할인 : true  (for in 으로 6줄)
+        총 재고 : 17  + console.table 표
+    =====================================================================
+    -->
+    <script>
+        // TODO 1 : 객체 product 만들기 — 제품명 '7D 건조 망고' · 유형 '당절임' · 원산지 '필리핀' · 가격 4500 · 재고 10
+
+        // TODO 2 : 제품명은 점 표기로, 원산지는 대괄호 표기로 읽어서 출력
+        //          product.제품명   /   product['원산지']
+
+        // TODO 3 : 공백이 있는 키 — odd = { 'with space': 273 } → odd['with space'] 출력
+        //          💡 odd.with space 처럼은 쓸 수 없다
+
+        // TODO 4 : 재고를 7 로 바꾸고, 없던 속성 할인 = true 추가 → 둘 다 출력
+
+        // TODO 5 : 메서드와 this — 객체 person
+        //          name : '서유미'
+        //          eat : function (food) { this.name + '가 ' + food + '을/를 먹습니다.' 를 return }
+        //          → person.eat('밥') 출력
+
+        // TODO 6 : for (let key in product) 로 'key : 값' 을 모두 출력
+        //          💡 변수 key 로 접근할 때는 product[key] (product.key 는 'key' 라는 이름의 속성을 찾음)
+
+        // TODO 7 : 객체 배열 products
+        //          [{ name: '키보드', stock: 5 }, { name: '마우스', stock: 12 }, { name: '모니터', stock: 0 }]
+        //          ① for 문으로 stock 합계 → '총 재고 :' 출력
+        //          ② console.table(products) 로 표 출력
+
+        // 🤔 생각해 보기
+        //   1) 메서드를 화살표 함수 () => {} 로 바꾸면 this.name 은 어떻게 될까?
+        //   2) 원본 object_create.html 은 실행해도 아무것도 안 보인다. 이유는?
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

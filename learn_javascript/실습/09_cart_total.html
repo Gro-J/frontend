@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>실습 09 · 종합 — 장바구니 계산기</title>
+    <!--
+    =====================================================================
+     [실습 09] 종합 — 장바구니 계산기 (변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체)
+    =====================================================================
+     📌 요구사항
+       ① 장바구니 = 상품 객체(name · price · qty · stock)의 배열
+       ② 상품별 금액(가격 × 수량)과 상품 합계
+       ③ 회원 등급 할인 : VIP 10% · GOLD 5% · 그 외 0%
+       ④ 할인 후 금액이 50,000원 미만이면 배송비 3,000원
+       ⑤ 재고(stock)가 0 인 상품은 계산에서 제외
+     ✅ 완성 기준 (VIP)
+        품절 제외 : 1개 / 상품 합계 : 88,000원 / 할인(VIP) : 8,800원 / 배송비 : 0원 / 결제 금액 : 79,200원
+        + 경고창 '결제 금액 : 79,200원'
+        grade 를 'BASIC' 으로 바꾸면 → 결제 금액 88,000원 · GOLD 면 83,600원
+    =====================================================================
+    -->
+    <script>
+        // TODO 1 : 상수 SHIPPING_FEE = 3000, FREE_SHIPPING = 50000
+
+        // TODO 2 : 배열 cart (상품 객체 4개) 와 변수 grade = 'VIP'
+        //          { name: '키보드',     price: 59000,  qty: 1, stock: 5 }
+        //          { name: '마우스패드', price: 9500,   qty: 2, stock: 20 }
+        //          { name: '모니터',     price: 219000, qty: 1, stock: 0 }   ← 품절
+        //          { name: 'USB 케이블', price: 5000,   qty: 2, stock: 8 }
+
+        // TODO 3 : 함수 discountRate(grade) — 'VIP' 면 0.1, 'GOLD' 면 0.05, 그 외 0 을 return  (조건문)
+
+        // TODO 4 : 함수 subtotal(items) — for 문으로 price × qty 를 모두 더해 return  (반복 · 누적)
+
+        // TODO 5 : 함수 won(n) — n.toLocaleString('ko-KR') + '원' 을 return  (88000 → '88,000원')
+
+        // TODO 6 : 품절 제외 — available = cart.filter(콜백)   콜백은 item.stock > 0 을 return
+
+        // TODO 7 : 금액 계산
+        //          sum = subtotal(available)
+        //          discount = Math.round(sum × 할인율)
+        //          afterDiscount = sum - discount
+        //          shipping = afterDiscount 가 FREE_SHIPPING 미만이면 SHIPPING_FEE, 아니면 0   (삼항 연산자 ? :)
+        //          pay = afterDiscount + shipping
+
+        // TODO 8 : 출력
+        //          ① console.table(available.map(콜백))  — 콜백은 { 상품, 가격, 수량, 금액 } 객체를 return
+        //          ② 품절 제외 개수 · 상품 합계 · 할인 · 배송비 · 결제 금액을 console.log 로 (won 함수 사용)
+        //          ③ alert('결제 금액 : ' + won(pay))
+
+        // 🤔 생각해 보기
+        //   1) 쿠폰(정액 2,000원 할인)을 추가하려면 어느 부분을 고치면 될까?
+        //   2) 계산 함수를 따로 나누어 두면 어떤 점이 좋을까?
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요. grade 를 'GOLD' · 'BASIC' 으로 바꿔 보세요.</p>
+</body>
+</html>
