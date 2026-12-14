@@ -18,13 +18,22 @@
     <script>
         // TODO 1 : let 으로 radius = 10, pi = 3.14159265 선언
         //          → 둘레(2 × 반지름 × 원주율)와 넓이(반지름 × 반지름 × 원주율)를 출력
-
+        let radius = 10;
+        let pi = 3.14159265;
+        console.log('원의 둘레 :', 2 * radius * pi);
+        console.log('원의 넓이 :', radius * radius * pi);
         // TODO 2 : const 로 세율 TAX_RATE = 0.1 선언
         //          💡 아래에 TAX_RATE = 0.2 를 써서 실행해 보고 콘솔 에러를 확인한 뒤 다시 지우기
-
+        const TAX_RATE = 0.1;
+        console.log('세율 :', TAX_RATE);
         // TODO 3 : let price = 30000 → total = price + price × 세율 → '결제 금액 :' 출력
         //          price 에 50000 을 다시 대입하고 '바뀐 가격 :' 출력
-
+        let price = 30000;
+        let total = price + price * TAX_RATE;
+        console.log('결제 금액 :', total);
+        price = 50000;
+        total = price + price * TAX_RATE;
+        console.log('바뀐 가격 :', total);
         // TODO 4 : typeof 273, typeof '문자열', typeof true 를 한 줄에 출력
 
         // TODO 5 : 아래 세 줄의 결과를 예상한 뒤 출력해서 확인
