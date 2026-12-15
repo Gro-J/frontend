@@ -34,21 +34,49 @@
 
         // TODO 1 : function myForEach(arr, callback) — for 문으로 callback(arr[i], i, arr) 호출
         // ✏️ 여기에 작성
-
+        function myForEach(arr, callback) {
+            for (let i = 0; i < arr.length; i++) {
+                callback(arr[i], i, arr);
+            }
+        }
         // TODO 2 : function myMap(arr, callback) — 빈 배열 result 에 callback(arr[i], i, arr) 의 return 값을 push 후 result 를 return
         // ✏️ 여기에 작성
-
+        function myMap(arr, callback) {
+            const result = [];
+            for (let i = 0; i < arr.length; i++) {
+                result.push(callback(arr[i], i, arr));
+            }
+            return result;
+        }
         // TODO 3 : function myFilter(arr, callback) — callback(...) 이 true 일 때만 arr[i] 를 push 후 return
         // ✏️ 여기에 작성
-
+        function myFilter(arr, callback) {
+            const result = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (callback(arr[i], i, arr)) {
+                    result.push(arr[i]);
+                }
+            }
+            return result;
+        }
         // TODO 4 : myForEach(fruits, 콜백) — 콜백은 (fruit, index) 를 받아 (index + 1) + '번째 과일 : ' + fruit 출력
         // ✏️ 여기에 작성
+        myForEach(fruits, (fruit, index) => {
+            console.log((index + 1) + '번째 과일 : ' + fruit);
+        });
 
         // TODO 5 : const doubled = myMap(nums, n => n * 2);
         //          const evens   = myFilter(nums, n => n % 2 === 0);
         //          'myMap : ' + JSON.stringify(doubled),  'myFilter : ' + JSON.stringify(evens) 출력
         //          JSON.stringify 로 내장 nums.map / nums.filter 결과와 비교한 true/false 출력, 마지막에 원본 nums 출력
         // ✏️ 여기에 작성
+        const doubled = myMap(nums, n => n * 2);
+        const evens = myFilter(nums, n => n % 2 === 0);
+        console.log('myMap : ' + JSON.stringify(doubled));
+        console.log('myFilter : ' + JSON.stringify(evens));
+        console.log('내장 map 과 같은가? ' + (JSON.stringify(doubled) === JSON.stringify(nums.map(n => n * 2))));
+        console.log('내장 filter 와 같은가? ' + (JSON.stringify(evens) === JSON.stringify(nums.filter(n => n % 2 === 0))));
+        console.log('원본 nums : ' + JSON.stringify(nums));
 
         // 🤔 생각해 보기
         //   1) myForEach 의 결과를 const r = myForEach(...) 로 받으면 r 에는 무엇이 들어갈까?
