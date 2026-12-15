@@ -74,16 +74,32 @@
         //          let count = 0;
         //          document.getElementById('count-btn').addEventListener('click', function () { count++; … textContent = '클릭 ' + count + '회'; });
         // ✏️ 여기에 작성
+        let count = 0;
+        document.getElementById('count-btn').addEventListener('click', function () {
+            count++;
+            document.getElementById('count').textContent = '클릭 ' + count + '회';
+        });
 
         // TODO 2 (요구사항 ②) : 글자 수 세기 — #memo 에 'input' 이벤트
         //          콜백 매개변수 e 의 e.target.value.length 로 글자 수 → '#chars' 에 'n / 100자'
         //          classList.toggle('over', 길이 > 100) 으로 초과 표시
         // ✏️ 여기에 작성
+        document.getElementById('memo').addEventListener('input', function (e) {
+            const length = e.target.value.length;
+            const chars = document.getElementById('chars');
+            chars.textContent = length + ' / 100자';
+            chars.classList.toggle('over', length > 100);
+        });
 
         // TODO 3 (요구사항 ⑤) : const todoList = document.getElementById('todo-list');
         //          function updateCount() — todoList 안의 li 개수(todoList.querySelectorAll('li').length)로
         //          #todo-count 에 '남은 할 일 : n개' 표시
         // ✏️ 여기에 작성
+        const todoList = document.getElementById('todo-list');
+        function updateCount() {
+            const n = todoList.querySelectorAll('li').length;
+            document.getElementById('todo-count').textContent = '남은 할 일 : ' + n + '개';
+        }
 
         // TODO 4 (요구사항 ③) : 할 일 추가 — #todo-form 에 'submit' 이벤트
         //          const todoInput = document.getElementById('todo-input');
@@ -91,14 +107,39 @@
         //          li 를 만들어 innerHTML = '<span></span> <button class="del">삭제</button>', span.textContent = text
         //          todoList.appendChild(li) → todoInput.value = '' → updateCount()
         // ✏️ 여기에 작성
+        const todoInput = document.getElementById('todo-input');
+        document.getElementById('todo-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const text = todoInput.value.trim();
+            if (text === '') {
+                return;
+            }
+            const li = document.createElement('li');
+            li.innerHTML = '<span></span> <button class="del">삭제</button>';
+            li.querySelector('span').textContent = text;   // textContent 로 넣어 입력값이 HTML 로 해석되지 않게 한다
+            todoList.appendChild(li);
+            todoInput.value = '';
+            updateCount();
+        });
 
         // TODO 5 (요구사항 ④) : 이벤트 위임 — #todo-list 에 'click' 리스너 하나만 등록
         //          if (e.target.classList.contains('del')) { e.target.closest('li').remove(); updateCount(); }
         // ✏️ 여기에 작성
+        todoList.addEventListener('click', function (e) {
+            if (e.target.classList.contains('del')) {
+                e.target.closest('li').remove();
+                updateCount();
+            }
+        });
 
         // TODO 6 (요구사항 ⑥) : #once-btn 에 { once: true } 옵션으로 click 리스너 등록
         //          콜백은 이름 있는 함수 handleOnce 로 작성 — #once-msg 에 '첫 클릭만 기록됩니다 ✔', console.log('첫 클릭')
         // ✏️ 여기에 작성
+        function handleOnce() {
+            document.getElementById('once-msg').textContent = '첫 클릭만 기록됩니다 ✔';
+            console.log('첫 클릭');
+        }
+        document.getElementById('once-btn').addEventListener('click', handleOnce, { once: true });
 
         // 🤔 생각해 보기
         //   1) addEventListener('click', handleOnce()) 처럼 괄호를 붙이면 어떤 일이 생길까?
