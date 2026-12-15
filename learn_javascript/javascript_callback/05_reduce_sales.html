@@ -37,16 +37,25 @@
 
         // TODO 1 : function won(n) — n.toLocaleString('ko-KR') + '원' 을 return
         // ✏️ 여기에 작성
+        function won(n) {
+            return n.toLocaleString('ko-KR') + '원';
+        }
 
         // TODO 2 : const total = orders.reduce((sum, o) => sum + o.price * o.qty, 0);
         // ✏️ 여기에 작성
+        const total = orders.reduce((sum, o) => sum + o.price * o.qty, 0);
+        console.log('총 매출 : ' + won(total));
 
         // TODO 3 : const totalQty = reduce 로 qty 합계 → '총 판매 수량 : 13개'
         // ✏️ 여기에 작성
+        const totalQty = orders.reduce((sum, o) => sum + o.qty, 0);
+        console.log('총 판매 수량 : ' + totalQty + '개');
 
         // TODO 4 : const biggest = orders.reduce((max, o) => (o 금액 > max 금액 ? o : max));   ← 초기값 없이
         //          '가장 큰 주문 : 상품명 금액' 출력
         // ✏️ 여기에 작성
+        const biggest = orders.reduce((max, o) => (o.price * o.qty > max.price * max.qty ? o : max));
+        console.log('가장 큰 주문 : ' + biggest.product + ' ' + won(biggest.price * biggest.qty));
 
         // TODO 5 : const byCategory = orders.reduce((acc, o) => {
         //              acc[o.category] = (acc[o.category] || 0) + 금액;
@@ -54,10 +63,20 @@
         //          }, {});
         //          Object.entries(byCategory).map(([cat, sum]) => cat + ' ' + won(sum)).join(' / ') 로 출력
         // ✏️ 여기에 작성
+        const byCategory = orders.reduce((acc, o) => {
+            acc[o.category] = (acc[o.category] || 0) + o.price * o.qty;
+            return acc;
+        }, {});
+        console.log('카테고리별 매출 : ' + Object.entries(byCategory).map(([cat, sum]) => cat + ' ' + won(sum)).join(' / '));
 
         // TODO 6 : const countByProduct = reduce 로 { 상품명: 주문 횟수 } 객체 만들기 (TODO 5 와 같은 패턴, 금액 대신 1 을 더함)
         //          console.log('주문 횟수 : ' + JSON.stringify(countByProduct));
         // ✏️ 여기에 작성
+        const countByProduct = orders.reduce((acc, o) => {
+            acc[o.product] = (acc[o.product] || 0) + 1;
+            return acc;
+        }, {});
+        console.log('주문 횟수 : ' + JSON.stringify(countByProduct));
 
         // 🤔 생각해 보기
         //   1) TODO 2 에서 초기값 0 을 빼면 결과가 어떻게 될까? 직접 실행해 보고 이유를 설명해 보자.
