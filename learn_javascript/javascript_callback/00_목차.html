@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript 콜백 함수 단계별 실습 세트 — 목차</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; max-width: 900px; margin: 30px auto; color: #222; }
+        h1 { font-size: 22px; margin-bottom: 4px; }
+        p.guide { color: #555; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid #ddd; padding: 10px 8px; vertical-align: top; text-align: left; }
+        th { background: #38761D; color: white; }
+        td.no { font-weight: bold; text-align: center; width: 40px; }
+        td.star { color: #e0a000; white-space: nowrap; }
+        .stage { background: #D9EAD3; border-radius: 10px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+        a { font-weight: bold; color: #1d4f91; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript 콜백 함수 단계별 실습 세트</h1>
+    <p class="guide">각 파일을 열어 TODO 를 순서대로 완성하고, F12 → Console(08·10 은 화면)에서 완성 기준과 결과를 비교하세요.</p>
+    <table>
+        <tr><th>No</th><th>단계</th><th>실습 · 학습 목표</th><th>난이도</th></tr>
+        <tr>
+            <td class="no">01</td>
+            <td><span class="stage">개념</span></td>
+            <td><a href="01_function_is_value.html">함수도 값이다 — 변수에 담고, 다른 함수에 넘기기</a><ul><li>함수 이름(sayHello)과 함수 호출(sayHello())의 차이를 설명할 수 있다</li><li>함수를 변수에 담고, 다른 함수의 인자로 넘길 수 있다 → 이렇게 넘겨진 함수가 "콜백(callback)"</li></ul></td>
+            <td class="star">★☆☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">02</td>
+            <td><span class="stage">개념</span></td>
+            <td><a href="02_callback_calculator.html">콜백 계산기 — 같은 함수, 다른 콜백, 다른 결과</a><ul><li>하나의 고차 함수에 서로 다른 콜백을 끼워 넣어 동작을 바꿀 수 있다</li><li>함수 선언문 · 함수 표현식 · 화살표 함수 세 가지로 콜백을 작성할 수 있다</li><li>객체에 함수를 값으로 저장하고 꺼내 쓸 수 있다</li></ul></td>
+            <td class="star">★★☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">03</td>
+            <td><span class="stage">원리</span></td>
+            <td><a href="03_make_my_foreach.html">forEach · map · filter 직접 만들기 — 배열 메서드의 정체</a><ul><li>배열 메서드가 "for 문 + 콜백 호출"로 이루어져 있음을 직접 구현하며 이해한다</li><li>콜백에 (요소, 인덱스, 배열) 세 값이 전달되는 규칙을 안다</li><li>콜백의 return 값을 받는 쪽이 어떻게 쓰는지(map: 새 값 / filter: true·false) 구분한다</li></ul></td>
+            <td class="star">★★☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">04</td>
+            <td><span class="stage">배열 메서드</span></td>
+            <td><a href="04_map_filter_grades.html">map · filter 로 성적 처리하기 — 객체 배열 다루기</a><ul><li>객체 배열에 map 을 써서 필요한 속성만 뽑거나 새 속성을 더한 객체를 만든다</li><li>filter 로 조건에 맞는 데이터만 골라낸다</li><li>조건 분기가 들어간 콜백(등급 계산)을 별도 함수로 분리해 재사용한다</li></ul></td>
+            <td class="star">★★☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">05</td>
+            <td><span class="stage">배열 메서드</span></td>
+            <td><a href="05_reduce_sales.html">reduce 로 카페 매출 집계하기 — 누적값(accumulator) 다루기</a><ul><li>reduce 콜백의 (누적값, 현재 요소) 흐름과 초기값의 역할을 설명할 수 있다</li><li>reduce 로 합계 · 최댓값 · 그룹별 합계(객체) · 개수 세기를 구현한다</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">06</td>
+            <td><span class="stage">배열 메서드</span></td>
+            <td><a href="06_sort_find_products.html">비교 콜백과 검색 콜백 — sort · find · some · every</a><ul><li>sort 의 비교 콜백 (a, b) 이 음수/0/양수를 return 하는 규칙으로 정렬 순서를 정한다</li><li>정렬 기준이 2개일 때(1순위·2순위) 비교 콜백을 작성한다</li><li>sort 는 원본을 바꾼다 → 복사본([...arr])을 정렬한다</li><li>find · findIndex · some · every 의 return 값 차이를 안다</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">07</td>
+            <td><span class="stage">실무 응용</span></td>
+            <td><a href="07_chaining_order_report.html">메서드 체이닝 — 쇼핑몰 주문 정산 리포트 만들기</a><ul><li>filter → map → sort → reduce 를 체이닝으로 연결해 데이터 처리 파이프라인을 만든다</li><li>각 단계의 콜백을 이름 있는 함수로 분리해 읽기 쉬운 코드로 만든다</li><li>Object.entries 와 sort · slice 를 조합해 TOP N 순위를 구한다</li></ul></td>
+            <td class="star">★★★★☆</td>
+        </tr>
+        <tr>
+            <td class="no">08</td>
+            <td><span class="stage">이벤트</span></td>
+            <td><a href="08_event_listener_callback.html">이벤트 리스너 콜백 — 사용자가 "그때" 실행되는 함수</a><ul><li>addEventListener(이벤트, 콜백) 의 콜백은 "이벤트가 일어날 때" 브라우저가 호출함을 이해한다</li><li>콜백이 받는 이벤트 객체(e)의 target · preventDefault 를 활용한다</li><li>이벤트 위임 : 부모 하나에 리스너를 달아 나중에 추가된 자식까지 처리한다</li><li>{ once: true } 옵션과 이름 있는 콜백의 재사용을 익힌다</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">09</td>
+            <td><span class="stage">비동기</span></td>
+            <td><a href="09_async_callback.html">비동기 콜백 — setTimeout · 에러 우선 콜백 · 콜백 지옥 · Promise</a><ul><li>setTimeout 콜백이 "현재 코드가 모두 끝난 뒤" 실행되는 순서를 설명할 수 있다</li><li>에러 우선 콜백 (err, data) 규칙으로 성공·실패를 전달한다</li><li>비동기 작업을 순서대로 이어 붙일 때 생기는 콜백 지옥을 직접 겪고, Promise + async/await 로 바꾼다</li></ul></td>
+            <td class="star">★★★★☆</td>
+        </tr>
+        <tr>
+            <td class="no">10</td>
+            <td><span class="stage">종합 프로젝트</span></td>
+            <td><a href="10_mini_shop_project.html">종합 프로젝트 — 검색 · 필터 · 정렬 · 장바구니 미니 쇼핑몰</a><ul><li>지금까지 배운 콜백(배열 메서드 · 비교 콜백 · 이벤트 · 타이머)을 하나의 화면 기능으로 조합한다</li><li>함수를 받아 새 함수를 돌려주는 고차 함수 debounce 를 직접 만들어 실무 성능 문제를 해결한다</li><li>"상태(state) → 계산 → 그리기(render)" 흐름으로 화면 코드를 구성한다</li></ul></td>
+            <td class="star">★★★★★</td>
+        </tr>
+    </table>
+</body>
+</html>

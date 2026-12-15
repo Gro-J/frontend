@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 05 · reduce 카페 매출 집계</title>
+    <!--
+    =====================================================================
+     [콜백 05] reduce 로 카페 매출 집계하기 — 누적값(accumulator) 다루기  ★★★☆☆
+    =====================================================================
+     🎯 학습 목표
+       · reduce 콜백의 (누적값, 현재 요소) 흐름과 초기값의 역할을 설명할 수 있다
+       · reduce 로 합계 · 최댓값 · 그룹별 합계(객체) · 개수 세기를 구현한다
+     📌 요구사항
+       ① 함수 won(n) : n.toLocaleString('ko-KR') + '원'
+       ② 총 매출 : orders.reduce((sum, o) => …, 0)     — 금액 = price × qty
+       ③ 총 판매 수량 : reduce 로 qty 합계
+       ④ 가장 큰 주문 : reduce 로 금액이 큰 주문 객체를 남긴다 (초기값 없이)
+       ⑤ 카테고리별 매출 : reduce 초기값을 빈 객체 {} 로 — acc[category] 에 금액 누적
+       ⑥ 상품별 주문 횟수 : reduce 로 { 상품명: 횟수 } 만들기
+     ✅ 완성 기준 (F12 → Console)
+        총 매출 : 54,500원
+        총 판매 수량 : 13개
+        가장 큰 주문 : 아메리카노 13,500원
+        카테고리별 매출 : 커피 32,500원 / 디저트 16,500원 / 음료 5,500원
+        주문 횟수 : {"아메리카노":2,"카페라떼":1,"치즈케이크":1,"마카롱":1,"레몬에이드":1}
+    =====================================================================
+    -->
+    <script>
+        const orders = [
+            { product: '아메리카노', category: '커피',   price: 4500, qty: 3 },
+            { product: '카페라떼',   category: '커피',   price: 5000, qty: 2 },
+            { product: '치즈케이크', category: '디저트', price: 6500, qty: 1 },
+            { product: '아메리카노', category: '커피',   price: 4500, qty: 2 },
+            { product: '마카롱',     category: '디저트', price: 2500, qty: 4 },
+            { product: '레몬에이드', category: '음료',   price: 5500, qty: 1 }
+        ];
+
+        // TODO 1 : function won(n) — n.toLocaleString('ko-KR') + '원' 을 return
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const total = orders.reduce((sum, o) => sum + o.price * o.qty, 0);
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const totalQty = reduce 로 qty 합계 → '총 판매 수량 : 13개'
+        // ✏️ 여기에 작성
+
+        // TODO 4 : const biggest = orders.reduce((max, o) => (o 금액 > max 금액 ? o : max));   ← 초기값 없이
+        //          '가장 큰 주문 : 상품명 금액' 출력
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const byCategory = orders.reduce((acc, o) => {
+        //              acc[o.category] = (acc[o.category] || 0) + 금액;
+        //              return acc;          ← 반드시 누적 객체를 return
+        //          }, {});
+        //          Object.entries(byCategory).map(([cat, sum]) => cat + ' ' + won(sum)).join(' / ') 로 출력
+        // ✏️ 여기에 작성
+
+        // TODO 6 : const countByProduct = reduce 로 { 상품명: 주문 횟수 } 객체 만들기 (TODO 5 와 같은 패턴, 금액 대신 1 을 더함)
+        //          console.log('주문 횟수 : ' + JSON.stringify(countByProduct));
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) TODO 2 에서 초기값 0 을 빼면 결과가 어떻게 될까? 직접 실행해 보고 이유를 설명해 보자.
+        //   2) map 과 filter 로 할 수 있는 일을 reduce 하나로도 할 수 있다. 그래도 map/filter 를 쓰는 이유는?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

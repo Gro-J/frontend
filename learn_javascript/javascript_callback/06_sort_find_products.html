@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 06 · sort · find · some · every 상품 목록</title>
+    <!--
+    =====================================================================
+     [콜백 06] 비교 콜백과 검색 콜백 — sort · find · some · every        ★★★☆☆
+    =====================================================================
+     🎯 학습 목표
+       · sort 의 비교 콜백 (a, b) 이 음수/0/양수를 return 하는 규칙으로 정렬 순서를 정한다
+       · 정렬 기준이 2개일 때(1순위·2순위) 비교 콜백을 작성한다
+       · sort 는 원본을 바꾼다 → 복사본([...arr])을 정렬한다
+       · find · findIndex · some · every 의 return 값 차이를 안다
+     📌 요구사항
+       ① 함수 names(list) : list.map(p => p.name).join(' > ')
+       ② 가격 낮은 순 : [...products].sort((a, b) => a.price - b.price)
+       ③ 평점 높은 순, 평점이 같으면 가격 낮은 순
+       ④ 이름 가나다순 : a.name.localeCompare(b.name, 'ko')
+       ⑤ find : 5만원 이하이면서 평점 4.5 이상인 첫 상품 / findIndex : '웹캠'의 위치
+       ⑥ some : 품절(stock 0) 상품이 있는가 / every : 모든 상품 평점이 4.0 이상인가
+       ⑦ 정렬 후에도 원본 products 의 순서가 그대로인지 확인
+     ✅ 완성 기준 (F12 → Console)
+        가격순 : USB 허브 > 무선 마우스 > 모니터 받침대 > 노트북 거치대 > 웹캠 > 기계식 키보드
+        평점순 : 기계식 키보드 > 노트북 거치대 > 무선 마우스 > 모니터 받침대 > USB 허브 > 웹캠
+        이름순 : 기계식 키보드 > 노트북 거치대 > 모니터 받침대 > 무선 마우스 > 웹캠 > USB 허브
+        추천 상품 : 무선 마우스 (29,000원 · ★4.5)
+        웹캠 위치 : 5
+        품절 상품 있음? true
+        모두 평점 4.0 이상? false
+        원본 첫 상품 : 무선 마우스
+    =====================================================================
+    -->
+    <script>
+        const products = [
+            { name: '무선 마우스',   price: 29000, rating: 4.5, stock: 12 },
+            { name: '기계식 키보드', price: 89000, rating: 4.8, stock: 5 },
+            { name: 'USB 허브',      price: 19000, rating: 4.2, stock: 0 },
+            { name: '모니터 받침대', price: 35000, rating: 4.5, stock: 7 },
+            { name: '노트북 거치대', price: 42000, rating: 4.7, stock: 3 },
+            { name: '웹캠',          price: 65000, rating: 3.9, stock: 9 }
+        ];
+
+        // TODO 1 : const names = list => list.map(p => p.name).join(' > ');
+        // ✏️ 여기에 작성
+
+        // TODO 2 : 가격 낮은 순 — const byPrice = [...products].sort((a, b) => a.price - b.price);
+        //          console.log('가격순 : ' + names(byPrice));
+        // ✏️ 여기에 작성
+
+        // TODO 3 : 평점 높은 순 + 평점 같으면 가격 낮은 순
+        //          sort((a, b) => b.rating - a.rating || a.price - b.price)
+        // ✏️ 여기에 작성
+
+        // TODO 4 : 이름 가나다순 — sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const pick = products.find(p => p.price <= 50000 && p.rating >= 4.5);
+        //          '추천 상품 : 이름 (가격원 · ★평점)' 출력   (가격은 toLocaleString('ko-KR'))
+        //          const camIndex = products.findIndex(p => p.name === '웹캠');  '웹캠 위치 : 5'
+        // ✏️ 여기에 작성
+
+        // TODO 6 : some  — 품절(stock === 0) 상품이 하나라도 있는가?  → '품절 상품 있음? true'
+        //          every — 모든 상품의 rating 이 4.0 이상인가?          → '모두 평점 4.0 이상? false'
+        // ✏️ 여기에 작성
+
+        // TODO 7 : console.log('원본 첫 상품 : ' + products[0].name);   ← 복사본을 정렬했다면 '무선 마우스'
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) [10, 9, 100, 1].sort() 의 결과는? 비교 콜백 없이 숫자를 정렬하면 왜 이상한 결과가 나올까?
+        //   2) find 결과가 undefined 일 때 pick.name 을 출력하면 어떻게 될까? 어떻게 대비할까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

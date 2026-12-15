@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 04 · map · filter 성적 처리</title>
+    <!--
+    =====================================================================
+     [콜백 04] map · filter 로 성적 처리하기 — 객체 배열 다루기          ★★☆☆☆
+    =====================================================================
+     🎯 학습 목표
+       · 객체 배열에 map 을 써서 필요한 속성만 뽑거나 새 속성을 더한 객체를 만든다
+       · filter 로 조건에 맞는 데이터만 골라낸다
+       · 조건 분기가 들어간 콜백(등급 계산)을 별도 함수로 분리해 재사용한다
+     📌 요구사항
+       ① students(6명) 를 map 하여 { name, avg } 배열 만들기 — avg 는 세 과목 평균, 소수 첫째 자리 반올림
+       ② 함수 toGrade(avg) : 90↑ 'A' · 80↑ 'B' · 70↑ 'C' · 60↑ 'D' · 나머지 'F'
+       ③ map + toGrade 로 '이름(등급)' 문자열 배열 만들어 join(', ') 출력
+       ④ filter 로 평균 70 이상 합격자, 70 미만 불합격자 나누기
+       ⑤ console.table 로 평균표 출력, 합격자 수와 불합격자 이름 출력
+     ✅ 완성 기준 (F12 → Console)
+        (console.table : 이름 · 평균 6행 — 김민준 91.7 / 이서연 81 / 박도윤 63.3 / 최하은 91.7 / 정우진 54.3 / 강지아 71.7)
+        등급 : 김민준(A), 이서연(B), 박도윤(D), 최하은(A), 정우진(F), 강지아(C)
+        합격자 4명 : 김민준, 이서연, 최하은, 강지아
+        불합격자 : 박도윤, 정우진
+    =====================================================================
+    -->
+    <script>
+        const students = [
+            { name: '김민준', kor: 95, eng: 88, math: 92 },
+            { name: '이서연', kor: 78, eng: 85, math: 80 },
+            { name: '박도윤', kor: 62, eng: 70, math: 58 },
+            { name: '최하은', kor: 88, eng: 92, math: 95 },
+            { name: '정우진', kor: 55, eng: 60, math: 48 },
+            { name: '강지아', kor: 72, eng: 68, math: 75 }
+        ];
+
+        // TODO 1 : const averages = students.map(s => { ... return { name: s.name, avg: 평균 }; });
+        //          평균 = (kor + eng + math) / 3 → Math.round(평균 * 10) / 10
+        // ✏️ 여기에 작성
+
+        // TODO 2 : function toGrade(avg) — if / else if 로 'A' ~ 'F' 를 return
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const labels = averages.map(a => a.name + '(' + toGrade(a.avg) + ')');
+        //          console.log('등급 : ' + labels.join(', '));
+        // ✏️ 여기에 작성
+
+        // TODO 4 : const passed = averages.filter(콜백: avg >= 70);
+        //          const failed = averages.filter(콜백: avg < 70);
+        // ✏️ 여기에 작성
+
+        // TODO 5 : 출력
+        //          ① console.table(averages.map(a => ({ 이름: a.name, 평균: a.avg })))
+        //          ② '등급 : …'   ③ '합격자 n명 : 이름, 이름…'   ④ '불합격자 : 이름, 이름'
+        //          (이름 목록은 passed.map(a => a.name).join(', ') 처럼 map + join)
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) 평균을 구하고(map) → 합격자를 고르고(filter) → 이름만 뽑는(map) 과정을 한 줄로 이어 쓸 수 있을까?
+        //   2) 과목이 10개로 늘어나면 평균 계산 코드를 어떻게 바꾸는 것이 좋을까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

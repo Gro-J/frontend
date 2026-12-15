@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>콜백 03 · forEach · map · filter 직접 만들기</title>
+    <!--
+    =====================================================================
+     [콜백 03] forEach · map · filter 직접 만들기 — 배열 메서드의 정체   ★★☆☆☆
+    =====================================================================
+     🎯 학습 목표
+       · 배열 메서드가 "for 문 + 콜백 호출"로 이루어져 있음을 직접 구현하며 이해한다
+       · 콜백에 (요소, 인덱스, 배열) 세 값이 전달되는 규칙을 안다
+       · 콜백의 return 값을 받는 쪽이 어떻게 쓰는지(map: 새 값 / filter: true·false) 구분한다
+     📌 요구사항
+       ① myForEach(arr, callback) : for 문으로 callback(arr[i], i, arr) 호출 (return 없음)
+       ② myMap(arr, callback)     : 콜백의 return 값을 새 배열에 담아 return
+       ③ myFilter(arr, callback)  : 콜백이 true 를 return 한 요소만 새 배열에 담아 return
+       ④ fruits 배열을 myForEach 로 '1번째 과일 : 사과' 형식 출력
+       ⑤ nums = [1, 2, 3, 4, 5] 에 myMap(2배) · myFilter(짝수) 실행 후 내장 map · filter 결과와 같은지 비교
+     ✅ 완성 기준 (F12 → Console)
+        1번째 과일 : 사과
+        2번째 과일 : 바나나
+        3번째 과일 : 체리
+        myMap : [2,4,6,8,10]
+        myFilter : [2,4]
+        내장 map 과 같은가? true
+        내장 filter 와 같은가? true
+        원본 nums : [1,2,3,4,5]
+    =====================================================================
+    -->
+    <script>
+        const fruits = ['사과', '바나나', '체리'];
+        const nums = [1, 2, 3, 4, 5];
+
+        // TODO 1 : function myForEach(arr, callback) — for 문으로 callback(arr[i], i, arr) 호출
+        // ✏️ 여기에 작성
+
+        // TODO 2 : function myMap(arr, callback) — 빈 배열 result 에 callback(arr[i], i, arr) 의 return 값을 push 후 result 를 return
+        // ✏️ 여기에 작성
+
+        // TODO 3 : function myFilter(arr, callback) — callback(...) 이 true 일 때만 arr[i] 를 push 후 return
+        // ✏️ 여기에 작성
+
+        // TODO 4 : myForEach(fruits, 콜백) — 콜백은 (fruit, index) 를 받아 (index + 1) + '번째 과일 : ' + fruit 출력
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const doubled = myMap(nums, n => n * 2);
+        //          const evens   = myFilter(nums, n => n % 2 === 0);
+        //          'myMap : ' + JSON.stringify(doubled),  'myFilter : ' + JSON.stringify(evens) 출력
+        //          JSON.stringify 로 내장 nums.map / nums.filter 결과와 비교한 true/false 출력, 마지막에 원본 nums 출력
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) myForEach 의 결과를 const r = myForEach(...) 로 받으면 r 에는 무엇이 들어갈까?
+        //   2) myFilter 의 콜백이 true/false 대신 숫자 0 이나 문자열을 return 하면 어떻게 될까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>
