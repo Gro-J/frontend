@@ -30,16 +30,32 @@
     <script>
         // TODO 1 : 함수 calc(a, b, operation) — operation(a, b) 를 return
         // ✏️ 여기에 작성
-
+        function calc(a, b, operation) {
+            return operation(a, b);
+        }
         // TODO 2 : 콜백 함수 4개
         //          add  — 함수 선언문   function add(a, b) { ... }
         //          sub  — 함수 표현식   const sub = function (a, b) { ... };
         //          mul  — 화살표 함수   const mul = (a, b) => a * b;
         //          div  — b 가 0 이면 '0으로 나눌 수 없음', 아니면 a / b 를 return
         // ✏️ 여기에 작성
-
+        function add(a, b) {
+            return a + b;
+        }
+        const sub = function (a, b) {
+            return a - b;
+        };
+        const mul = (a, b) => a * b;
+        const div = (a, b) => {
+            if (b === 0) {
+                return '0으로 나눌 수 없음';
+            } else {
+                return a / b;
+            }
+        };
         // TODO 3 : 객체 ops 에 기호와 콜백을 짝지어 저장   { '+': add, '-': sub, '*': mul, '/': div }
         // ✏️ 여기에 작성
+        const ops = { '+': add, '-': sub, '*': mul, '/': div };
 
         // TODO 4 : 함수 printCalc(a, symbol, b)
         //          · const result = calc(a, b, ops[symbol]);
@@ -47,10 +63,24 @@
         //          · console.log(a + ' ' + symbol + ' ' + b + ' = ' + 결과)
         //          그다음 printCalc(10, '+', 3) / '-' / '*' / '/' 그리고 printCalc(10, '/', 0) 호출
         // ✏️ 여기에 작성
-
+        function printCalc(a, symbol, b) {
+            const result = calc(a, b, ops[symbol]);
+            let displayResult;
+            if (typeof result === 'number' && !Number.isInteger(result)) {
+                displayResult = Math.round(result * 100) / 100;
+            } else {
+                displayResult = result;
+            }
+            console.log(a + ' ' + symbol + ' ' + b + ' = ' + displayResult);
+        }
+        printCalc(10, '+', 3);
+        printCalc(10, '-', 3);
+        printCalc(10, '*', 3);
+        printCalc(10, '/', 3);
+        printCalc(10, '/', 0);
         // TODO 5 : 거듭제곱 — calc(2, 10, (a, b) => a ** b) 의 결과로 '2 ** 10 = 1024' 출력
         // ✏️ 여기에 작성
-
+        printCalc(2, '^', 10);
         // 🤔 생각해 보기
         //   1) 나머지 연산('%')을 추가하려면 어느 곳을 고치면 될까? calc 는 고쳐야 할까?
         //   2) printCalc(10, '^', 3) 처럼 없는 기호를 넣으면 어떤 오류가 날까? 어떻게 막을 수 있을까?
