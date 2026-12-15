@@ -44,10 +44,19 @@
         //          const toSettlement = o => { 수수료 계산 → return { 주문번호: o.id, 고객: o.customer, 결제금액: o.amount, 수수료: fee, 정산금액: o.amount - fee }; };
         //          const byAmountDesc = (a, b) => b.결제금액 - a.결제금액;
         // ✏️ 여기에 작성
+                 const isPaid = o => o.status === 'paid';
+                 const toSettlement = o => {
+                    const fee = Math.round(o.amount * FEE_RATE);  //32000 * 0.033 =  1056
+                    return { 주문번호: o.id, 고객: o.customer, 결제금액: o.amount, 수수료: fee, 정산금액: o.amount - fee }; };
+                 const byAmountDesc = (a, b) => b.결제금액 - a.결제금액;
+
+
 
         // TODO 2 : 체이닝 — const settled = orders.filter(isPaid).map(toSettlement).sort(byAmountDesc);
         //          console.table(settled);
         // ✏️ 여기에 작성
+        const settled = orders.filter(isPaid).map(toSettlement).sort(byAmountDesc);
+        console.table(settled);
 
         // TODO 3 : const summary = settled.reduce((acc, s) => {
         //              acc.count += 1;  acc.amount += s.결제금액;  acc.fee += s.수수료;  acc.net += s.정산금액;
@@ -55,6 +64,13 @@
         //          }, { count: 0, amount: 0, fee: 0, net: 0 });
         //          '결제 완료 6건 · 결제 249,000원 · 수수료 8,217원 · 정산 240,783원' 형식 출력
         // ✏️ 여기에 작성
+        const summary = settled.reduce((acc, s) => {
+                     acc.count += 1;  acc.amount += s.결제금액;  acc.fee += s.수수료;  acc.net += s.정산금액;
+                     return acc;
+                 }, { count: 0, amount: 0, fee: 0, net: 0 });
+
+        console.log('결제 완료' + summary.count +'건 · 결제'+ won(summary.amount) +
+                        '· 수수료'+ won(summary.fee) + ' · 정산' + won(summary.net));
 
         // TODO 4 : 고객 TOP 3
         //          ① const byCustomer = settled.reduce((acc, s) => { acc[s.고객] = (acc[s.고객] || 0) + s.결제금액; return acc; }, {});
@@ -62,11 +78,17 @@
         //          ③ top3.map(([name, sum], i) => (i + 1) + '위 ' + name + ' ' + won(sum)).join(' / ') 출력
         // ✏️ 여기에 작성
 
+        const byCustomer = settled.reduce((acc, s) => { acc[s.고객] = (acc[s.고객] || 0) + s.결제금액; return acc; }, {});
+
+        const top3 = Object.entries(byCustomer).sort((a,b)=>b[1] - a[1]).slice(0,3);
+        console.log('고객 TOP3 명단:' + top3.map(([name, sum], i) => (i + 1) + '위 ' + name + ' ' + won(sum)).join(' / '));
+
+
         // 🤔 생각해 보기
         //   1) 체이닝 순서를 .map(toSettlement).filter(isPaid) 로 바꾸면 결과가 어떻게 될까? 왜 그럴까?
         //   2) 'pending' 주문도 "예상 매출"로 함께 보고 싶다면 어떤 콜백 하나만 바꾸면 될까?
-        // ✏️ 1) 
-        // ✏️ 2) 
+        // ✏️ 1)
+        // ✏️ 2)
     </script>
 </head>
 <body>
