@@ -43,29 +43,47 @@
 
         // TODO 1 : const names = list => list.map(p => p.name).join(' > ');
         // ✏️ 여기에 작성
+        const names = list => list.map(p => p.name).join(' > ');
 
         // TODO 2 : 가격 낮은 순 — const byPrice = [...products].sort((a, b) => a.price - b.price);
         //          console.log('가격순 : ' + names(byPrice));
         // ✏️ 여기에 작성
+        const byPrice = [...products].sort((a, b) => a.price - b.price);
+        console.log('가격순 : ' + names(byPrice));
 
         // TODO 3 : 평점 높은 순 + 평점 같으면 가격 낮은 순
         //          sort((a, b) => b.rating - a.rating || a.price - b.price)
         // ✏️ 여기에 작성
+        const byRating = [...products].sort((a, b) => b.rating - a.rating || a.price - b.price);
+        console.log('평점순 : ' + names(byRating));
 
         // TODO 4 : 이름 가나다순 — sort((a, b) => a.name.localeCompare(b.name, 'ko'))
         // ✏️ 여기에 작성
+        const byName = [...products].sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+        console.log('이름순 : ' + names(byName));
 
         // TODO 5 : const pick = products.find(p => p.price <= 50000 && p.rating >= 4.5);
         //          '추천 상품 : 이름 (가격원 · ★평점)' 출력   (가격은 toLocaleString('ko-KR'))
         //          const camIndex = products.findIndex(p => p.name === '웹캠');  '웹캠 위치 : 5'
         // ✏️ 여기에 작성
+        const pick = products.find(p => p.price <= 50000 && p.rating >= 4.5);
+        if (pick) {
+            console.log('추천 상품 : ' + pick.name + ' (' + pick.price.toLocaleString('ko-KR') + '원 · ★' + pick.rating + ')');
+        } else {
+            console.log('추천 상품 : 조건에 맞는 상품이 없습니다');
+        }
+        const camIndex = products.findIndex(p => p.name === '웹캠');
+        console.log('웹캠 위치 : ' + camIndex);
 
         // TODO 6 : some  — 품절(stock === 0) 상품이 하나라도 있는가?  → '품절 상품 있음? true'
         //          every — 모든 상품의 rating 이 4.0 이상인가?          → '모두 평점 4.0 이상? false'
         // ✏️ 여기에 작성
+        console.log('품절 상품 있음? ' + products.some(p => p.stock === 0));
+        console.log('모두 평점 4.0 이상? ' + products.every(p => p.rating >= 4.0));
 
         // TODO 7 : console.log('원본 첫 상품 : ' + products[0].name);   ← 복사본을 정렬했다면 '무선 마우스'
         // ✏️ 여기에 작성
+        console.log('원본 첫 상품 : ' + products[0].name);
 
         // 🤔 생각해 보기
         //   1) [10, 9, 100, 1].sort() 의 결과는? 비교 콜백 없이 숫자를 정렬하면 왜 이상한 결과가 나올까?
