@@ -61,6 +61,9 @@
             // TODO 1 : console.log('A');  setTimeout(() => console.log('B'), 0);  console.log('C');
             //          → 0ms 인데도 왜 B 가 마지막에 나오는지 생각해 보기
             // ✏️ 여기에 작성
+            console.log('A');
+            setTimeout(() => console.log('B'), 0);   // 콜백은 큐에 대기 → 현재 코드(동기)가 모두 끝난 뒤에 실행
+            console.log('C');
 
         }
 
@@ -68,12 +71,35 @@
         //          setTimeout 300ms 뒤 — users[id] 가 있으면 callback(null, users[id])
         //                                없으면 callback(new Error('없는 회원입니다 (id: ' + id + ')'))
         // ✏️ 여기에 작성
+        function getUser(id, callback) {
+            setTimeout(() => {
+                if (users[id]) {
+                    callback(null, users[id]);          // 성공 : 첫 번째 인자 null
+                } else {
+                    callback(new Error('없는 회원입니다 (id: ' + id + ')'));   // 실패 : 첫 번째 인자에 Error
+                }
+            }, 300);
+        }
 
         function part2() {
             console.log('--- part2 에러 우선 콜백 ---');
             // TODO 3 : getUser(1, (err, user) => { … }) 와 getUser(99, (err, user) => { … })
             //          err 가 있으면 console.log('오류 : ' + err.message), 없으면 console.log('회원 : ' + 이름 + ' (' + 등급 + ')')
             // ✏️ 여기에 작성
+            getUser(1, (err, user) => {
+                if (err) {
+                    console.log('오류 : ' + err.message);
+                    return;
+                }
+                console.log('회원 : ' + user.name + ' (' + user.grade + ')');
+            });
+            getUser(99, (err, user) => {
+                if (err) {
+                    console.log('오류 : ' + err.message);
+                    return;
+                }
+                console.log('회원 : ' + user.name + ' (' + user.grade + ')');
+            });
 
         }
 
@@ -81,6 +107,19 @@
         //          pay(order, callback)  — console.log('2) 결제 완료 : ' + order.orderId) → callback(null, { ...order, paid: true })
         //          ship(order, callback) — console.log('3) 배송 시작 : ' + order.orderId) → callback(null, { ...order, shipped: true })
         // ✏️ 여기에 작성
+        function pay(order, callback) {
+            setTimeout(() => {
+                console.log('2) 결제 완료 : ' + order.orderId);
+                callback(null, { ...order, paid: true });
+            }, 300);
+        }
+
+        function ship(order, callback) {
+            setTimeout(() => {
+                console.log('3) 배송 시작 : ' + order.orderId);
+                callback(null, { ...order, shipped: true });
+            }, 300);
+        }
 
         function part3() {
             console.log('--- part3 콜백 지옥 ---');
@@ -91,21 +130,60 @@
             //              });
             //          });
             // ✏️ 여기에 작성
+            checkStock('키보드', (err, order) => {
+                if (err) {
+                    console.log('주문 실패 : ' + err.message);
+                    return;
+                }
+                pay(order, (err, paid) => {
+                    if (err) {
+                        console.log('주문 실패 : ' + err.message);
+                        return;
+                    }
+                    ship(paid, (err, shipped) => {
+                        if (err) {
+                            console.log('주문 실패 : ' + err.message);
+                            return;
+                        }
+                        console.log('주문 처리 끝 (콜백 중첩)');
+                    });
+                });
+            });
 
         }
 
         // TODO 6 : function promisify(fn) — (arg) => new Promise((resolve, reject) => fn(arg, (err, data) => err ? reject(err) : resolve(data)))
         //          const checkStockP = promisify(checkStock);  payP · shipP 도 같은 방법으로
         // ✏️ 여기에 작성
+        function promisify(fn) {
+            return (arg) => new Promise((resolve, reject) => {
+                fn(arg, (err, data) => err ? reject(err) : resolve(data));
+            });
+        }
+        const checkStockP = promisify(checkStock);
+        const payP = promisify(pay);
+        const shipP = promisify(ship);
 
         // TODO 7 : async function orderFlow(item) — try { await 3단계 → console.log('주문 처리 끝 (async/await)'); }
         //                                           catch (err) { console.log('주문 실패 : ' + err.message); }
         // ✏️ 여기에 작성
+        async function orderFlow(item) {
+            try {
+                const order = await checkStockP(item);
+                const paid = await payP(order);
+                await shipP(paid);
+                console.log('주문 처리 끝 (async/await)');
+            } catch (err) {
+                console.log('주문 실패 : ' + err.message);   // 어느 단계에서 reject 되어도 여기서 한 번에 처리
+            }
+        }
 
         async function part4() {
             console.log('--- part4 Promise + async/await ---');
             // TODO 8 : await orderFlow('마우스');  await orderFlow('품절상품');
             // ✏️ 여기에 작성
+            await orderFlow('마우스');
+            await orderFlow('품절상품');
 
         }
 
