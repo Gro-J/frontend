@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 01 · 객체 리터럴 기초</title>
+    <!--
+    =====================================================================
+     [객체 01] 객체 리터럴 기초 — 만들고, 읽고, 바꾸고, 지우기           ★☆☆☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · { 키: 값 } 으로 객체를 만들고 점(.) 표기법과 대괄호([]) 표기법으로 값을 읽는다
+       · 변수에 담긴 키 이름으로 접근할 때는 대괄호를 써야 하는 이유를 안다
+       · 속성을 추가 · 수정 · 삭제(delete)하고 in 연산자로 존재 여부를 확인한다
+       · 중첩 객체에 접근하고, 없을 수도 있는 속성은 ?. 와 ?? 로 안전하게 읽는다
+     📌 요구사항
+       ① product 의 name 과 'made in'(공백이 있는 키) 출력
+       ② 변수 key = 'price' 를 이용해 가격 출력 (대괄호 표기법)
+       ③ price 를 25000 으로 수정하고 color: '검정' 추가
+       ④ stock 속성 삭제 후 'stock' in product 와 product.stock 출력
+       ⑤ Object.keys 로 속성 개수 출력
+       ⑥ 중첩 객체 user 의 address.city · address.zip 출력
+       ⑦ user.company 는 없다 → ?. 와 ?? 로 '미등록' 출력 (오류가 나지 않게)
+     ✅ 완성 기준 (F12 → Console)
+        상품명 : 무선 마우스
+        원산지 : 중국
+        가격 : 29000
+        변경 가격 : 25000 / 색상 : 검정
+        stock 있음? false / product.stock : undefined
+        속성 개수 : 4
+        회원 도시 : 서울 (우편번호 04524)
+        회사명 : 미등록
+    =====================================================================
+    -->
+    <script>
+        const product = {
+            name: '무선 마우스',
+            price: 29000,
+            'made in': '중국',        // 공백 · 특수문자가 있는 키는 따옴표로 감싼다
+            stock: 12
+        };
+        const user = {
+            name: '김민준',
+            address: { city: '서울', zip: '04524' }
+        };
+
+        // TODO 1 : console.log('상품명 : ' + product.name);
+        //          console.log('원산지 : ' + product['made in']);   ← 공백이 있는 키는 점 표기법 불가
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const key = 'price';  console.log('가격 : ' + product[key]);
+        // ✏️ 여기에 작성
+
+        // TODO 3 : product.price = 25000;  product.color = '검정';
+        //          console.log('변경 가격 : ' + product.price + ' / 색상 : ' + product.color);
+        // ✏️ 여기에 작성
+
+        // TODO 4 : delete product.stock;
+        //          console.log('stock 있음? ' + ('stock' in product) + ' / product.stock : ' + product.stock);
+        // ✏️ 여기에 작성
+
+        // TODO 5 : console.log('속성 개수 : ' + Object.keys(product).length);   ← name · price · made in · color
+        // ✏️ 여기에 작성
+
+        // TODO 6 : console.log('회원 도시 : ' + user.address.city + ' (우편번호 ' + user.address.zip + ')');
+        // ✏️ 여기에 작성
+
+        // TODO 7 : console.log('회사명 : ' + (user.company?.name ?? '미등록'));
+        //          (먼저 user.company.name 으로 실행해 어떤 오류가 나는지 확인해 본 뒤 고친다)
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) product.made in 이라고 쓰면 어떤 일이 생길까?
+        //   2) 재고가 0 일 때 product.stock || '정보 없음' 과 product.stock ?? '정보 없음' 의 결과는 각각?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

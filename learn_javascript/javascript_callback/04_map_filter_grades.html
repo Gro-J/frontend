@@ -37,48 +37,23 @@
         // TODO 1 : const averages = students.map(s => { ... return { name: s.name, avg: 평균 }; });
         //          평균 = (kor + eng + math) / 3 → Math.round(평균 * 10) / 10
         // ✏️ 여기에 작성
-        const averages = students.map(s => {
-            const avg = (s.kor + s.eng + s.math) / 3;
-            return { name: s.name, avg: Math.round(avg * 10) / 10 };
-        });
-
+        
         // TODO 2 : function toGrade(avg) — if / else if 로 'A' ~ 'F' 를 return
         // ✏️ 여기에 작성
-        function toGrade(avg) {
-            if (avg >= 90) {
-                return 'A';
-            } else if (avg >= 80) {
-                return 'B';
-            } else if (avg >= 70) {
-                return 'C';
-            } else if (avg >= 60) {
-                return 'D';
-            } else {
-                return 'F';
-            }
-        }
 
         // TODO 3 : const labels = averages.map(a => a.name + '(' + toGrade(a.avg) + ')');
         //          console.log('등급 : ' + labels.join(', '));
         // ✏️ 여기에 작성
-        //          (출력 순서를 맞추기 위해 console.log 는 TODO 5 에서 한다)
-        const labels = averages.map(a => a.name + '(' + toGrade(a.avg) + ')');
 
         // TODO 4 : const passed = averages.filter(콜백: avg >= 70);
         //          const failed = averages.filter(콜백: avg < 70);
         // ✏️ 여기에 작성
-        const passed = averages.filter(a => a.avg >= 70);
-        const failed = averages.filter(a => a.avg < 70);
 
         // TODO 5 : 출력
         //          ① console.table(averages.map(a => ({ 이름: a.name, 평균: a.avg })))
         //          ② '등급 : …'   ③ '합격자 n명 : 이름, 이름…'   ④ '불합격자 : 이름, 이름'
         //          (이름 목록은 passed.map(a => a.name).join(', ') 처럼 map + join)
         // ✏️ 여기에 작성
-        console.table(averages.map(a => ({ 이름: a.name, 평균: a.avg })));
-        console.log('등급 : ' + labels.join(', '));
-        console.log('합격자 ' + passed.length + '명 : ' + passed.map(a => a.name).join(', '));
-        console.log('불합격자 : ' + failed.map(a => a.name).join(', '));
 
         // 🤔 생각해 보기
         //   1) 평균을 구하고(map) → 합격자를 고르고(filter) → 이름만 뽑는(map) 과정을 한 줄로 이어 쓸 수 있을까?

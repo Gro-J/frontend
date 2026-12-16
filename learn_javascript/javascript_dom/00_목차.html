@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript 객체(Object) 단계별 실습 — 목차</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; max-width: 900px; margin: 30px auto; color: #222; }
+        h1 { font-size: 22px; margin-bottom: 4px; }
+        p.guide { color: #555; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid #ddd; padding: 10px 8px; vertical-align: top; text-align: left; }
+        th { background: #38761D; color: white; }
+        td.no { font-weight: bold; text-align: center; width: 40px; }
+        td.star { color: #e0a000; white-space: nowrap; }
+        .stage { background: #D9EAD3; border-radius: 10px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+        a { font-weight: bold; color: #1d4f91; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript 객체(Object) 단계별 실습 </h1>
+    <p class="guide">각 파일을 열어 TODO 를 순서대로 완성하고, F12 → Console(10 은 화면)에서 완성 기준과 결과를 비교하세요.</p>
+    <table>
+        <tr><th>No</th><th>단계</th><th>실습 · 학습 목표</th><th>난이도</th></tr>
+        <tr>
+            <td class="no">01</td>
+            <td><span class="stage">기초</span></td>
+            <td><a href="01_object_literal_basics.html">객체 리터럴 기초 — 만들고, 읽고, 바꾸고, 지우기</a><ul><li>{ 키: 값 } 으로 객체를 만들고 점(.) 표기법과 대괄호([]) 표기법으로 값을 읽는다</li><li>변수에 담긴 키 이름으로 접근할 때는 대괄호를 써야 하는 이유를 안다</li><li>속성을 추가 · 수정 · 삭제(delete)하고 in 연산자로 존재 여부를 확인한다</li><li>중첩 객체에 접근하고, 없을 수도 있는 속성은 ?. 와 ?? 로 안전하게 읽는다</li></ul></td>
+            <td class="star">★☆☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">02</td>
+            <td><span class="stage">기초</span></td>
+            <td><a href="02_method_and_this.html">메서드와 this — 은행 계좌 객체 만들기</a><ul><li>객체 안에 함수(메서드)를 만들고, this 로 자기 자신의 속성을 읽고 바꾼다</li><li>메서드가 return this 를 하면 메서드를 이어서 호출(체이닝)할 수 있음을 안다</li><li>화살표 함수를 메서드로 쓰면 this 가 객체를 가리키지 않는 함정을 확인한다</li></ul></td>
+            <td class="star">★★☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">03</td>
+            <td><span class="stage">기초</span></td>
+            <td><a href="03_object_iteration.html">객체 순회 — for...in · keys · values · entries · fromEntries</a><ul><li>for...in 으로 객체의 모든 키를 하나씩 꺼낸다</li><li>Object.keys · values · entries 로 객체를 배열로 바꿔 배열 메서드를 쓸 수 있다</li><li>Object.fromEntries 로 [키, 값] 배열을 다시 객체로 되돌린다</li></ul></td>
+            <td class="star">★★☆☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">04</td>
+            <td><span class="stage">핵심 원리</span></td>
+            <td><a href="04_reference_and_copy.html">참조와 복사 — 같은 객체? 다른 객체?</a><ul><li>원시값(숫자 · 문자열)은 값이 복사되고, 객체는 "참조(주소)"가 복사됨을 설명할 수 있다</li><li>=== 로 객체를 비교하면 내용이 아니라 같은 객체인지를 비교함을 안다</li><li>전개 연산자({...obj})는 얕은 복사, structuredClone 은 깊은 복사임을 구분한다</li><li>const 객체도 속성은 바뀐다는 것과 Object.freeze 의 역할을 안다</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">05</td>
+            <td><span class="stage">모던 문법</span></td>
+            <td><a href="05_destructuring_spread.html">구조 분해 할당 · 전개 연산자 · 단축 속성 — 모던 객체 문법</a><ul><li>객체 · 배열 구조 분해로 필요한 값만 꺼내고, 이름 바꾸기 · 기본값 · 나머지(rest)를 쓴다</li><li>함수 매개변수를 객체 구조 분해로 받아 "옵션 객체" 패턴을 만든다</li><li>전개 연산자로 기본 설정과 사용자 설정을 병합한다</li><li>단축 속성과 계산된 속성 이름으로 객체를 짧게 만든다</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">06</td>
+            <td><span class="stage">실무 데이터</span></td>
+            <td><a href="06_object_array_crud.html">객체 배열 CRUD — 회원 관리 (추가 · 조회 · 수정 · 삭제)</a><ul><li>실무 데이터의 기본 형태인 "객체 배열"에 추가(Create) · 조회(Read) · 수정(Update) · 삭제(Delete)를 구현한다</li><li>원본을 직접 고치지 않고 새 배열 · 새 객체를 만드는 불변 업데이트(map + 전개, filter)를 익힌다</li><li>id 자동 증가와 중복 검사처럼 실무에서 꼭 필요한 처리를 넣는다</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">07</td>
+            <td><span class="stage">실무 데이터</span></td>
+            <td><a href="07_json_api_transform.html">JSON 과 API 응답 데이터 변환 — 실무 데이터 다루기</a><ul><li>JSON.parse 로 서버 응답 문자열을 객체로, JSON.stringify 로 객체를 전송용 문자열로 바꾼다</li><li>깊게 중첩된 데이터에서 없을 수도 있는 값을 ?. 와 ?? 로 안전하게 읽는다</li><li>API 원본 데이터를 화면에 필요한 모양으로 변환(map)하고 그룹별로 집계(reduce)한다</li><li>JSON 을 이용한 복사의 한계(Date · undefined)를 확인한다</li></ul></td>
+            <td class="star">★★★★☆</td>
+        </tr>
+        <tr>
+            <td class="no">08</td>
+            <td><span class="stage">class</span></td>
+            <td><a href="08_constructor_and_class.html">생성자 함수와 class — 같은 모양의 객체를 찍어 내기</a><ul><li>new 와 생성자 함수로 같은 구조의 객체를 여러 개 만들고, 공통 메서드는 prototype 에 둔다</li><li>class 문법(constructor · 메서드 · getter · setter · static)으로 같은 일을 더 읽기 쉽게 작성한다</li><li>setter 로 잘못된 값이 들어오는 것을 막는다(유효성 검사)</li></ul></td>
+            <td class="star">★★★☆☆</td>
+        </tr>
+        <tr>
+            <td class="no">09</td>
+            <td><span class="stage">class</span></td>
+            <td><a href="09_class_inheritance.html">class 상속 · 오버라이딩 · #private · 다형성 — 상품 관리</a><ul><li>extends 와 super 로 부모 클래스의 기능을 물려받고 필요한 부분만 바꾼다(오버라이딩)</li><li>#private 필드로 외부에서 함부로 바꾸면 안 되는 값(재고)을 숨기고 메서드로만 바꾸게 한다</li><li>서로 다른 클래스의 객체를 같은 메서드 이름으로 다루는 다형성을 이해한다</li><li>잘못된 요청은 throw new Error 로 알리고 try/catch 로 처리한다</li></ul></td>
+            <td class="star">★★★★☆</td>
+        </tr>
+        <tr>
+            <td class="no">10</td>
+            <td><span class="stage">종합 프로젝트</span></td>
+            <td><a href="10_library_project.html">종합 프로젝트 — 도서 대출 관리 (class · 객체 배열 · JSON · localStorage · DOM)</a><ul><li>데이터(Book) 와 데이터를 다루는 규칙(Library) 을 class 로 나누어 설계한다</li><li>객체 배열을 JSON 으로 바꿔 localStorage 에 저장하고, 다시 불러와 class 인스턴스로 복원한다</li><li>화면은 "데이터 → render()" 한 방향으로 그리고, 버튼은 data-* 속성과 이벤트 위임으로 처리한다</li></ul></td>
+            <td class="star">★★★★★</td>
+        </tr>
+    </table>
+</body>
+</html>

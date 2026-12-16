@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 07 · JSON 과 API 응답 데이터 변환</title>
+    <!--
+    =====================================================================
+     [객체 07] JSON 과 API 응답 데이터 변환 — 실무 데이터 다루기         ★★★★☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · JSON.parse 로 서버 응답 문자열을 객체로, JSON.stringify 로 객체를 전송용 문자열로 바꾼다
+       · 깊게 중첩된 데이터에서 없을 수도 있는 값을 ?. 와 ?? 로 안전하게 읽는다
+       · API 원본 데이터를 화면에 필요한 모양으로 변환(map)하고 그룹별로 집계(reduce)한다
+       · JSON 을 이용한 복사의 한계(Date · undefined)를 확인한다
+     📌 요구사항
+       ① const res = JSON.parse(responseText); → '응답 상태 : ok · 주문 3건'
+       ② 주문마다 '1번 김철수 · 서울' 출력 — 주소가 없으면 '주소 미등록' (?. 와 ??)
+       ③ 화면용 데이터로 변환 : { 주문번호, 고객, 상품수, 금액, 할인, 결제 }
+          상품수 = 수량(qty) 합계 · 금액 = price × qty 합계 · 할인 = Math.round(금액 × 쿠폰 할인율, 쿠폰 없으면 0) · 결제 = 금액 - 할인
+          → console.table
+       ④ 도시별 결제 합계 객체 (reduce) → JSON.stringify 출력
+       ⑤ 전송 데이터 { count, total } 을 JSON.stringify 로 출력
+       ⑥ Date · undefined 가 들어 있는 객체를 JSON 으로 복사하면 어떻게 바뀌는지 확인
+     ✅ 완성 기준 (F12 → Console)
+        응답 상태 : ok · 주문 3건
+        1번 김철수 · 서울
+        2번 이영희 · 주소 미등록
+        3번 박민수 · 부산
+        (console.table : 3행 — 1 김철수 3개 117000 0 117000 / 2 이영희 1개 219000 21900 197100 / 3 박민수 3개 15000 0 15000)
+        도시별 결제 : {"서울":117000,"주소 미등록":197100,"부산":15000}
+        전송 데이터 : {"count":3,"total":329100}
+        JSON 복사 후 at : string / memo 있음? false
+    =====================================================================
+    -->
+    <script>
+        // 서버에서 받았다고 가정한 응답 (문자열)
+        const responseText = '{"status":"ok","data":{"orders":[' +
+            '{"id":1,"user":{"name":"김철수","address":{"city":"서울"}},"items":[{"name":"키보드","price":59000,"qty":1},{"name":"마우스","price":29000,"qty":2}],"coupon":null},' +
+            '{"id":2,"user":{"name":"이영희"},"items":[{"name":"모니터","price":219000,"qty":1}],"coupon":{"code":"WELCOME","rate":0.1}},' +
+            '{"id":3,"user":{"name":"박민수","address":{"city":"부산"}},"items":[{"name":"USB 케이블","price":5000,"qty":3}]}' +
+            ']}}';
+
+        // TODO 1 : const res = JSON.parse(responseText);   const orders = res.data.orders;
+        //          console.log('응답 상태 : ' + res.status + ' · 주문 ' + orders.length + '건');
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const cityOf = o => o.user.address?.city ?? '주소 미등록';
+        //          orders.forEach(o => console.log(o.id + '번 ' + o.user.name + ' · ' + cityOf(o)));
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const rows = orders.map(o => {
+        //              const 금액 = o.items.reduce((s, it) => s + it.price * it.qty, 0);
+        //              const 할인 = Math.round(금액 * (o.coupon?.rate ?? 0));
+        //              return { 주문번호: o.id, 고객: o.user.name, 상품수: 수량 합계 + '개', 금액, 할인, 결제: 금액 - 할인 };
+        //          });
+        //          console.table(rows);
+        // ✏️ 여기에 작성
+
+        // TODO 4 : const byCity = orders.reduce((acc, o, i) => {
+        //              const city = cityOf(o);
+        //              acc[city] = (acc[city] || 0) + rows[i].결제;
+        //              return acc;
+        //          }, {});
+        //          console.log('도시별 결제 : ' + JSON.stringify(byCity));
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const payload = { count: rows.length, total: rows.reduce((s, r) => s + r.결제, 0) };
+        //          console.log('전송 데이터 : ' + JSON.stringify(payload));
+        // ✏️ 여기에 작성
+
+        // TODO 6 : const withDate = { at: new Date('2026-12-15T00:00:00Z'), memo: undefined };
+        //          const copied = JSON.parse(JSON.stringify(withDate));
+        //          console.log('JSON 복사 후 at : ' + typeof copied.at + ' / memo 있음? ' + ('memo' in copied));
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) 서버가 실수로 잘린 문자열 '{"status":"ok"' 을 보냈다면 JSON.parse 에서 어떤 일이 생길까? 어떻게 대비할까?
+        //   2) 화면용 데이터(rows)를 따로 만들지 않고 orders 를 그대로 화면에 그리면 어떤 불편이 있을까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 10 · 종합 프로젝트 도서 대출 관리</title>
+    <!--
+    =====================================================================
+     [객체 10] 종합 프로젝트 — 도서 대출 관리 (class · 객체 배열 · JSON · localStorage · DOM)  ★★★★★
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · 데이터(Book) 와 데이터를 다루는 규칙(Library) 을 class 로 나누어 설계한다
+       · 객체 배열을 JSON 으로 바꿔 localStorage 에 저장하고, 다시 불러와 class 인스턴스로 복원한다
+       · 화면은 "데이터 → render()" 한 방향으로 그리고, 버튼은 data-* 속성과 이벤트 위임으로 처리한다
+     📌 요구사항
+       ① class Book : constructor({ id, title, author, borrower = null }) — 객체 하나로 받기(구조 분해)
+          get isBorrowed() : borrower 가 있으면 true
+       ② class Library
+          constructor(key) : 저장 키 · this.books = this.load()
+          load()   : localStorage 의 JSON → 없으면 SEED → 각 객체를 new Book(…) 으로 복원
+          save()   : localStorage.setItem(key, JSON.stringify(this.books))
+          add(title, author) : 빈 값이면 '제목과 저자를 입력하세요' · 같은 제목이면 '이미 등록된 도서입니다' 를 return
+                               성공하면 id = 가장 큰 id + 1 로 추가 → save → '등록 완료 : 제목' return
+          borrow(id, name) : 이름이 비면 '대출자 이름을 입력하세요' · 이미 대출 중이면 '이미 대출 중인 도서입니다'
+                             성공하면 borrower 저장 → save → '대출 완료 : 제목 → 이름' return
+          giveBack(id) : borrower 를 null 로 → save → '반납 완료 : 제목' return
+          search(keyword) : 제목 또는 저자에 keyword 가 포함된 책 배열 return
+          get stats() : { total, borrowed, available } 객체 return
+          reset() : localStorage.removeItem(key) → this.books = this.load() → '초기화 완료' return
+       ③ render() : 검색어로 걸러 #book-list 에 그리기 (대출 가능 → [대출] 버튼 · 대출 중 → '대출 중 (이름)' + [반납] 버튼)
+          버튼에는 data-action="borrow|return" · data-id 를 넣는다
+          #stats 에 '전체 n권 · 대출 중 n권 · 대출 가능 n권'
+       ④ 이벤트 : #book-form submit(추가) · #keyword input(검색) · #book-list click(이벤트 위임) · #reset click
+          모든 처리 결과 문구는 #message 에 표시하고 render()
+     ✅ 완성 기준 (브라우저 화면)
+        · 처음 : 4권 · '전체 4권 · 대출 중 0권 · 대출 가능 4권'
+        · 대출자 이름 없이 [대출] → '대출자 이름을 입력하세요'
+        · 대출자 '김민준' 입력 → '클린 코드' [대출] → '대출 완료 : 클린 코드 → 김민준' · '대출 중 1권 · 대출 가능 3권'
+        · '이펙티브 타입스크립트 / 댄 밴더캄' 등록 → 전체 5권 · 같은 제목 다시 등록 → '이미 등록된 도서입니다'
+        · 검색 '자바스크립트' → 2권만 표시
+        · 새로고침해도 대출 · 등록 상태 유지 (localStorage) · [초기화] → 처음 4권
+        · '클린 코드' [반납] → '반납 완료 : 클린 코드'
+    =====================================================================
+    -->
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; max-width: 720px; margin: 30px auto; color: #222; }
+        form, .tools { display: flex; gap: 8px; margin-bottom: 10px; }
+        input { padding: 6px 10px; }
+        form input { flex: 1; }
+        #stats { font-weight: bold; }
+        #message { min-height: 22px; color: #1d4f91; }
+        #book-list { list-style: none; padding: 0; }
+        #book-list li { display: flex; align-items: center; gap: 10px; border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; }
+        #book-list .info { flex: 1; }
+        #book-list .author { color: #777; font-size: 13px; }
+        #book-list .borrowed { color: #b42318; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>도서 대출 관리</h1>
+    <form id="book-form">
+        <input id="title" placeholder="도서 제목">
+        <input id="author" placeholder="저자">
+        <button type="submit">도서 등록</button>
+    </form>
+    <div class="tools">
+        <input id="borrower" placeholder="대출자 이름">
+        <input type="search" id="keyword" placeholder="제목 · 저자 검색">
+        <button id="reset" type="button">초기화</button>
+    </div>
+    <p id="stats"></p>
+    <p id="message"></p>
+    <ul id="book-list"></ul>
+
+    <script>
+        const STORAGE_KEY = 'library-books';
+        const SEED = [
+            { id: 1, title: '모던 자바스크립트 Deep Dive', author: '이웅모' },
+            { id: 2, title: '자바스크립트 완벽 가이드', author: '데이비드 플래너건' },
+            { id: 3, title: '클린 코드', author: '로버트 C. 마틴' },
+            { id: 4, title: '리팩터링 2판', author: '마틴 파울러' }
+        ];
+        const $ = id => document.getElementById(id);
+
+        // TODO 1 : class Book
+        //          constructor({ id, title, author, borrower = null }) { this.id = id; … }
+        //          get isBorrowed() { return this.borrower !== null; }
+        // ✏️ 여기에 작성
+
+        // TODO 2 : class Library — constructor · load · save · add · borrow · giveBack · search · get stats · reset
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const library = new Library(STORAGE_KEY);
+        //          function render() { … } — library.search($('keyword').value) 를 map 으로 li HTML 로 → #book-list
+        //          대출 가능 : <button data-action="borrow" data-id="${book.id}">대출</button>
+        //          대출 중   : <span class="borrowed">대출 중 (이름)</span> <button data-action="return" data-id="${book.id}">반납</button>
+        //          const { total, borrowed, available } = library.stats;  → #stats
+        //          function show(message) { $('message').textContent = message; render(); }   ← 결과 문구 표시 + 다시 그리기
+        // ✏️ 여기에 작성
+
+        // TODO 4 : 이벤트 연결
+        //          $('book-form') submit : preventDefault → show(library.add(제목, 저자)) → 성공이면 입력창 비우기
+        //          $('keyword') input    : render()
+        //          $('book-list') click  : const { action, id } = e.target.dataset;  action 이 없으면 return
+        //                                  borrow → show(library.borrow(Number(id), $('borrower').value))
+        //                                  return → show(library.giveBack(Number(id)))
+        //          $('reset') click      : show(library.reset())
+        //          마지막에 render();
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) load() 에서 new Book(…) 으로 복원하지 않고 JSON 에서 꺼낸 객체를 그대로 쓰면 어디가 고장 날까?
+        //   2) 대출 기한(빌린 날짜 + 14일)과 연체 표시를 추가하려면 Book · Library · render 중 어디를 고쳐야 할까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</body>
+</html>

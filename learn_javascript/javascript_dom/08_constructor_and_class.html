@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 08 · 생성자 함수와 class</title>
+    <!--
+    =====================================================================
+     [객체 08] 생성자 함수와 class — 같은 모양의 객체를 찍어 내기        ★★★☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · new 와 생성자 함수로 같은 구조의 객체를 여러 개 만들고, 공통 메서드는 prototype 에 둔다
+       · class 문법(constructor · 메서드 · getter · setter · static)으로 같은 일을 더 읽기 쉽게 작성한다
+       · setter 로 잘못된 값이 들어오는 것을 막는다(유효성 검사)
+     📌 요구사항
+       ① 생성자 함수 Product(name, price) + Product.prototype.label() → '마우스 29,000원'
+          인스턴스 자신이 가진 속성 이름(Object.keys) 출력 → label 은 prototype 에 있어 나오지 않음
+       ② class Member
+          constructor(name, email, point = 0) — this.name · this.email(← setter 를 거침) · this.point
+          addPoint(n) : 포인트 증가 후 return this (체이닝)
+          get grade() : 1000 이상 'GOLD' · 500 이상 'SILVER' · 그 외 'BASIC'
+          set email(value) : '@' 가 없으면 '잘못된 이메일 : 값' 출력 후 무시 · 있으면 this._email 에 저장
+          get email() : this._email 을 return
+          static compare(a, b) : 포인트 내림차순 비교 콜백
+       ③ m1 = 김민준(포인트 0) → addPoint(300).addPoint(400) → '김민준 : 700점 · SILVER'
+       ④ m1.email = 'wrong-email' 시도 → 경고 출력, 이메일 유지 확인
+       ⑤ m2 = 이서연 1200점, m3 = 박도윤 100점 → [m1, m2, m3].sort(Member.compare) 로 순위 출력
+       ⑥ instanceof 와 typeof Member 출력
+     ✅ 완성 기준 (F12 → Console)
+        마우스 29,000원
+        p 자신의 속성 : name,price
+        김민준 : 700점 · SILVER
+        잘못된 이메일 : wrong-email
+        이메일 유지 : minjun@test.com
+        포인트 순위 : 이서연(GOLD) > 김민준(SILVER) > 박도윤(BASIC)
+        m1 instanceof Member : true / typeof Member : function
+    =====================================================================
+    -->
+    <script>
+        const won = n => n.toLocaleString('ko-KR') + '원';
+
+        // TODO 1 : function Product(name, price) { this.name = name; this.price = price; }
+        //          Product.prototype.label = function () { return this.name + ' ' + won(this.price); };
+        //          const p = new Product('마우스', 29000);
+        //          console.log(p.label());   console.log('p 자신의 속성 : ' + Object.keys(p));
+        // ✏️ 여기에 작성
+
+        // TODO 2 : class Member { constructor · addPoint · get grade · set email · get email · static compare }
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const m1 = new Member('김민준', 'minjun@test.com');
+        //          m1.addPoint(300).addPoint(400);
+        //          console.log(m1.name + ' : ' + m1.point + '점 · ' + m1.grade);
+        // ✏️ 여기에 작성
+
+        // TODO 4 : m1.email = 'wrong-email';   console.log('이메일 유지 : ' + m1.email);
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const m2 = new Member('이서연', 'seoyeon@test.com', 1200);
+        //          const m3 = new Member('박도윤', 'doyun@test.com', 100);
+        //          [m1, m2, m3].sort(Member.compare).map(m => m.name + '(' + m.grade + ')').join(' > ')
+        // ✏️ 여기에 작성
+
+        // TODO 6 : console.log('m1 instanceof Member : ' + (m1 instanceof Member) + ' / typeof Member : ' + typeof Member);
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) new 를 빼고 const x = Product('키보드', 59000); 처럼 호출하면 x 와 this 는 각각 무엇이 될까?
+        //   2) grade 를 속성(this.grade = 'BASIC')으로 저장하지 않고 getter 로 만든 이유는 무엇일까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 06 · 객체 배열 CRUD — 회원 관리</title>
+    <!--
+    =====================================================================
+     [객체 06] 객체 배열 CRUD — 회원 관리 (추가 · 조회 · 수정 · 삭제)     ★★★☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · 실무 데이터의 기본 형태인 "객체 배열"에 추가(Create) · 조회(Read) · 수정(Update) · 삭제(Delete)를 구현한다
+       · 원본을 직접 고치지 않고 새 배열 · 새 객체를 만드는 불변 업데이트(map + 전개, filter)를 익힌다
+       · id 자동 증가와 중복 검사처럼 실무에서 꼭 필요한 처리를 넣는다
+     📌 요구사항
+       ① addMember(name, email) : 이메일이 이미 있으면 '추가 실패 : 이미 등록된 이메일 (이메일)' 출력 후 null return
+          없으면 { id: nextId++, name, email, active: true } 를 members 에 추가(새 배열)하고 그 회원을 return
+       ② findMember(id) : find 로 찾고 없으면 null return
+       ③ updateMember(id, changes) : map + { ...m, ...changes } 로 해당 회원만 바꾼 새 배열 → 바뀐 회원 return
+       ④ deleteMember(id) : filter 로 지운 새 배열 → 실제로 지웠으면 true, 없던 id 면 false
+       ⑤ 아래 [실행] 순서대로 호출 · 출력하고 활성 회원 목록과 console.table 출력
+       ⑥ 수정 전에 잡아 둔 배열(before)의 데이터가 그대로인지 확인 (불변 업데이트)
+     ✅ 완성 기준 (F12 → Console)
+        추가 : 4번 최하은
+        추가 실패 : 이미 등록된 이메일 (minjun@test.com)
+        수정 : 3번 → 박도윤(복귀) · 활성
+        수정 전 배열의 3번 이름 : 박도윤
+        삭제 2번 : true
+        삭제 99번 : false
+        조회 4번 : 최하은 / 조회 2번 : null
+        활성 회원 3명 : 김민준, 박도윤(복귀), 최하은
+        (console.table : 3행 — id · name · email · active)
+    =====================================================================
+    -->
+    <script>
+        let nextId = 4;
+        let members = [
+            { id: 1, name: '김민준', email: 'minjun@test.com', active: true },
+            { id: 2, name: '이서연', email: 'seoyeon@test.com', active: true },
+            { id: 3, name: '박도윤', email: 'doyun@test.com', active: false }
+        ];
+
+        // TODO 1 : function addMember(name, email)
+        //          if (members.some(m => m.email === email)) { console.log('추가 실패 : …'); return null; }
+        //          const member = { id: nextId++, name, email, active: true };
+        //          members = [...members, member];   return member;
+        // ✏️ 여기에 작성
+
+        // TODO 2 : function findMember(id) — return members.find(m => m.id === id) ?? null;
+        // ✏️ 여기에 작성
+
+        // TODO 3 : function updateMember(id, changes)
+        //          members = members.map(m => (m.id === id ? { ...m, ...changes } : m));
+        //          return findMember(id);
+        // ✏️ 여기에 작성
+
+        // TODO 4 : function deleteMember(id)
+        //          const before = members.length;  members = members.filter(m => m.id !== id);
+        //          return members.length !== before;
+        // ✏️ 여기에 작성
+
+        // TODO 5 : [실행]
+        //          ① const added = addMember('최하은', 'haeun@test.com');  → '추가 : 4번 최하은'
+        //          ② addMember('중복회원', 'minjun@test.com');
+        //          ③ const before = members;   ← 수정 전 배열을 잡아 둔다
+        //             const updated = updateMember(3, { name: '박도윤(복귀)', active: true });
+        //             '수정 : 3번 → 박도윤(복귀) · 활성'  (active 가 true 면 '활성', 아니면 '휴면')
+        //          ④ console.log('수정 전 배열의 3번 이름 : ' + before.find(m => m.id === 3).name);
+        //          ⑤ '삭제 2번 : ' + deleteMember(2)  /  '삭제 99번 : ' + deleteMember(99)
+        //          ⑥ '조회 4번 : ' + findMember(4).name + ' / 조회 2번 : ' + findMember(2)
+        //          ⑦ 활성 회원 : members.filter(m => m.active) → '활성 회원 3명 : 이름, 이름, 이름'
+        //          ⑧ console.table(members);
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) 회원을 삭제한 뒤 새 회원을 추가하면 id 는 2 가 될까 5 가 될까? 어느 쪽이 안전할까?
+        //   2) members 가 회원 10만 명이라면 findMember 가 매번 find 로 찾는 방식은 어떤 점이 아쉬울까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

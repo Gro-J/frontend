@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 02 · 메서드와 this — 은행 계좌</title>
+    <!--
+    =====================================================================
+     [객체 02] 메서드와 this — 은행 계좌 객체 만들기                    ★★☆☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · 객체 안에 함수(메서드)를 만들고, this 로 자기 자신의 속성을 읽고 바꾼다
+       · 메서드가 return this 를 하면 메서드를 이어서 호출(체이닝)할 수 있음을 안다
+       · 화살표 함수를 메서드로 쓰면 this 가 객체를 가리키지 않는 함정을 확인한다
+     📌 요구사항
+       ① 함수 won(n) : n.toLocaleString('ko-KR') + '원'
+       ② account 객체 : owner '김민준', balance 10000, history 빈 배열 + 메서드 3개 (메서드 축약 문법)
+          deposit(amount) : 0 이하면 '입금 실패 : 0원 이하' 출력 · 아니면 잔액 증가, history 에 '+금액' 기록
+          withdraw(amount) : 잔액보다 크면 '출금 실패 : 잔액 부족 (잔액 x원)' 출력 · 아니면 잔액 감소, '-금액' 기록
+          info() : '김민준님 잔액 x원' 을 return
+          deposit · withdraw 는 성공 · 실패 모두 마지막에 return this
+       ③ 체이닝 : account.deposit(5000).withdraw(3000).withdraw(50000).deposit(-100)
+       ④ info() 와 거래 내역(join) 출력
+       ⑤ 화살표 함수 메서드와 일반 메서드의 this 비교
+     ✅ 완성 기준 (F12 → Console)
+        출금 실패 : 잔액 부족 (잔액 12,000원)
+        입금 실패 : 0원 이하
+        김민준님 잔액 12,000원
+        거래 내역 : +5000, -3000
+        안녕하세요, undefined님
+        안녕하세요, 이서연님
+    =====================================================================
+    -->
+    <script>
+        // TODO 1 : const won = n => n.toLocaleString('ko-KR') + '원';
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const account = {
+        //              owner: '김민준', balance: 10000, history: [],
+        //              deposit(amount) { … return this; },
+        //              withdraw(amount) { … return this; },
+        //              info() { return this.owner + '님 잔액 ' + won(this.balance); }
+        //          };
+        // ✏️ 여기에 작성
+
+        // TODO 3 : account.deposit(5000).withdraw(3000).withdraw(50000).deposit(-100);
+        // ✏️ 여기에 작성
+
+        // TODO 4 : console.log(account.info());
+        //          console.log('거래 내역 : ' + account.history.join(', '));
+        // ✏️ 여기에 작성
+
+        // TODO 5 : this 비교
+        //          const wrong = { owner: '이서연', hello: () => '안녕하세요, ' + this.owner + '님' };
+        //          const right = { owner: '이서연', hello() { return '안녕하세요, ' + this.owner + '님'; } };
+        //          console.log(wrong.hello());  console.log(right.hello());
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) const f = account.info;  f();  처럼 메서드를 변수에 꺼내서 호출하면 this 는 무엇이 될까?
+        //   2) 잔액을 account.balance = 999999 처럼 밖에서 마음대로 바꿀 수 있다. 어떻게 막을 수 있을까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

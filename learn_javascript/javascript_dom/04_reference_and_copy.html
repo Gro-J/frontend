@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 04 · 참조와 복사</title>
+    <!--
+    =====================================================================
+     [객체 04] 참조와 복사 — 같은 객체? 다른 객체?                      ★★★☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · 원시값(숫자 · 문자열)은 값이 복사되고, 객체는 "참조(주소)"가 복사됨을 설명할 수 있다
+       · === 로 객체를 비교하면 내용이 아니라 같은 객체인지를 비교함을 안다
+       · 전개 연산자({...obj})는 얕은 복사, structuredClone 은 깊은 복사임을 구분한다
+       · const 객체도 속성은 바뀐다는 것과 Object.freeze 의 역할을 안다
+     📌 요구사항
+       ① 원시값 : let a = 10; let b = a; b = 20; → a 와 b 출력
+       ② 참조 : const p1 = { name: '마우스', price: 29000 }; const p2 = p1; p2.price = 0; → p1.price, p1 === p2
+       ③ 내용이 같은 두 객체 { x: 1 } === { x: 1 } 비교
+       ④ 얕은 복사 : const copy = { ...user }; copy.name 변경, copy.address.city 변경 → user 확인
+       ⑤ 깊은 복사 : const deep = structuredClone(user); deep.address.city 변경 → user · deep 확인
+       ⑥ const settings 의 속성 변경 / Object.freeze 한 config 의 속성 변경 시도
+     ✅ 완성 기준 (F12 → Console)
+        a = 10, b = 20
+        p1.price = 0
+        p1 === p2 : true
+        {x:1} === {x:1} : false
+        user.name = 김민준 / user.address.city = 부산
+        user.address.city = 부산 / deep.address.city = 대구
+        settings.volume = 8
+        config.theme = dark (frozen: true)
+    =====================================================================
+    -->
+    <script>
+        const user = { name: '김민준', address: { city: '서울' } };
+
+        // TODO 1 : let a = 10;  let b = a;  b = 20;  console.log('a = ' + a + ', b = ' + b);
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const p1 = { name: '마우스', price: 29000 };  const p2 = p1;  p2.price = 0;
+        //          console.log('p1.price = ' + p1.price);  console.log('p1 === p2 : ' + (p1 === p2));
+        // ✏️ 여기에 작성
+
+        // TODO 3 : console.log('{x:1} === {x:1} : ' + ({ x: 1 } === { x: 1 }));
+        // ✏️ 여기에 작성
+
+        // TODO 4 : const copy = { ...user };  copy.name = '이서연';  copy.address.city = '부산';
+        //          console.log('user.name = ' + user.name + ' / user.address.city = ' + user.address.city);
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const deep = structuredClone(user);  deep.address.city = '대구';
+        //          console.log('user.address.city = ' + user.address.city + ' / deep.address.city = ' + deep.address.city);
+        // ✏️ 여기에 작성
+
+        // TODO 6 : const settings = { volume: 5 };  settings.volume = 8;  → 'settings.volume = 8'
+        //          const config = Object.freeze({ theme: 'dark' });  config.theme = 'light';
+        //          console.log('config.theme = ' + config.theme + ' (frozen: ' + Object.isFrozen(config) + ')');
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) 함수에 객체를 넘기고 함수 안에서 속성을 바꾸면 함수 밖의 객체도 바뀔까? 왜 그럴까?
+        //   2) 장바구니 상태를 바꿀 때 "원본을 고치지 않고 새 객체를 만든다(불변 업데이트)" 는 방식이 왜 실무에서 권장될까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

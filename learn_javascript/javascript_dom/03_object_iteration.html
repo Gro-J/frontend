@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 03 · 객체 순회 — 성적표와 가격표</title>
+    <!--
+    =====================================================================
+     [객체 03] 객체 순회 — for...in · keys · values · entries · fromEntries  ★★☆☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · for...in 으로 객체의 모든 키를 하나씩 꺼낸다
+       · Object.keys · values · entries 로 객체를 배열로 바꿔 배열 메서드를 쓸 수 있다
+       · Object.fromEntries 로 [키, 값] 배열을 다시 객체로 되돌린다
+     📌 요구사항
+       ① for...in 으로 scores 의 '과목 : 점수점' 출력
+       ② Object.keys 로 과목 목록, Object.values + reduce 로 합계 · 평균
+       ③ Object.entries + reduce 로 최고 점수 과목 찾기
+       ④ Object.entries + filter + map 으로 90점 이상 과목 이름
+       ⑤ prices 의 모든 가격을 10% 올린 새 객체 만들기 (entries → map → fromEntries, 반올림)
+          → JSON.stringify 로 출력, 원본 prices 는 그대로인지 확인
+     ✅ 완성 기준 (F12 → Console)
+        국어 : 92점
+        영어 : 85점
+        수학 : 78점
+        과학 : 95점
+        과목 : 국어, 영어, 수학, 과학
+        합계 350 · 평균 87.5
+        최고 점수 : 과학 95점
+        90점 이상 : 국어, 과학
+        인상 가격 : {"아메리카노":4950,"카페라떼":5500,"바닐라라떼":6050}
+        원본 아메리카노 : 4500
+    =====================================================================
+    -->
+    <script>
+        const scores = { 국어: 92, 영어: 85, 수학: 78, 과학: 95 };
+        const prices = { 아메리카노: 4500, 카페라떼: 5000, 바닐라라떼: 5500 };
+
+        // TODO 1 : for (const subject in scores) { console.log(subject + ' : ' + scores[subject] + '점'); }
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const subjects = Object.keys(scores);   const values = Object.values(scores);
+        //          합계 = values.reduce(…, 0)  평균 = 합계 / values.length
+        //          '과목 : …' 과 '합계 350 · 평균 87.5' 출력
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const [bestSubject, bestScore] = Object.entries(scores).reduce((best, cur) => (cur[1] > best[1] ? cur : best));
+        //          console.log('최고 점수 : ' + bestSubject + ' ' + bestScore + '점');
+        // ✏️ 여기에 작성
+
+        // TODO 4 : Object.entries(scores).filter(([, score]) => score >= 90).map(([subject]) => subject)
+        //          → '90점 이상 : 국어, 과학'
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const raised = Object.fromEntries(
+        //              Object.entries(prices).map(([menu, price]) => [menu, Math.round(price * 1.1)])
+        //          );
+        //          console.log('인상 가격 : ' + JSON.stringify(raised));
+        //          console.log('원본 아메리카노 : ' + prices.아메리카노);
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) for...in 대신 for (const [subject, score] of Object.entries(scores)) 로 쓰면 무엇이 편할까?
+        //   2) 객체에는 map 이나 filter 메서드가 없다. 그래도 객체 데이터를 걸러 내려면 어떤 순서로 처리하면 될까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

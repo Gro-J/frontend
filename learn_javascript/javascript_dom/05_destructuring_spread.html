@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 05 · 구조 분해 · 전개 · 단축 속성</title>
+    <!--
+    =====================================================================
+     [객체 05] 구조 분해 할당 · 전개 연산자 · 단축 속성 — 모던 객체 문법   ★★★☆☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · 객체 · 배열 구조 분해로 필요한 값만 꺼내고, 이름 바꾸기 · 기본값 · 나머지(rest)를 쓴다
+       · 함수 매개변수를 객체 구조 분해로 받아 "옵션 객체" 패턴을 만든다
+       · 전개 연산자로 기본 설정과 사용자 설정을 병합한다
+       · 단축 속성과 계산된 속성 이름으로 객체를 짧게 만든다
+     📌 요구사항
+       ① const { id, total } = order;
+       ② total 을 amount 로 이름 바꾸고, 없는 coupon 은 기본값 '없음'
+       ③ 중첩 구조 분해로 customer 의 name · grade 꺼내기
+       ④ 배열 구조 분해 + rest : items 의 첫 상품과 나머지 개수
+       ⑤ 객체 rest : items 를 뺀 나머지 속성 이름 출력
+       ⑥ function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) — '[size] text (color)' return
+       ⑦ { ...defaults, ...userOptions } 로 설정 병합
+       ⑧ 단축 속성 { name, age } + 계산된 속성 이름 ['is' + 'Adult']
+     ✅ 완성 기준 (F12 → Console)
+        A-101 / 118000
+        결제 118000 · 쿠폰 없음
+        박도윤 (VIP)
+        첫 상품 : 키보드 / 나머지 2개
+        요약 속성 : ["id","customer","total"]
+        [md] 저장 (green)
+        [md] 확인 (blue)
+        설정 : {"theme":"light","fontSize":18,"autosave":true}
+        회원 : {"name":"최하은","age":24,"isAdult":true}
+    =====================================================================
+    -->
+    <script>
+        const order = {
+            id: 'A-101',
+            customer: { name: '박도윤', grade: 'VIP' },
+            items: ['키보드', '마우스', '패드'],
+            total: 118000
+        };
+
+        // TODO 1 : const { id, total } = order;   console.log(id + ' / ' + total);
+        // ✏️ 여기에 작성
+
+        // TODO 2 : const { total: amount, coupon = '없음' } = order;
+        //          console.log('결제 ' + amount + ' · 쿠폰 ' + coupon);
+        // ✏️ 여기에 작성
+
+        // TODO 3 : const { customer: { name, grade } } = order;   console.log(name + ' (' + grade + ')');
+        // ✏️ 여기에 작성
+
+        // TODO 4 : const [first, ...others] = order.items;
+        //          console.log('첫 상품 : ' + first + ' / 나머지 ' + others.length + '개');
+        // ✏️ 여기에 작성
+
+        // TODO 5 : const { items, ...summary } = order;
+        //          console.log('요약 속성 : ' + JSON.stringify(Object.keys(summary)));
+        // ✏️ 여기에 작성
+
+        // TODO 6 : function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) { return '[' + size + '] ' + text + ' (' + color + ')'; }
+        //          console.log(createButton({ text: '저장', color: 'green' }));   console.log(createButton());
+        // ✏️ 여기에 작성
+
+        // TODO 7 : const defaults = { theme: 'light', fontSize: 14, autosave: true };
+        //          const userOptions = { fontSize: 18 };
+        //          const options = { ...defaults, ...userOptions };   console.log('설정 : ' + JSON.stringify(options));
+        // ✏️ 여기에 작성
+
+        // TODO 8 : const memberName = '최하은';  const age = 24;
+        //          const member = { name: memberName, age, ['is' + 'Adult']: age >= 19 };
+        //          console.log('회원 : ' + JSON.stringify(member));
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) TODO 2 에서 order 에 coupon: null 이 있었다면 coupon 은 '없음' 일까 null 일까?
+        //   2) 설정 병합을 { ...userOptions, ...defaults } 순서로 쓰면 결과가 어떻게 달라질까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>

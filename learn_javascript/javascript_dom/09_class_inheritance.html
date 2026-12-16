@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>객체 09 · class 상속과 캡슐화 — 상품 관리</title>
+    <!--
+    =====================================================================
+     [객체 09] class 상속 · 오버라이딩 · #private · 다형성 — 상품 관리     ★★★★☆
+    =====================================================================
+     ✏️ TODO 주석 아래 "✏️ 여기에 작성" 자리에 코드를 작성하세요. 완성 기준과 결과가 같으면 성공!
+     🎯 학습 목표
+       · extends 와 super 로 부모 클래스의 기능을 물려받고 필요한 부분만 바꾼다(오버라이딩)
+       · #private 필드로 외부에서 함부로 바꾸면 안 되는 값(재고)을 숨기고 메서드로만 바꾸게 한다
+       · 서로 다른 클래스의 객체를 같은 메서드 이름으로 다루는 다형성을 이해한다
+       · 잘못된 요청은 throw new Error 로 알리고 try/catch 로 처리한다
+     📌 요구사항
+       ① class Product
+          #stock (private) · constructor(name, price, stock)
+          get stock() : #stock return (setter 없음 → 읽기 전용)
+          finalPrice() : price return
+          describe() : '[일반] 이름 가격원'  (가격은 finalPrice() 사용)
+          sell(qty) : qty 가 재고보다 많으면 throw new Error('이름 재고 부족 (요청 qty / 재고 n)')
+                      아니면 재고 감소 후 finalPrice() × qty return
+       ② class DigitalProduct extends Product — constructor(name, price, fileSizeMB) : 재고는 Infinity
+          describe() 오버라이딩 : '[디지털] 이름 가격원 · 1200MB'
+       ③ class SaleProduct extends Product — constructor(name, price, stock, rate)
+          finalPrice() 오버라이딩 : Math.round(super.finalPrice() × (1 - rate))
+          describe() 오버라이딩 : super.describe() 의 '[일반]' 을 '[할인 20%]' 로 바꿈
+       ④ 세 종류 상품을 한 배열에 넣고 forEach 로 describe() 출력 (다형성)
+       ⑤ 판매 · 재고 부족(try/catch) · 할인 상품 판매 · 외부에서 재고 변경 시도 · 공개 속성 · instanceof 확인
+     ✅ 완성 기준 (F12 → Console)
+        [일반] 키보드 59,000원
+        [디지털] JS 강의 영상 33,000원 · 1200MB
+        [할인 20%] 모니터 175,200원
+        키보드 2개 판매 : 118,000원 · 남은 재고 3
+        판매 실패 : 키보드 재고 부족 (요청 10 / 재고 3)
+        모니터 1개 판매 : 175,200원
+        외부에서 바꾼 뒤 재고 : 3
+        공개 속성 : name,price
+        모니터 instanceof Product : true
+    =====================================================================
+    -->
+    <script>
+        const won = n => n.toLocaleString('ko-KR') + '원';
+
+        // TODO 1 : class Product { #stock; constructor · get stock · finalPrice · describe · sell }
+        // ✏️ 여기에 작성
+
+        // TODO 2 : class DigitalProduct extends Product
+        //          constructor(name, price, fileSizeMB) { super(name, price, Infinity); this.fileSizeMB = fileSizeMB; }
+        //          describe() { return '[디지털] ' + … + ' · ' + this.fileSizeMB + 'MB'; }
+        // ✏️ 여기에 작성
+
+        // TODO 3 : class SaleProduct extends Product
+        //          constructor(name, price, stock, rate) { super(name, price, stock); this.rate = rate; }
+        //          finalPrice() { return Math.round(super.finalPrice() * (1 - this.rate)); }
+        //          describe() { return super.describe().replace('[일반]', '[할인 ' + Math.round(this.rate * 100) + '%]'); }
+        // ✏️ 여기에 작성
+
+        // TODO 4 : const keyboard = new Product('키보드', 59000, 5);
+        //          const lecture  = new DigitalProduct('JS 강의 영상', 33000, 1200);
+        //          const monitor  = new SaleProduct('모니터', 219000, 3, 0.2);
+        //          [keyboard, lecture, monitor].forEach(item => console.log(item.describe()));
+        // ✏️ 여기에 작성
+
+        // TODO 5 : ① const paid = keyboard.sell(2);  '키보드 2개 판매 : 118,000원 · 남은 재고 3'
+        //          ② try { keyboard.sell(10); } catch (err) { console.log('판매 실패 : ' + err.message); }
+        //          ③ '모니터 1개 판매 : ' + won(monitor.sell(1))      ← 할인가로 계산되는지 확인
+        //          ④ keyboard.stock = 100;  console.log('외부에서 바꾼 뒤 재고 : ' + keyboard.stock);
+        //          ⑤ console.log('공개 속성 : ' + Object.keys(keyboard));
+        //          ⑥ console.log('모니터 instanceof Product : ' + (monitor instanceof Product));
+        // ✏️ 여기에 작성
+
+        // 🤔 생각해 보기
+        //   1) Product 의 describe 에서 this.finalPrice() 대신 this.price 를 썼다면 모니터의 설명은 어떻게 나올까?
+        //   2) sell 에서 재고가 부족할 때 throw 대신 return 0 을 하면 어떤 문제가 생길 수 있을까?
+        // ✏️ 1) 
+        // ✏️ 2) 
+    </script>
+</head>
+<body>
+    <p>F12 → Console 탭에서 결과를 확인하세요.</p>
+</body>
+</html>
