@@ -14,7 +14,8 @@
        · { once: true } 옵션과 이름 있는 콜백의 재사용을 익힌다
      📌 요구사항
        ① 클릭 카운터 : #count-btn 클릭 → '클릭 n회' 를 #count 에 표시
-       ② 글자 수 세기 : #memo 에 input 이벤트 → #chars 에 'n / 100자', 100자 초과 시 #chars 에 class 'over'
+       ② 글자 수 세기 : #memo 에 input 이벤트 → #chars 에 'n / 100자', 100자에 도달하면 #chars 에 class 'over'
+          → 100자를 넘기면 더 이상 입력되지 않음 (textarea 의 maxlength="100")
        ③ 할 일 추가 : #todo-form submit → 새로고침 막기(preventDefault) → 앞뒤 공백 제거 후 빈 값이면 무시
           → <li><span>할 일</span> <button class="del">삭제</button></li> 를 #todo-list 에 추가 → 입력창 비우기
        ④ 이벤트 위임 : #todo-list 에 click 리스너 1개 — 클릭한 대상이 .del 버튼이면 그 li 삭제
@@ -23,6 +24,7 @@
      ✅ 완성 기준 (브라우저 화면)
         · [클릭] 3번 → '클릭 3회'
         · 메모에 'abc' 입력 → '3 / 100자'
+        · 메모에 100자를 입력하면 더 이상 입력되지 않음 (붙여넣기해도 100자까지만 들어감)
         · 할 일 '장보기' · '과제 제출' 추가 → '남은 할 일 : 2개' → '장보기' 삭제 → '남은 할 일 : 1개'
         · 공백만 입력하고 추가 → 아무 일도 일어나지 않음
         · [한 번만] 버튼을 여러 번 눌러도 메시지는 처음 한 번만 기록 (Console 에 '첫 클릭' 1번)
@@ -47,7 +49,7 @@
 
     <section>
         <h2>② 글자 수 세기</h2>
-        <textarea id="memo" placeholder="메모를 입력하세요"></textarea>
+        <textarea id="memo" placeholder="메모를 입력하세요" maxlength="100"></textarea>
         <div id="chars">0 / 100자</div>
     </section>
 
@@ -82,13 +84,13 @@
 
         // TODO 2 (요구사항 ②) : 글자 수 세기 — #memo 에 'input' 이벤트
         //          콜백 매개변수 e 의 e.target.value.length 로 글자 수 → '#chars' 에 'n / 100자'
-        //          classList.toggle('over', 길이 > 100) 으로 초과 표시
+        //          classList.toggle('over', 길이 >= 100) 으로 한도 도달 표시 (입력 제한은 textarea 의 maxlength="100")
         // ✏️ 여기에 작성
         document.getElementById('memo').addEventListener('input', function (e) {
             const length = e.target.value.length;
             const chars = document.getElementById('chars');
             chars.textContent = length + ' / 100자';
-            chars.classList.toggle('over', length > 100);
+            chars.classList.toggle('over', length >= 100);   // maxlength="100" 으로 100자를 넘길 수 없으므로, 100자에 도달하면 빨간색으로 표시
         });
 
         // TODO 3 (요구사항 ⑤) : const todoList = document.getElementById('todo-list');
