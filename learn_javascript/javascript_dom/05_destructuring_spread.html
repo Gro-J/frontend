@@ -44,35 +44,58 @@
 
         // TODO 1 : const { id, total } = order;   console.log(id + ' / ' + total);
         // ✏️ 여기에 작성
+        const { id, total } = order;
+        console.log(id + ' / ' + total);
 
         // TODO 2 : const { total: amount, coupon = '없음' } = order;
         //          console.log('결제 ' + amount + ' · 쿠폰 ' + coupon);
         // ✏️ 여기에 작성
+        const { total: amount, coupon = '없음' } = order;   // total 을 amount 로 이름 바꾸기 · 없는 속성은 기본값
+        console.log('결제 ' + amount + ' · 쿠폰 ' + coupon);
 
         // TODO 3 : const { customer: { name, grade } } = order;   console.log(name + ' (' + grade + ')');
         // ✏️ 여기에 작성
+        const { customer: { name, grade } } = order;   // 중첩 구조 분해 (customer 라는 변수는 만들어지지 않음)
+        console.log(name + ' (' + grade + ')');
 
         // TODO 4 : const [first, ...others] = order.items;
         //          console.log('첫 상품 : ' + first + ' / 나머지 ' + others.length + '개');
         // ✏️ 여기에 작성
+        const [first, ...others] = order.items;
+        console.log('첫 상품 : ' + first + ' / 나머지 ' + others.length + '개');
 
         // TODO 5 : const { items, ...summary } = order;
         //          console.log('요약 속성 : ' + JSON.stringify(Object.keys(summary)));
         // ✏️ 여기에 작성
+        const { items, ...summary } = order;   // items 를 뺀 나머지 속성이 summary 객체로 모임
+        console.log('요약 속성 : ' + JSON.stringify(Object.keys(summary)));
 
         // TODO 6 : function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) { return '[' + size + '] ' + text + ' (' + color + ')'; }
         //          console.log(createButton({ text: '저장', color: 'green' }));   console.log(createButton());
         // ✏️ 여기에 작성
+        function createButton({ text = '확인', color = 'blue', size = 'md' } = {}) {   // = {} 덕분에 인자 없이 호출해도 안전
+            return '[' + size + '] ' + text + ' (' + color + ')';
+        }
+        console.log(createButton({ text: '저장', color: 'green' }));
+        console.log(createButton());
 
         // TODO 7 : const defaults = { theme: 'light', fontSize: 14, autosave: true };
         //          const userOptions = { fontSize: 18 };
         //          const options = { ...defaults, ...userOptions };   console.log('설정 : ' + JSON.stringify(options));
         // ✏️ 여기에 작성
+        const defaults = { theme: 'light', fontSize: 14, autosave: true };
+        const userOptions = { fontSize: 18 };
+        const options = { ...defaults, ...userOptions };   // 뒤에 오는 객체가 같은 키를 덮어씀
+        console.log('설정 : ' + JSON.stringify(options));
 
         // TODO 8 : const memberName = '최하은';  const age = 24;
         //          const member = { name: memberName, age, ['is' + 'Adult']: age >= 19 };
         //          console.log('회원 : ' + JSON.stringify(member));
         // ✏️ 여기에 작성
+        const memberName = '최하은';
+        const age = 24;
+        const member = { name: memberName, age, ['is' + 'Adult']: age >= 19 };   // age 는 단축 속성, ['is' + 'Adult'] 는 계산된 속성 이름
+        console.log('회원 : ' + JSON.stringify(member));
 
         // 🤔 생각해 보기
         //   1) TODO 2 에서 order 에 coupon: null 이 있었다면 coupon 은 '없음' 일까 null 일까?
