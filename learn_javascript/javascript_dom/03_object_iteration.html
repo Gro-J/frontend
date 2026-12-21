@@ -38,19 +38,34 @@
 
         // TODO 1 : for (const subject in scores) { console.log(subject + ' : ' + scores[subject] + '점'); }
         // ✏️ 여기에 작성
+        for (const subject in scores) {
+            console.log(subject + ' : ' + scores[subject] + '점');
+        }
 
         // TODO 2 : const subjects = Object.keys(scores);   const values = Object.values(scores);
         //          합계 = values.reduce(…, 0)  평균 = 합계 / values.length
         //          '과목 : …' 과 '합계 350 · 평균 87.5' 출력
         // ✏️ 여기에 작성
+        const subjects = Object.keys(scores);
+        const values = Object.values(scores);
+        const total = values.reduce((sum, score) => sum + score, 0);
+        const average = total / values.length;
+        console.log('과목 : ' + subjects.join(', '));
+        console.log('합계 ' + total + ' · 평균 ' + average);
 
         // TODO 3 : const [bestSubject, bestScore] = Object.entries(scores).reduce((best, cur) => (cur[1] > best[1] ? cur : best));
         //          console.log('최고 점수 : ' + bestSubject + ' ' + bestScore + '점');
         // ✏️ 여기에 작성
+        const [bestSubject, bestScore] = Object.entries(scores).reduce((best, cur) => (cur[1] > best[1] ? cur : best));
+        console.log('최고 점수 : ' + bestSubject + ' ' + bestScore + '점');
 
         // TODO 4 : Object.entries(scores).filter(([, score]) => score >= 90).map(([subject]) => subject)
         //          → '90점 이상 : 국어, 과학'
         // ✏️ 여기에 작성
+        const excellent = Object.entries(scores)
+            .filter(([, score]) => score >= 90)
+            .map(([subject]) => subject);
+        console.log('90점 이상 : ' + excellent.join(', '));
 
         // TODO 5 : const raised = Object.fromEntries(
         //              Object.entries(prices).map(([menu, price]) => [menu, Math.round(price * 1.1)])
@@ -58,6 +73,11 @@
         //          console.log('인상 가격 : ' + JSON.stringify(raised));
         //          console.log('원본 아메리카노 : ' + prices.아메리카노);
         // ✏️ 여기에 작성
+        const raised = Object.fromEntries(
+            Object.entries(prices).map(([menu, price]) => [menu, Math.round(price * 1.1)])
+        );
+        console.log('인상 가격 : ' + JSON.stringify(raised));
+        console.log('원본 아메리카노 : ' + prices.아메리카노);   // 새 객체를 만들었으므로 원본은 그대로
 
         // 🤔 생각해 보기
         //   1) for...in 대신 for (const [subject, score] of Object.entries(scores)) 로 쓰면 무엇이 편할까?
