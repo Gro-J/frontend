@@ -34,6 +34,7 @@
     <script>
         // TODO 1 : const won = n => n.toLocaleString('ko-KR') + '원';
         // ✏️ 여기에 작성
+        const won = n => n.toLocaleString('ko-KR') + '원';
 
         // TODO 2 : const account = {
         //              owner: '김민준', balance: 10000, history: [],
@@ -42,19 +43,52 @@
         //              info() { return this.owner + '님 잔액 ' + won(this.balance); }
         //          };
         // ✏️ 여기에 작성
+        const account = {
+            owner: '김민준',
+            balance: 10000,
+            history: [],
+            deposit(amount) {
+                if (amount <= 0) {
+                    console.log('입금 실패 : 0원 이하');
+                    return this;                    // 실패해도 체이닝이 끊기지 않도록 this 반환
+                }
+                this.balance += amount;
+                this.history.push('+' + amount);
+                return this;
+            },
+            withdraw(amount) {
+                if (amount > this.balance) {
+                    console.log('출금 실패 : 잔액 부족 (잔액 ' + won(this.balance) + ')');
+                    return this;
+                }
+                this.balance -= amount;
+                this.history.push('-' + amount);
+                return this;
+            },
+            info() {
+                return this.owner + '님 잔액 ' + won(this.balance);
+            }
+        };
 
         // TODO 3 : account.deposit(5000).withdraw(3000).withdraw(50000).deposit(-100);
         // ✏️ 여기에 작성
+        account.deposit(5000).withdraw(3000).withdraw(50000).deposit(-100);
 
         // TODO 4 : console.log(account.info());
         //          console.log('거래 내역 : ' + account.history.join(', '));
         // ✏️ 여기에 작성
+        console.log(account.info());
+        console.log('거래 내역 : ' + account.history.join(', '));
 
         // TODO 5 : this 비교
         //          const wrong = { owner: '이서연', hello: () => '안녕하세요, ' + this.owner + '님' };
         //          const right = { owner: '이서연', hello() { return '안녕하세요, ' + this.owner + '님'; } };
         //          console.log(wrong.hello());  console.log(right.hello());
         // ✏️ 여기에 작성
+        const wrong = { owner: '이서연', hello: () => '안녕하세요, ' + this.owner + '님' };   // 화살표 함수의 this 는 객체가 아니라 바깥(전역)의 this
+        const right = { owner: '이서연', hello() { return '안녕하세요, ' + this.owner + '님'; } };
+        console.log(wrong.hello());
+        console.log(right.hello());
 
         // 🤔 생각해 보기
         //   1) const f = account.info;  f();  처럼 메서드를 변수에 꺼내서 호출하면 this 는 무엇이 될까?
