@@ -36,26 +36,50 @@
 
         // TODO 1 : let a = 10;  let b = a;  b = 20;  console.log('a = ' + a + ', b = ' + b);
         // ✏️ 여기에 작성
+        let a = 10;
+        let b = a;          // 원시값은 값 자체가 복사됨
+        b = 20;
+        console.log('a = ' + a + ', b = ' + b);
 
         // TODO 2 : const p1 = { name: '마우스', price: 29000 };  const p2 = p1;  p2.price = 0;
         //          console.log('p1.price = ' + p1.price);  console.log('p1 === p2 : ' + (p1 === p2));
         // ✏️ 여기에 작성
+        const p1 = { name: '마우스', price: 29000 };
+        const p2 = p1;      // 객체는 참조(주소)가 복사됨 → 같은 객체를 가리킴
+        p2.price = 0;
+        console.log('p1.price = ' + p1.price);
+        console.log('p1 === p2 : ' + (p1 === p2));
 
         // TODO 3 : console.log('{x:1} === {x:1} : ' + ({ x: 1 } === { x: 1 }));
         // ✏️ 여기에 작성
+        console.log('{x:1} === {x:1} : ' + ({ x: 1 } === { x: 1 }));   // 내용이 같아도 서로 다른 객체
 
         // TODO 4 : const copy = { ...user };  copy.name = '이서연';  copy.address.city = '부산';
         //          console.log('user.name = ' + user.name + ' / user.address.city = ' + user.address.city);
         // ✏️ 여기에 작성
+        const copy = { ...user };           // 얕은 복사 : 1단계 속성만 복사, 중첩 객체(address)는 같은 참조 공유
+        copy.name = '이서연';                // 원시값 속성이라 user 에 영향 없음
+        copy.address.city = '부산';          // 공유된 address 를 바꿨으므로 user 도 바뀜
+        console.log('user.name = ' + user.name + ' / user.address.city = ' + user.address.city);
 
         // TODO 5 : const deep = structuredClone(user);  deep.address.city = '대구';
         //          console.log('user.address.city = ' + user.address.city + ' / deep.address.city = ' + deep.address.city);
         // ✏️ 여기에 작성
+        const deep = structuredClone(user);   // 깊은 복사 : 중첩 객체까지 완전히 새로 복제
+        deep.address.city = '대구';
+        console.log('user.address.city = ' + user.address.city + ' / deep.address.city = ' + deep.address.city);
 
         // TODO 6 : const settings = { volume: 5 };  settings.volume = 8;  → 'settings.volume = 8'
         //          const config = Object.freeze({ theme: 'dark' });  config.theme = 'light';
         //          console.log('config.theme = ' + config.theme + ' (frozen: ' + Object.isFrozen(config) + ')');
         // ✏️ 여기에 작성
+        const settings = { volume: 5 };
+        settings.volume = 8;                  // const 는 재할당만 막을 뿐, 객체 속성 변경은 허용
+        console.log('settings.volume = ' + settings.volume);
+
+        const config = Object.freeze({ theme: 'dark' });
+        config.theme = 'light';               // frozen 객체는 변경이 무시됨 (strict mode 에서는 TypeError)
+        console.log('config.theme = ' + config.theme + ' (frozen: ' + Object.isFrozen(config) + ')');
 
         // 🤔 생각해 보기
         //   1) 함수에 객체를 넘기고 함수 안에서 속성을 바꾸면 함수 밖의 객체도 바뀔까? 왜 그럴까?
