@@ -47,27 +47,39 @@
         // TODO 1 : console.log('상품명 : ' + product.name);
         //          console.log('원산지 : ' + product['made in']);   ← 공백이 있는 키는 점 표기법 불가
         // ✏️ 여기에 작성
+        console.log('상품명 : ' + product.name);
+        console.log('원산지 : ' + product['made in']);
 
         // TODO 2 : const key = 'price';  console.log('가격 : ' + product[key]);
         // ✏️ 여기에 작성
+        const key = 'price';
+        console.log('가격 : ' + product[key]);   // 변수에 담긴 키 이름은 대괄호로 접근 (product.key 는 'key' 라는 속성을 찾음)
 
         // TODO 3 : product.price = 25000;  product.color = '검정';
         //          console.log('변경 가격 : ' + product.price + ' / 색상 : ' + product.color);
         // ✏️ 여기에 작성
+        product.price = 25000;
+        product.color = '검정';
+        console.log('변경 가격 : ' + product.price + ' / 색상 : ' + product.color);
 
         // TODO 4 : delete product.stock;
         //          console.log('stock 있음? ' + ('stock' in product) + ' / product.stock : ' + product.stock);
         // ✏️ 여기에 작성
+        delete product.stock;
+        console.log('stock 있음? ' + ('stock' in product) + ' / product.stock : ' + product.stock);
 
         // TODO 5 : console.log('속성 개수 : ' + Object.keys(product).length);   ← name · price · made in · color
         // ✏️ 여기에 작성
+        console.log('속성 개수 : ' + Object.keys(product).length);
 
         // TODO 6 : console.log('회원 도시 : ' + user.address.city + ' (우편번호 ' + user.address.zip + ')');
         // ✏️ 여기에 작성
+        console.log('회원 도시 : ' + user.address.city + ' (우편번호 ' + user.address.zip + ')');
 
         // TODO 7 : console.log('회사명 : ' + (user.company?.name ?? '미등록'));
         //          (먼저 user.company.name 으로 실행해 어떤 오류가 나는지 확인해 본 뒤 고친다)
         // ✏️ 여기에 작성
+        console.log('회사명 : ' + (user.company?.name ?? '미등록'));   // user.company 가 undefined 이면 ?. 가 undefined 를 돌려주고 ?? 가 기본값 사용
 
         // 🤔 생각해 보기
         //   1) product.made in 이라고 쓰면 어떤 일이 생길까?
