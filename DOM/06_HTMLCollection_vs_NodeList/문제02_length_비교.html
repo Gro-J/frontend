@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>06-2 DOM 변경 후 .length 비교</title>
+    <!--
+      [06] HTMLCollection vs NodeList · 문제 2 (중급)
+      DOM 변경 후 .length 비교
+
+      문제 1의 코드를 먼저 작성한 뒤, 아래 코드처럼 <p> 를 하나 추가하고 두 컬렉션의 .length 를 다시 출력하세요. 결과를 예측하고 이유를 주석으로 적어 보세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <p>하나</p>
+    <p>둘</p>
+
+    <script>
+      // 문제 1에서 작성한 코드를 여기에 먼저 작성하세요
+
+
+      const newP = document.createElement("p");
+      newP.textContent = "셋";
+      document.body.appendChild(newP);
+
+      // 두 컬렉션의 .length 값을 다시 출력하세요
+
+
+      // 답(예측과 이유):
+      // 
+    </script>
+  </body>
+</html>

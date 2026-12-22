@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>13-5 사용자 입력값을 안전하게 출력하기</title>
+    <!--
+      [13] 요소 제거와 교체 · 문제 5 (고급)
+      사용자 입력값을 안전하게 출력하기
+
+      입력창의 값을 <div id="output"> 에 넣되, XSS 공격을 막으세요. (힌트: innerHTML 이 아닌 다른 속성을 사용합니다)
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <input id="input" value="<img src=x onerror=alert('XSS')>" />
+    <div id="output"></div>
+
+    <script>
+      // 여기에 코드를 작성하세요
+    </script>
+  </body>
+</html>

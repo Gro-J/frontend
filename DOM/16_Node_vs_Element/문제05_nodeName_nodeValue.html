@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>16-5 nodeName · nodeValue 활용</title>
+    <!--
+      [16] Node vs Element – childNodes · children · firstChild · 문제 5 (고급)
+      nodeName · nodeValue 활용
+
+      menu.firstChild 는 텍스트 노드입니다. 아래 두 출력 결과를 예측해 주석에 적고, 실행해서 확인하세요.
+      console.log(first.nodeName); / console.log(first.nodeValue);
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="menu">
+      <li>Home</li>
+      <li>About</li>
+    </ul>
+
+    <script>
+      const menu = document.getElementById("menu");
+      const first = menu.firstChild;
+
+      console.log(first.nodeName); // ?
+      console.log(first.nodeValue); // ?
+
+      // 답(예측):
+      // 
+    </script>
+  </body>
+</html>

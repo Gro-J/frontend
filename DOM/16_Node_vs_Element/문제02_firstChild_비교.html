@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>16-2 firstChild vs firstElementChild</title>
+    <!--
+      [16] Node vs Element – childNodes · children · firstChild · 문제 2 (초급)
+      firstChild vs firstElementChild
+
+      두 문장의 차이를 설명하고, 출력 결과를 예측한 뒤 실행해서 확인하세요.
+      console.log(menu.firstChild); / console.log(menu.firstElementChild);
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="menu">
+      <li>Home</li>
+      <li>About</li>
+    </ul>
+
+    <script>
+      const menu = document.getElementById("menu");
+
+      console.log(menu.firstChild); // ?
+      console.log(menu.firstElementChild); // ?
+
+      // 답(차이와 예측):
+      // 
+    </script>
+  </body>
+</html>
