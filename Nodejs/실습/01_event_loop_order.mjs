@@ -35,7 +35,7 @@ console.log('--- 1라운드 : 최상위 코드 ---');
 
 // TODO 1 : console.log('A 동기 시작');
 // ✏️ 여기에 작성
-
+console.log('A 동기 시작');
 // TODO 2 : setTimeout(() => { … }, 0);  — 콜백 안에서 아래 순서로 작성
 //          ① console.log('D setTimeout 0 (타이머)');   ② console.log('--- 2라운드 : 타이머 콜백 안 ---');
 //          ③ console.log('E 콜백 안의 동기 코드');
@@ -46,13 +46,25 @@ console.log('--- 1라운드 : 최상위 코드 ---');
 //                 setTimeout(() => console.log('J setTimeout 0 (다음 바퀴 타이머)'), 0);
 //                 setImmediate(() => console.log('I setImmediate (check 단계)'));     ← J 보다 아래에 적지만 먼저 출력됨
 //             });
-// ✏️ 여기에 작성
-
+setTimeout(() => {
+  console.log('D setTimeout 0 (타이머)');
+  console.log('--- 2라운드 : 타이머 콜백 안 ---');
+  console.log('E 콜백 안의 동기 코드');
+  Promise.resolve().then(() => console.log('G Promise.then'));
+  process.nextTick(() => console.log('F process.nextTick')); // G 보다 아래에 적지만 먼저 출력됨
+  readFile(import.meta.filename, () => { // 이 파일 자신을 읽는다
+    console.log('--- 3라운드 : I/O 콜백 안 ---');
+    console.log('H readFile 완료 (I/O 콜백)');
+    setTimeout(() => console.log('J setTimeout 0 (다음 바퀴 타이머)'), 0);
+    setImmediate(() => console.log('I setImmediate (check 단계)')); // J 보다 아래에 적지만 먼저 출력됨
+  });
+}, 0);
 // TODO 3 : Promise.resolve().then(() => console.log('C Promise.then (마이크로태스크)'));
 // ✏️ 여기에 작성
-
+Promise.resolve().then(() => console.log('C Promise.then (마이크로태스크)'));
 // TODO 4 : console.log('B 동기 끝');
 // ✏️ 여기에 작성
+console.log('B 동기 끝');
 
 // 🤔 생각해 보기
 //   1) setTimeout(콜백, 0) 의 0 은 "0ms 뒤에 반드시 실행" 이라는 뜻일까?
