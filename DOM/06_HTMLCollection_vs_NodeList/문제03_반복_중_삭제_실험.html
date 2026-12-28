@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>06-3 HTMLCollection 반복 중 삭제 실험</title>
+    <!--
+      [06] HTMLCollection vs NodeList · 문제 3 (중급)
+      HTMLCollection 반복 중 삭제 실험
+
+      아래 코드는 getElementsByTagName() 으로 모든 <li> 를 순회하며 .remove() 합니다. 실행해 보고 어떤 요소가 남는지, 왜 그런지 주석으로 적어 보세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul>
+      <li>철수</li>
+      <li>지민</li>
+      <li>영희</li>
+    </ul>
+
+    <script>
+      const list = document.getElementsByTagName("li");
+      for (let i = 0; i < list.length; i++) {
+        list[i].remove();
+      }
+
+      // 답(남은 요소와 이유):
+      // 
+    </script>
+  </body>
+</html>

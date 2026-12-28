@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>13-4 removeChild() 오류 막기</title>
+    <!--
+      [13] 요소 제거와 교체 · 문제 4 (중급)
+      removeChild() 오류 막기
+
+      아래 코드는 존재하지 않는 요소를 지우려고 해서 오류가 납니다. 먼저 실행해 Console 의 오류를 확인한 뒤, 조건문이나 try...catch 로 오류 없이 처리되도록 고치세요. 지울 수 없을 때는 콘솔에 안내 문장을 출력합니다.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="fruits">
+      <li>🍎 Apple</li>
+      <li>🍌 Banana</li>
+    </ul>
+
+    <script>
+      const ul = document.getElementById("fruits");
+      const ghost = document.getElementById("ghost");
+      ul.removeChild(ghost); // 오류 발생 → 안전하게 고쳐 보세요
+    </script>
+  </body>
+</html>

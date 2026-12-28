@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>16-1 childNodes 와 children 의 길이 비교</title>
+    <!--
+      [16] Node vs Element – childNodes · children · firstChild · 문제 1 (초급)
+      childNodes 와 children 의 길이 비교
+
+      menu.childNodes.length 와 menu.children.length 는 각각 얼마일까요? 먼저 예측해 주석에 적고, 실행해서 확인하세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="menu">
+      <li>Home</li>
+      <li>About</li>
+    </ul>
+
+    <script>
+      const menu = document.getElementById("menu");
+
+      console.log(menu.childNodes.length); // ?
+      console.log(menu.children.length); // ?
+
+      // 답(예측과 이유):
+      // 
+    </script>
+  </body>
+</html>

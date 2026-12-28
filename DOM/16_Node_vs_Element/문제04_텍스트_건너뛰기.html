@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>16-4 텍스트 노드를 건너뛰고 클래스 추가</title>
+    <!--
+      [16] Node vs Element – childNodes · children · firstChild · 문제 4 (중급)
+      텍스트 노드를 건너뛰고 클래스 추가
+
+      아래 코드는 오류가 납니다. 먼저 실행해 Console 의 오류를 확인한 뒤, 오류 없이 모든 <li> 에만 "highlight" 클래스가 붙도록 고치세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+    <style>
+      .highlight { background: yellow; }
+    </style>
+  </head>
+  <body>
+    <ul id="menu">
+      <li>Home</li>
+      <li>About</li>
+    </ul>
+
+    <script>
+      const menu = document.getElementById("menu");
+
+      for (const node of menu.childNodes) {
+        node.classList.add("highlight"); // ⚠️ 오류 발생 → 고쳐 보세요
+      }
+    </script>
+  </body>
+</html>

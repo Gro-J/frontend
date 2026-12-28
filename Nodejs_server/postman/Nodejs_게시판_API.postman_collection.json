@@ -1,0 +1,744 @@
+{
+  "info": {
+    "_postman_id": "6d6e291e-55ef-558c-9c74-d73661af2f7e",
+    "name": "Nodejs 게시판 API",
+    "description": "서버 09 · 10 게시판 API 테스트 컬렉션.\n\n1. 터미널에서 node 09_board_rest.mjs (또는 npm run board) 로 서버 실행\n2. 오른쪽 위 환경 선택에서 「Nodejs 게시판 local」 선택 (baseUrl = http://localhost:3000)\n3. 요청을 위에서부터 하나씩 Send 하거나, 컬렉션의 Run 으로 전체 실행\n4. 각 요청의 Tests 탭(또는 Scripts > Post-response)에서 자동 검사 코드를 확인",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0. 서버 확인",
+      "id": "142a56a1-6fec-5357-83d1-5b6dab7d4035",
+      "description": "",
+      "item": [
+        {
+          "name": "서버 상태 확인",
+          "id": "5334892e-2979-5ed9-9cef-1a5c23a95a36",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"status 가 ok\", () => pm.expect(pm.response.json().status).to.eql(\"ok\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "서버가 켜져 있는지 먼저 확인합니다. 실패하면 터미널에서 서버(09 또는 10)를 실행했는지 확인하세요."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. 등록 (POST)",
+      "id": "e04c70dc-1e00-5777-b519-53f474bf286c",
+      "description": "",
+      "item": [
+        {
+          "name": "게시글 등록 - JSON",
+          "id": "f9f5d2a9-e0fd-58f7-853d-ec61cc9743de",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 201 Created\", () => pm.response.to.have.status(201));",
+                  "const post = pm.response.json();",
+                  "pm.test(\"id 가 숫자로 발급됨\", () => pm.expect(post.id).to.be.a(\"number\"));",
+                  "pm.test(\"보낸 제목이 저장됨\", () => pm.expect(post.title).to.eql(\"첫 글\"));",
+                  "pm.test(\"createdAt 이 ISO 형식\", () => pm.expect(new Date(post.createdAt).toISOString()).to.eql(post.createdAt));",
+                  "pm.test(\"Location 헤더 = /posts/{id}\", () => pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/posts/\" + post.id));",
+                  "// 다음 요청들이 쓸 수 있도록 컬렉션 변수에 저장",
+                  "pm.collectionVariables.set(\"postId\", post.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "JSON 본문으로 등록합니다. 응답의 id 를 컬렉션 변수 postId 에 저장해 다음 요청에서 {{postId}} 로 사용합니다.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"첫 글\",\n  \"name\": \"andy\",\n  \"text\": \"안녕하세요\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "게시글 등록 - 폼(x-www-form-urlencoded)",
+          "id": "9f0ce0a3-4074-55ec-8634-34d990959114",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"폼으로 보낸 작성자가 저장됨\", () => pm.expect(pm.response.json().name).to.eql(\"bora\"));",
+                  "pm.collectionVariables.set(\"formPostId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Body 탭에서 x-www-form-urlencoded 를 선택한 요청입니다. HTML <form> 과 curl -d 의 기본 형식입니다.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "title",
+                  "value": "폼으로 쓴 글",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "bora",
+                  "type": "text"
+                },
+                {
+                  "key": "text",
+                  "value": "HTML 폼과 같은 형식",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. 조회 (GET)",
+      "id": "b49afa54-eeae-5c79-bc88-10371a4b61c2",
+      "description": "",
+      "item": [
+        {
+          "name": "게시글 목록",
+          "id": "7051e181-2e62-5bef-bbd6-2f42b86981c0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"total · page · limit · items 형식\", () => pm.expect(body).to.include.keys(\"total\", \"page\", \"limit\", \"items\"));",
+                  "pm.test(\"items 는 배열\", () => pm.expect(body.items).to.be.an(\"array\"));",
+                  "pm.test(\"최신 글이 먼저\", () => {",
+                  "    const ids = body.items.map(p => p.id);",
+                  "    pm.expect(ids).to.eql([...ids].sort((a, b) => b - a));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "게시글 상세",
+          "id": "a091a30c-3de8-5a30-9d20-dfc290131ff4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"요청한 id 의 글\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"postId\"))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. 수정 (PUT · PATCH)",
+      "id": "60aa2b68-a738-54fc-9985-513667b8ff91",
+      "description": "",
+      "item": [
+        {
+          "name": "게시글 전체 수정 - PUT",
+          "id": "80d2b5c7-bbb8-5bcf-b343-85914fcc7bff",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 200\", () => pm.response.to.have.status(200));",
+                  "const post = pm.response.json();",
+                  "pm.test(\"제목 · 내용이 바뀜\", () => {",
+                  "    pm.expect(post.title).to.eql(\"수정된 글\");",
+                  "    pm.expect(post.text).to.eql(\"전체 수정\");",
+                  "});",
+                  "pm.test(\"updatedAt 이 추가됨\", () => pm.expect(post).to.have.property(\"updatedAt\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "PUT 은 자원 전체를 교체합니다. title · name · text 를 모두 보내야 합니다.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"수정된 글\",\n  \"name\": \"andy\",\n  \"text\": \"전체 수정\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "게시글 부분 수정 - PATCH",
+          "id": "88a602b1-a20a-5f59-80bd-1ef35147992c",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 200\", () => pm.response.to.have.status(200));",
+                  "const post = pm.response.json();",
+                  "pm.test(\"보낸 text 만 바뀜\", () => pm.expect(post.text).to.eql(\"내용만 수정\"));",
+                  "pm.test(\"title 은 그대로\", () => pm.expect(post.title).to.eql(\"수정된 글\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "PATCH 는 보낸 필드만 수정합니다.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"내용만 수정\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "목록 검색 · 페이지",
+          "id": "e855a910-8c7c-5cbd-976d-28e2cfa914af",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"page = 1 · limit = 10\", () => { pm.expect(body.page).to.eql(1); pm.expect(body.limit).to.eql(10); });",
+                  "pm.test(\"검색어가 제목이나 내용에 포함\", () => {",
+                  "    pm.expect(body.total).to.be.at.least(1);",
+                  "    body.items.forEach(p => pm.expect(p.title + p.text).to.include(\"수정\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts?q=수정&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "수정"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Params 탭에서 q · page · limit 값을 바꿔 보세요."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. 오류 케이스",
+      "id": "3ae6bdca-9922-54a2-9d5a-c644fab5dda1",
+      "description": "",
+      "item": [
+        {
+          "name": "오류 - 필수값 누락 (400)",
+          "id": "7b89ac1e-2882-5280-bc3b-209aa8a1c74f",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 400\", () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"error = 입력값 오류\", () => pm.expect(body.error).to.eql(\"입력값 오류\"));",
+                  "pm.test(\"details 에 3가지 오류\", () => pm.expect(body.details).to.have.lengthOf(3));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "오류 - 제목 100자 초과 (400)",
+          "id": "c6c13edb-a3b3-5b12-ab51-13d1a7c06e72",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"title 오류만 1개\", () => pm.expect(pm.response.json().details).to.eql([\"title 은 1~100자\"]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\",\n  \"name\": \"andy\",\n  \"text\": \"내용\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "오류 - 깨진 JSON (400)",
+          "id": "7455e82f-7328-5745-928c-d2fb356f4d61",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"JSON 형식 오류\", () => pm.expect(pm.response.json().error).to.eql(\"JSON 형식 오류\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Body 가 올바른 JSON 이 아닐 때 서버가 500 이 아니라 400 으로 응답하는지 확인합니다.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"따옴표가 닫히지 않은 JSON",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "오류 - 잘못된 id (400)",
+          "id": "ea9b76c3-e8ac-56af-9f44-e08e7c1c9890",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"id 오류 메시지\", () => pm.expect(pm.response.json().error).to.eql(\"id 는 양의 정수여야 합니다\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "abc"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "오류 - 없는 글 (404)",
+          "id": "36a91f6c-9676-5b9b-bccb-95eaa26dbb2a",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"게시글이 없습니다\", () => pm.expect(pm.response.json().error).to.eql(\"게시글이 없습니다\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "999999"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "오류 - 없는 경로 (404)",
+          "id": "d0f8520d-7ced-59bb-b61e-2e9bdf0a72bd",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Not Found\", () => pm.expect(pm.response.json().error).to.eql(\"Not Found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/nothing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nothing"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. 삭제 (DELETE)",
+      "id": "8240a868-9e02-5504-83b7-53ca0bda1142",
+      "description": "",
+      "item": [
+        {
+          "name": "게시글 삭제",
+          "id": "1c52d4a2-e858-546f-8b6a-d230d8a66cb0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 204 No Content\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"본문 없음\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "삭제 확인 (404)",
+          "id": "baf3ee8e-b34f-53de-a805-55f59bd88e17",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"삭제된 글은 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "폼으로 등록한 글 정리",
+          "id": "3cbbe314-8bb8-5ec0-92cf-49f88f01e847",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 코드 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{formPostId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{formPostId}}"
+              ]
+            },
+            "description": "테스트 중 등록한 두 번째 글도 지워서 실행 전 상태로 되돌립니다."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "postId",
+      "value": ""
+    },
+    {
+      "key": "formPostId",
+      "value": ""
+    }
+  ]
+}

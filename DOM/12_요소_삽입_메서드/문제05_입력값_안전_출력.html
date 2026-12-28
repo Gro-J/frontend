@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>12-5 사용자 입력을 안전하게 출력하기</title>
+    <!--
+      [12] insertBefore · append · insertAdjacentHTML · 문제 5 (고급)
+      사용자 입력을 안전하게 출력하기
+
+      입력창의 값을 읽어 <ul id="comments"> 에 새 <li> 로 추가하세요. 입력값에 <script> 같은 코드가 들어 있을 수 있으므로, HTML 로 해석되지 않고 글자 그대로 보이도록 안전하게 처리해야 합니다.
+      생각해 볼 점: 입력값을 insertAdjacentHTML() 에 그대로 넣으면 어떤 문제가 생길까요?
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <input id="userInput" value="<script>alert('xss')</script>" />
+    <ul id="comments"></ul>
+
+    <script>
+      // 여기에 코드를 작성하세요
+    </script>
+  </body>
+</html>

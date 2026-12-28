@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js 비동기 처리 — 수업교안</title><style>
+:root{--blue:#2563EB;--blue-l:#EFF6FF;--blue-b:#BFDBFE;--pur:#7C3AED;--pur-l:#F5F3FF;--pur-b:#DDD6FE;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--panel:#F8FAFC}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{font-family:'D2Coding','JetBrains Mono','Cascadia Code',Consolas,'Malgun Gothic','Apple SD Gothic Neo',monospace;line-height:1.7;font-size:15px}
+.bar{height:5px;background:linear-gradient(90deg,var(--blue),var(--pur))}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 48px}
+header .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{background:var(--pur);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+h1{font-size:24px;margin:0}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:14px 0 10px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:7px 12px}
+.tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button[aria-selected=true]{background:linear-gradient(90deg,var(--blue),var(--pur));color:#fff;border-color:transparent}
+.panel{display:none;padding-top:18px}
+.panel.on{display:block}
+.panel h2{font-size:21px;margin:4px 0 2px}
+.panel .lead{color:var(--muted);margin:0 0 14px}
+h3{font-size:16px;margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--pur)}
+p{margin:8px 0}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.92em;font-family:inherit}
+ul{margin:6px 0;padding-left:22px} li{margin:3px 0}
+.muted{color:var(--muted);font-size:13px}
+.goals{border:1px solid var(--blue-b);background:var(--blue-l);border-radius:12px;padding:12px 16px}
+.goals-t{font-weight:800;color:var(--blue);margin-bottom:2px}
+.tw{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pur-l);color:var(--pur)}
+.code{border:1px solid #1E293B;border-radius:12px;overflow:hidden;margin:12px 0 4px;background:#0F172A}
+.code-head{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#1E293B;color:#CBD5E1;font-size:12.5px}
+.code-head .dot{width:10px;height:10px;border-radius:50%;background:#475569}
+.code-head b{margin-left:8px}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E2E8F0;font-size:13px;line-height:1.6;font-family:inherit}
+.cm{color:#94A3B8} .st{color:#86EFAC} .kw{color:#C4B5FD;font-weight:700} .ob{color:#93C5FD} .tg{color:#F9A8D4}
+.cap{color:var(--muted);font-size:13px;margin:4px 2px 0}
+.res{border:1px solid #ABEFC6;background:#ECFDF3;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.res-t{font-weight:800;color:#067647;font-size:12.5px;margin-bottom:2px}
+.res pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.6}
+.res.bad{border-color:#FECDCA;background:#FEF3F2} .res.bad .res-t{color:#B42318}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid var(--line)}
+.box-t{font-weight:800;margin-bottom:2px}
+.box.warn{background:#FFFBEB;border-color:#FDE68A} .box.warn .box-t{color:#B54708}
+.box.tip{background:var(--pur-l);border-color:var(--pur-b)} .box.tip .box-t{color:var(--pur)}
+.box.info{background:var(--blue-l);border-color:var(--blue-b)} .box.info .box-t{color:var(--blue)}
+.fig{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.fig svg{width:100%;height:auto;display:block;font-family:inherit}
+.practice{border:1px solid var(--pur-b);border-radius:14px;margin:26px 0 6px;overflow:hidden}
+.pr-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,var(--blue-l),var(--pur-l))}
+.pill{background:var(--blue);color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.pr-h .min{margin-left:auto;color:var(--pur);font-size:12.5px;font-weight:700}
+.pr-b{padding:10px 16px} .pr-l{font-weight:800;color:var(--pur);font-size:13px}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:700}
+details.q[open]{border-color:var(--pur-b);background:var(--pur-l)}
+.qn{display:inline-block;background:var(--pur);color:#fff;border-radius:6px;padding:0 7px;margin-right:8px;font-size:12px}
+.pager{display:flex;justify-content:space-between;margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+.pager button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--blue-b);background:#fff;color:var(--blue);border-radius:10px;padding:7px 14px}
+.pager button:disabled{opacity:.35;cursor:default}
+.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmp3 .code pre{font-size:12.5px}
+@media (max-width:900px){.cmp3{grid-template-columns:1fr}}
+.demo{border:1px solid var(--blue-b);background:var(--blue-l);border-radius:14px;padding:14px 16px;margin:12px 0}
+.demo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.demo-head b{color:var(--blue)}
+.btns{display:flex;gap:6px}
+.demo button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--blue-b);background:#fff;color:var(--blue);border-radius:9px;padding:5px 12px}
+.demo button:hover{background:var(--blue);color:#fff}
+.demo-note{margin:8px 0 0;font-size:13.5px;font-weight:700}
+.loop-code{background:#0F172A;color:#E2E8F0;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.7;margin:10px 0;white-space:pre;overflow-x:auto}
+.loop-code .hl{background:#7C3AED;color:#fff;border-radius:4px;padding:0 4px}
+.loop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lp{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:112px;display:flex;flex-direction:column}
+.lp-t{font-size:12px;font-weight:800;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.lp-b{padding:6px;display:flex;flex-direction:column;gap:5px;flex:1}
+.lp-b.out{font-weight:800}
+.chip{border-radius:7px;padding:4px 7px;font-size:12px;font-weight:700;background:var(--pur-l);border:1px solid var(--pur-b);color:var(--pur)}
+.chip.b{background:var(--blue-l);border-color:var(--blue-b);color:var(--blue)}
+.chip.a{background:#FFFBEB;border-color:#FCD34D;color:#B45309}
+@media (max-width:760px){.loop-grid{grid-template-columns:1fr 1fr}}
+@media print{.tabs,.pager,.demo .btns{display:none} .panel{display:block!important;page-break-after:always}}
+</style></head>
+<body><div class="bar"></div><div class="wrap">
+<header><div class="top"><h1>Node.js 비동기 처리 — 콜백 · Promise · async / await</h1></div>
+</header>
+<nav class="tabs" role="tablist"><button role="tab" id="b-t0" aria-controls="t0" aria-selected="false">개요</button><button role="tab" id="b-t1" aria-controls="t1" aria-selected="false">01 비동기 개념</button><button role="tab" id="b-t2" aria-controls="t2" aria-selected="false">02 이벤트 루프</button><button role="tab" id="b-t3" aria-controls="t3" aria-selected="false">03 콜백</button><button role="tab" id="b-t4" aria-controls="t4" aria-selected="false">04 Promise</button><button role="tab" id="b-t5" aria-controls="t5" aria-selected="false">05 체이닝 · 에러</button><button role="tab" id="b-t6" aria-controls="t6" aria-selected="false">06 async · await</button><button role="tab" id="b-t7" aria-controls="t7" aria-selected="false">07 Promise 조합</button><button role="tab" id="b-t8" aria-controls="t8" aria-selected="false">08 Node.js API</button><button role="tab" id="b-t9" aria-controls="t9" aria-selected="false">09 비교 · 정리</button></nav>
+<section class="panel" role="tabpanel" id="t0" aria-labelledby="b-t0"><h2>Node.js 비동기 처리</h2><p class="lead">콜백 → Promise → async / await 순서로, "기다리는 일"을 다루는 방법을 익힙니다.</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>동기와 비동기의 차이, 자바스크립트가 싱글 스레드인데도 여러 일을 처리하는 원리(이벤트 루프)를 설명할 수 있다.</li><li>에러 우선 콜백 · Promise · async / await 로 같은 비동기 흐름을 작성하고 오류를 처리할 수 있다.</li><li>Promise.all · allSettled · race · any 로 여러 비동기 작업을 조합할 수 있다.</li><li>Node.js 의 Promise API(fs/promises · timers/promises · promisify)와 fetch 로 실무 코드를 작성할 수 있다.</li></ul></div>
+<div class="fig"><svg viewBox="0 0 1000 222" role="img" aria-label="비동기 처리 방식의 발전" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s1-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s1-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s1-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><rect x="20" y="30" width="220" height="92" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="130.0" y="64.1" font-size="17" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">콜백</text>
+<text x="130.0" y="81.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">Node.js 초기(2009~)</text>
+<text x="130.0" y="98.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">에러 우선 콜백 (err, data)</text>
+<line x1="242" y1="76" x2="270" y2="76" stroke="#64748B" stroke-width="1.8" marker-end="url(#s1-gray)"/>
+<rect x="270" y="30" width="220" height="92" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="380.0" y="64.1" font-size="17" fill="#1D4ED8" font-weight="700" text-anchor="middle" style="white-space:pre">Promise</text>
+<text x="380.0" y="81.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">ES2015</text>
+<text x="380.0" y="98.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">then · catch · finally · all</text>
+<line x1="492" y1="76" x2="520" y2="76" stroke="#64748B" stroke-width="1.8" marker-end="url(#s1-gray)"/>
+<rect x="520" y="30" width="220" height="92" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="630.0" y="64.1" font-size="17" fill="#6D28D9" font-weight="700" text-anchor="middle" style="white-space:pre">async / await</text>
+<text x="630.0" y="81.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">ES2017</text>
+<text x="630.0" y="98.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">try / catch · 동기처럼 읽기</text>
+<line x1="742" y1="76" x2="770" y2="76" stroke="#64748B" stroke-width="1.8" marker-end="url(#s1-gray)"/>
+<rect x="770" y="30" width="220" height="92" rx="10" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="880.0" y="64.1" font-size="17" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">최신 문법 · API</text>
+<text x="880.0" y="81.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">ES2020 ~ ES2024</text>
+<text x="880.0" y="98.1" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">allSettled · any · 최상위 await</text>
+<rect x="20" y="150" width="960" height="60" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="500" y="175" font-size="15" fill="#B45309" font-weight="800" text-anchor="middle" style="white-space:pre">기반 : 싱글 스레드 + 이벤트 루프 + 논블로킹 I/O (libuv)</text>
+<text x="500" y="197" font-size="12.5" fill="#334155" font-weight="600" text-anchor="middle" style="white-space:pre">세 방식 모두 "결과가 준비되면 이벤트 루프가 다음 코드를 실행한다" 는 같은 원리 위에서 동작한다</text>
+<text x="20" y="18" font-size="13" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">비동기 처리 방식의 발전</text></svg></div>
+<h3>수업 구성</h3>
+<div class="tw"><table><thead><tr><th>단원</th><th>핵심 내용</th><th>실습</th></tr></thead><tbody><tr><td>01 비동기 개념</td><td>동기 vs 비동기 · 싱글 스레드 · Node.js 런타임 구조</td><td>01</td></tr><tr><td>02 이벤트 루프</td><td>콜 스택 · 마이크로태스크 · 이벤트 루프 단계 · 실행 순서</td><td>01</td></tr><tr><td>03 콜백 함수</td><td>에러 우선 콜백 · 콜백 지옥과 문제점</td><td>02</td></tr><tr><td>04 Promise 기초</td><td>상태(대기 · 이행 · 거부) · new Promise · then / catch</td><td>03</td></tr><tr><td>05 체이닝 · 에러 처리</td><td>then 체이닝 · 중첩 금지 · catch / finally · 오류 다시 던지기</td><td>04 · 05</td></tr><tr><td>06 async / await</td><td>동기처럼 읽는 비동기 · try / catch · 최상위 await · forEach 함정</td><td>06</td></tr><tr><td>07 Promise 조합</td><td>순차 vs 병렬 · all · allSettled · race · any</td><td>07</td></tr><tr><td>08 Node.js 비동기 API</td><td>promisify · fs/promises · events.once · fetch · AbortSignal</td><td>08 · 09</td></tr><tr><td>09 비교 · 정리</td><td>세 방식 비교 · 선택 기준 · 자주 하는 실수 · 확인 문제</td><td>10 (종합)</td></tr></tbody></table></div>
+<h3>실습 환경</h3>
+<div class="tw"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>Node.js</td><td>22 이상 (권장 : 현재 LTS 버전) — 터미널에서 <code>node -v</code> 로 확인</td></tr><tr><td>실습 파일</td><td><code>실습/</code> 폴더의 <code>01 ~ 10_*.mjs</code> — ES 모듈(.mjs) 이라 import 와 파일 최상위 await 를 쓸 수 있습니다</td></tr><tr><td>실행</td><td>실습 폴더에서 <code>node 01_event_loop_order.mjs</code> 처럼 실행 → 파일 맨 위 주석의 완성 기준과 출력 비교</td></tr><tr><td>설치</td><td>추가 패키지 없음 (npm install 불필요). 09 의 API 는 실행 시 내 컴퓨터에 켜지는 연습용 서버를 사용</td></tr></tbody></table></div>
+</section><section class="panel" role="tabpanel" id="t1" aria-labelledby="b-t1"><h2>01 · 비동기란?</h2><p class="lead">기다리는 동안 멈추지 않고 다른 일을 하는 방식</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>동기(Synchronous)와 비동기(Asynchronous) 실행의 차이를 예로 설명할 수 있다.</li><li>자바스크립트가 싱글 스레드임에도 많은 요청을 처리하는 이유를 Node.js 구조로 설명할 수 있다.</li><li>무거운 동기 코드가 이벤트 루프를 막는(블로킹) 상황을 이해한다.</li></ul></div>
+<h3>개념</h3>
+<p><b>동기</b>는 앞의 작업이 끝나야 다음 작업을 시작합니다. <b>비동기</b>는 오래 걸리는 작업(파일 · 네트워크 · 타이머)을 맡겨 두고 바로 다음 작업을 진행하다가, 작업이 끝나면 <b>그때</b> 결과를 처리합니다.</p>
+<div class="fig"><svg viewBox="0 0 1000 304" role="img" aria-label="동기와 비동기 커피숍 비유" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s2-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s2-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s2-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s2-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s2-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><text x="20" y="22" font-size="13.5" fill="#B42318" font-weight="800" text-anchor="start" style="white-space:pre">동기 (Synchronous) — 커피가 나올 때까지 점원이 다음 손님을 받지 못한다</text>
+<text x="20" y="58" font-size="12.5" fill="#334155" font-weight="700" text-anchor="start" style="white-space:pre">점원</text>
+<rect x="120" y="40" width="66" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="153.0" y="59.14" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">A 주문</text>
+<rect x="190" y="40" width="206" height="30" rx="5" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.4"/><text x="293.0" y="59.14" font-size="11.5" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">A 커피 만들기 (대기)</text>
+<rect x="400" y="40" width="66" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="433.0" y="59.14" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">B 주문</text>
+<rect x="470" y="40" width="206" height="30" rx="5" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.4"/><text x="573.0" y="59.14" font-size="11.5" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">B 커피 만들기 (대기)</text>
+<rect x="680" y="40" width="66" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="713.0" y="59.14" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">C 주문</text>
+<text x="756" y="60" font-size="12" fill="#B42318" font-weight="700" text-anchor="start" style="white-space:pre">… C 는 한참 뒤</text>
+<text x="20" y="112" font-size="13.5" fill="#067647" font-weight="800" text-anchor="start" style="white-space:pre">비동기 (Asynchronous) — 주문만 받고 진동벨을 준다, 커피가 나오면 벨이 울린다(콜백)</text>
+<text x="20" y="148" font-size="12.5" fill="#334155" font-weight="700" text-anchor="start" style="white-space:pre">점원</text>
+<rect x="120" y="130" width="66" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="153.0" y="149.14" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">A 주문</text>
+<rect x="190" y="130" width="66" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="223.0" y="149.14" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">B 주문</text>
+<rect x="260" y="130" width="66" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="293.0" y="149.14" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">C 주문</text>
+<text x="20" y="196" font-size="12.5" fill="#334155" font-weight="700" text-anchor="start" style="white-space:pre">커피 머신</text>
+<rect x="190" y="176" width="206" height="26" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/><text x="293.0" y="192.96" font-size="11" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">A 커피 만드는 중</text>
+<rect x="260" y="206" width="206" height="26" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/><text x="363.0" y="222.96" font-size="11" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">B 커피 만드는 중</text>
+<rect x="330" y="236" width="206" height="26" rx="5" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/><text x="433.0" y="252.96" font-size="11" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">C 커피 만드는 중</text>
+<rect x="400" y="130" width="66" height="30" rx="5" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/><text x="433.0" y="148.96" font-size="11" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">🔔 A 수령</text>
+<path d="M396,189 L414,189 L414,164" fill="none" stroke="#067647" stroke-width="1.8" marker-end="url(#s2-green)"/>
+<rect x="470" y="130" width="66" height="30" rx="5" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/><text x="503.0" y="148.96" font-size="11" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">🔔 B 수령</text>
+<path d="M466,219 L484,219 L484,164" fill="none" stroke="#067647" stroke-width="1.8" marker-end="url(#s2-green)"/>
+<rect x="540" y="130" width="66" height="30" rx="5" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/><text x="573.0" y="148.96" font-size="11" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">🔔 C 수령</text>
+<path d="M536,249 L554,249 L554,164" fill="none" stroke="#067647" stroke-width="1.8" marker-end="url(#s2-green)"/>
+<text x="620" y="150" font-size="12" fill="#067647" font-weight="700" text-anchor="start" style="white-space:pre">← 완료 알림이 오면 그때 처리</text>
+<text x="20" y="290" font-size="12.5" fill="#334155" font-weight="700" text-anchor="start" style="white-space:pre">점원 = 자바스크립트 메인 스레드 (한 명)   ·   커피 머신 = Node.js 가 맡겨 두는 운영체제 · 스레드 풀   ·   진동벨 = 콜백 / Promise</text></svg></div>
+<div class="box warn"><div class="box-t">정확히 이해하기</div><p>비동기는 "자바스크립트 코드가 동시에 여러 줄 실행된다"는 뜻이 아닙니다. 자바스크립트 코드는 <b>메인 스레드 하나에서 한 번에 한 줄</b>씩 실행됩니다. 동시에 진행되는 것은 파일 읽기 · 네트워크 응답 대기처럼 <b>기다리는 일</b>이고, 이는 Node.js 와 운영체제가 대신 맡습니다.</p></div>
+<h3>Node.js 런타임 구조</h3>
+<div class="fig"><svg viewBox="0 0 1000 304" role="img" aria-label="Node.js 런타임 구조" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s3-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s3-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s3-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s3-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s3-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><rect x="20" y="40" width="250" height="120" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="145.0" y="86.8" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">내 JavaScript 코드</text>
+<text x="145.0" y="104.8" font-size="12" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">콜 스택 · V8 엔진</text>
+<text x="145.0" y="122.8" font-size="12" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">메인 스레드 1개 (한 번에 한 줄)</text>
+<rect x="330" y="40" width="250" height="120" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="455.0" y="86.8" font-size="16" fill="#1D4ED8" font-weight="700" text-anchor="middle" style="white-space:pre">Node.js API</text>
+<text x="455.0" y="104.8" font-size="12" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">fs · net · http · timers</text>
+<text x="455.0" y="122.8" font-size="12" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">crypto · zlib · dns</text>
+<rect x="640" y="30" width="340" height="140" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="810" y="54" font-size="15" fill="#B45309" font-weight="800" text-anchor="middle" style="white-space:pre">libuv (C 라이브러리)</text>
+<rect x="656" y="68" width="150" height="88" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="731.0" y="99.05" font-size="13.5" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">스레드 풀</text>
+<text x="731.0" y="116.05" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">파일 · 암호화 · 압축</text>
+<text x="731.0" y="133.05" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">기본 4개</text>
+<rect x="816" y="68" width="150" height="88" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="891.0" y="99.05" font-size="13.5" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">OS 비동기 I/O</text>
+<text x="891.0" y="116.05" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">네트워크 소켓</text>
+<text x="891.0" y="133.05" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">epoll · kqueue · IOCP</text>
+<line x1="272" y1="90" x2="326" y2="90" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s3-blue)"/>
+<text x="299" y="80" font-size="10.5" fill="#2563EB" font-weight="700" text-anchor="middle" style="white-space:pre">① 요청</text>
+<line x1="582" y1="90" x2="636" y2="90" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s3-blue)"/>
+<text x="609" y="80" font-size="10.5" fill="#2563EB" font-weight="700" text-anchor="middle" style="white-space:pre">② 위임</text>
+<rect x="640" y="220" width="340" height="70" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="810.0" y="250.45" font-size="14" fill="#6D28D9" font-weight="700" text-anchor="middle" style="white-space:pre">이벤트 큐 (완료된 작업의 콜백)</text>
+<text x="810.0" y="267.95" font-size="11.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">타이머 · I/O 완료 · setImmediate …</text>
+<line x1="810" y1="172" x2="810" y2="216" stroke="#B45309" stroke-width="1.8" marker-end="url(#s3-amber)"/>
+<text x="860" y="198" font-size="10.5" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">③ 작업 완료</text>
+<rect x="330" y="220" width="250" height="70" rx="10" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="455.0" y="250.75" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">이벤트 루프</text>
+<text x="455.0" y="268.25" font-size="11.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">콜 스택이 비면 다음 콜백을 꺼냄</text>
+<line x1="638" y1="255" x2="584" y2="255" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s3-pur)"/>
+<text x="611" y="246" font-size="11.5" fill="#7C3AED" font-weight="700" text-anchor="middle" style="white-space:pre">④</text>
+<path d="M330,255 C200,255 145,230 145,164" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s3-pur)"/>
+<text x="150" y="220" font-size="12" fill="#6D28D9" font-weight="800" text-anchor="end" style="white-space:pre">⑤ 콜백 실행</text>
+<text x="20" y="22" font-size="13" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">Node.js 런타임 구조 — 자바스크립트는 싱글 스레드지만, 기다리는 일은 Node.js(libuv) 와 운영체제가 대신한다</text></svg></div>
+<div class="tw"><table><thead><tr><th>구성 요소</th><th>하는 일</th></tr></thead><tbody><tr><td>V8 · 콜 스택</td><td>내 자바스크립트 코드를 실행. 한 번에 하나의 함수만 실행 (싱글 스레드)</td></tr><tr><td>Node.js API</td><td><code>fs</code> · <code>http</code> · <code>timers</code> 처럼 시간이 걸리는 기능을 제공하고 실제 작업은 libuv 에 맡김</td></tr><tr><td>libuv</td><td>파일 · 암호화 등은 스레드 풀(기본 4개)에서, 네트워크는 운영체제의 비동기 I/O 로 처리</td></tr><tr><td>이벤트 루프</td><td>콜 스택이 비면 완료된 작업의 콜백을 하나씩 꺼내 실행</td></tr></tbody></table></div>
+<h3>예제 ① 동기 읽기와 비동기 읽기</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>sync_vs_async.mjs</b></div><pre><span class="kw">import</span> { readFileSync, readFile } <span class="kw">from</span> <span class="st">'node:fs'</span>;
+
+<span class="cm">// 동기 : 다 읽을 때까지 다음 줄로 가지 않는다 (그동안 다른 일을 못 함)</span>
+<span class="ob">console</span>.log(<span class="st">'1. 동기 읽기 시작'</span>);
+<span class="kw">const</span> text = readFileSync(<span class="kw">import</span>.meta.filename, <span class="st">'utf8'</span>);
+<span class="ob">console</span>.log(<span class="st">'2. 동기 읽기 끝 — 다음 줄은 기다린 뒤에 실행'</span>);
+
+<span class="cm">// 비동기 : 읽기를 맡기고 바로 다음 줄로. 다 읽으면 콜백이 나중에 실행된다</span>
+<span class="ob">console</span>.log(<span class="st">'3. 비동기 읽기 요청'</span>);
+readFile(<span class="kw">import</span>.meta.filename, <span class="st">'utf8'</span>, (err, data) =&gt; {
+  <span class="ob">console</span>.log(<span class="st">'5. 비동기 읽기 완료 (콜백) — 나중에 실행'</span>);
+});
+<span class="ob">console</span>.log(<span class="st">'4. 요청 직후 바로 다음 코드 실행'</span>);</pre></div><div class="res"><div class="res-t">실행 결과 (node sync_vs_async.mjs)</div><pre>1. 동기 읽기 시작
+2. 동기 읽기 끝 — 다음 줄은 기다린 뒤에 실행
+3. 비동기 읽기 요청
+4. 요청 직후 바로 다음 코드 실행
+5. 비동기 읽기 완료 (콜백) — 나중에 실행</pre></div>
+<p class="cap">번호 순서대로 출력됩니다. 비동기 읽기의 콜백(5)은 "요청 직후 코드(4)"가 모두 끝난 뒤에 실행됩니다.</p>
+<h3>예제 ② 블로킹 — 동기 코드가 길면 모두 기다린다</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>blocking.mjs</b></div><pre><span class="kw">const</span> start = Date.now();
+<span class="ob">setTimeout</span>(() =&gt; {
+  <span class="kw">const</span> late = Date.now() - start;
+  <span class="ob">console</span>.log(<span class="st">'100ms 타이머 실행 — 실제로는 약 '</span> + <span class="ob">Math</span>.round(late / 100) * 100 + <span class="st">'ms 뒤'</span>);
+}, 100);
+
+<span class="cm">// 300ms 동안 메인 스레드를 붙잡는 동기 코드 (무거운 계산이라고 가정)</span>
+<span class="kw">while</span> (Date.now() - start &lt; 300) { }
+<span class="ob">console</span>.log(<span class="st">'무거운 동기 작업 끝'</span>);</pre></div><div class="res"><div class="res-t">실행 결과 (node blocking.mjs)</div><pre>무거운 동기 작업 끝
+100ms 타이머 실행 — 실제로는 약 300ms 뒤</pre></div>
+<div class="box tip"><div class="box-t">수업 팁</div><p>100ms 타이머가 300ms 뒤에야 실행되는 것을 보여 줍니다. 서버에서 무거운 동기 계산(큰 반복문 · <code>readFileSync</code>)을 하면 그동안 <b>다른 사용자의 요청도 모두 멈춥니다</b>. 그래서 Node.js 는 I/O 를 비동기로 처리합니다.</p></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 01</span><b>실행 순서 예측하기</b><span class="min">약 20분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>A ~ J 가 알파벳 순서대로 출력</li><li>코드에 적힌 순서와 출력 순서가 다른 이유를 설명</li></ul><p class="muted">실습 폴더의 <code>01_event_loop_order.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 01_event_loop_order.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t2" aria-labelledby="b-t2"><h2>02 · 이벤트 루프</h2><p class="lead">비동기 콜백이 실행되는 순서를 정하는 규칙</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>콜 스택 · 마이크로태스크 큐 · 이벤트 루프 단계의 관계를 그림으로 설명할 수 있다.</li><li>process.nextTick · Promise · setTimeout · setImmediate 의 실행 순서를 예측할 수 있다.</li></ul></div>
+<h3>개념</h3>
+<p>이벤트 루프는 "콜 스택이 비면, 처리할 콜백을 정해진 순서대로 하나씩 실행"하는 반복 구조입니다. 콜백 하나가 끝날 때마다 <b>마이크로태스크</b>(nextTick → Promise)를 먼저 모두 비운 뒤 다음 콜백으로 넘어갑니다.</p>
+<div class="fig"><svg viewBox="0 0 1000 304" role="img" aria-label="이벤트 루프 단계와 마이크로태스크" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s4-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s4-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s4-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s4-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s4-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><rect x="20" y="40" width="168" height="70" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="104.0" y="71.1" font-size="14.5" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">timers</text>
+<text x="104.0" y="87.6" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">setTimeout · setInterval</text>
+<rect x="218" y="40" width="168" height="70" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="302.0" y="71.1" font-size="14.5" fill="#1D4ED8" font-weight="700" text-anchor="middle" style="white-space:pre">pending callbacks</text>
+<text x="302.0" y="87.6" font-size="10.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">지연된 시스템 콜백</text>
+<rect x="416" y="40" width="168" height="70" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="500.0" y="71.1" font-size="14.5" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">poll</text>
+<text x="500.0" y="87.6" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">I/O 완료 (파일 · 네트워크)</text>
+<rect x="614" y="40" width="168" height="70" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="698.0" y="71.1" font-size="14.5" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">check</text>
+<text x="698.0" y="87.6" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">setImmediate</text>
+<rect x="812" y="40" width="168" height="70" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>
+<text x="896.0" y="71.1" font-size="14.5" fill="#1D4ED8" font-weight="700" text-anchor="middle" style="white-space:pre">close callbacks</text>
+<text x="896.0" y="87.6" font-size="10.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">socket.on('close')</text>
+<line x1="190" y1="75" x2="215" y2="75" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s4-blue)"/>
+<line x1="388" y1="75" x2="413" y2="75" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s4-blue)"/>
+<line x1="586" y1="75" x2="611" y2="75" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s4-blue)"/>
+<line x1="784" y1="75" x2="809" y2="75" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s4-blue)"/>
+<path d="M896,112 C896,150 820,158 500,158 C180,158 104,150 104,114" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s4-blue)"/>
+<text x="500" y="176" font-size="12" fill="#1D4ED8" font-weight="700" text-anchor="middle" style="white-space:pre">한 바퀴(tick) 를 돌고 다시 timers 로 — 할 일이 없으면 프로세스 종료</text>
+<text x="20" y="26" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">이벤트 루프의 단계 (Node.js)</text>
+<rect x="20" y="196" width="960" height="96" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="40" y="222" font-size="13.5" fill="#6D28D9" font-weight="800" text-anchor="start" style="white-space:pre">마이크로태스크 — 콜백 하나가 끝날 때마다, 다음 콜백으로 넘어가기 전에 먼저 모두 비운다</text>
+<rect x="40" y="236" width="280" height="44" rx="10" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="180.0" y="253.65" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">① process.nextTick 큐</text>
+<text x="180.0" y="270.15" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">Node 전용 · 가장 먼저</text>
+<line x1="322" y1="258" x2="356" y2="258" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s4-pur)"/>
+<rect x="360" y="236" width="300" height="44" rx="10" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="510.0" y="253.65" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">② Promise 마이크로태스크 큐</text>
+<text x="510.0" y="270.15" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">then · catch · finally · await 이후</text>
+<text x="690" y="254" font-size="12.5" fill="#0F172A" font-weight="800" text-anchor="start" style="white-space:pre">우선순위 : 동기 → nextTick → Promise</text>
+<text x="690" y="274" font-size="12.5" fill="#0F172A" font-weight="800" text-anchor="start" style="white-space:pre">→ timers → poll → check</text></svg></div>
+<div class="tw"><table><thead><tr><th>종류</th><th>예</th><th>언제 실행?</th></tr></thead><tbody><tr><td>동기 코드</td><td><code>console.log</code> · 반복문 · 함수 호출</td><td>지금 바로 (콜 스택)</td></tr><tr><td>nextTick 큐</td><td><code>process.nextTick(cb)</code></td><td>현재 작업이 끝난 직후 가장 먼저 (Node 전용)</td></tr><tr><td>Promise 큐</td><td><code>then</code> · <code>catch</code> · <code>finally</code> · <code>await</code> 다음 줄</td><td>nextTick 다음, 이벤트 루프 단계로 넘어가기 전</td></tr><tr><td>timers 단계</td><td><code>setTimeout</code> · <code>setInterval</code></td><td>지정 시간이 지난 뒤 루프가 timers 단계에 왔을 때</td></tr><tr><td>poll 단계</td><td>파일 · 네트워크 완료 콜백</td><td>I/O 가 끝난 뒤</td></tr><tr><td>check 단계</td><td><code>setImmediate(cb)</code></td><td>poll 단계 바로 다음</td></tr></tbody></table></div>
+<h3>예제 ① 실행 순서</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>order.cjs  ·  CommonJS 파일</b></div><pre><span class="ob">console</span>.log(<span class="st">'A 동기 시작'</span>);
+<span class="ob">setTimeout</span>(() =&gt; <span class="ob">console</span>.log(<span class="st">'E setTimeout 0 (timers 단계)'</span>), 0);
+<span class="ob">Promise</span>.resolve().then(() =&gt; <span class="ob">console</span>.log(<span class="st">'D Promise.then (마이크로태스크)'</span>));
+<span class="ob">process</span>.nextTick(() =&gt; <span class="ob">console</span>.log(<span class="st">'C process.nextTick'</span>));
+<span class="ob">console</span>.log(<span class="st">'B 동기 끝'</span>);</pre></div><div class="res"><div class="res-t">실행 결과 (node order.cjs)</div><pre>A 동기 시작
+B 동기 끝
+C process.nextTick
+D Promise.then (마이크로태스크)
+E setTimeout 0 (timers 단계)</pre></div>
+<div class="demo" id="loop-demo">
+  <div class="demo-head"><b>단계별로 따라가기</b><span class="btns"><button data-l="prev">◀ 이전</button><button data-l="next">다음 단계 ▶</button><button data-l="reset">처음으로</button></span></div>
+  <div class="loop-code" id="l-code"></div>
+  <div class="loop-grid">
+    <div class="lp"><div class="lp-t">콜 스택</div><div class="lp-b" id="l-st"></div></div>
+    <div class="lp"><div class="lp-t">nextTick 큐</div><div class="lp-b" id="l-nt"></div></div>
+    <div class="lp"><div class="lp-t">Promise 큐</div><div class="lp-b" id="l-pr"></div></div>
+    <div class="lp"><div class="lp-t">timers (타이머)</div><div class="lp-b" id="l-tm"></div></div>
+    <div class="lp"><div class="lp-t">출력</div><div class="lp-b out" id="l-o"></div></div>
+  </div>
+  <p class="demo-note" id="l-n"></p>
+</div>
+<div class="box warn"><div class="box-t">ES 모듈(.mjs) 최상위에서는 C 와 D 의 순서가 바뀐다</div><p>.mjs 파일의 최상위 코드는 그 자체가 Promise 작업 안에서 실행되기 때문에 Promise 큐가 먼저 비워집니다. 콜백 안에서는 다시 nextTick 이 먼저입니다(실습 01 의 2라운드). <b>nextTick 과 Promise 의 미세한 순서에 의존하는 코드는 작성하지 않습니다.</b></p></div>
+<h3>예제 ② I/O 콜백 안의 setImmediate 와 setTimeout</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>immediate.mjs</b></div><pre><span class="kw">import</span> { readFile } <span class="kw">from</span> <span class="st">'node:fs'</span>;
+
+readFile(<span class="kw">import</span>.meta.filename, () =&gt; {          <span class="cm">// poll(I/O) 단계에서 실행되는 콜백</span>
+  <span class="ob">setTimeout</span>(() =&gt; <span class="ob">console</span>.log(<span class="st">'2 setTimeout 0'</span>), 0);
+  <span class="ob">setImmediate</span>(() =&gt; <span class="ob">console</span>.log(<span class="st">'1 setImmediate'</span>));
+});</pre></div><div class="res"><div class="res-t">실행 결과 (node immediate.mjs)</div><pre>1 setImmediate
+2 setTimeout 0</pre></div>
+<p class="cap">I/O(poll) 단계 다음은 check 단계이므로 setImmediate 가 항상 먼저입니다. 파일 최상위에서 두 개를 비교하면 실행할 때마다 순서가 바뀔 수 있습니다.</p>
+<div class="practice"><div class="pr-h"><span class="pill">실습 01</span><b>실행 순서 예측하기</b><span class="min">약 20분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>1라운드 : 동기 → Promise → 타이머</li><li>2라운드 : nextTick → Promise</li><li>3라운드 : setImmediate → setTimeout</li></ul><p class="muted">실습 폴더의 <code>01_event_loop_order.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 01_event_loop_order.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t3" aria-labelledby="b-t3"><h2>03 · 콜백 함수</h2><p class="lead">작업이 끝나면 불러 달라고 함수를 맡기는 방식</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>비동기 함수가 결과를 return 대신 콜백으로 전달하는 이유를 안다.</li><li>Node.js 의 에러 우선 콜백 (err, data) 을 작성하고 처리할 수 있다.</li><li>콜백 지옥의 문제점(가독성 · 에러 처리 · 제어의 역전)을 설명할 수 있다.</li></ul></div>
+<h3>개념</h3>
+<p>콜백은 다른 함수에 인자로 넘겨서, 작업이 끝났을 때 <b>그 함수가 대신 호출</b>하게 하는 함수입니다. 커피숍에서 주문 후 진동벨을 받아 두면, 커피가 나왔을 때 점원이 손님을 부르는 것과 같습니다.</p>
+<div class="fig"><svg viewBox="0 0 1000 166" role="img" aria-label="에러 우선 콜백 구조" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s5-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s5-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s5-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s5-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s5-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><rect x="20" y="50" width="260" height="70" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="150.0" y="80.55" font-size="13.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">readFile('a.txt', callback)</text>
+<text x="150.0" y="97.55" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">작업을 맡기고 바로 다음 줄로</text>
+<line x1="282" y1="85" x2="346" y2="85" stroke="#B45309" stroke-width="1.8" marker-end="url(#s5-amber)"/>
+<text x="314" y="75" font-size="11" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">완료되면</text>
+<rect x="350" y="40" width="280" height="90" rx="10" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="490.0" y="72.3" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">callback(err, data)</text>
+<text x="490.0" y="89.8" font-size="11.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">첫 번째 = 에러 (없으면 null)</text>
+<text x="490.0" y="107.3" font-size="11.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">두 번째 = 결과</text>
+<line x1="632" y1="70" x2="700" y2="40" stroke="#B42318" stroke-width="1.8" marker-end="url(#s5-red)"/>
+<text x="634" y="44" font-size="10.5" fill="#B42318" font-weight="700" text-anchor="start" style="white-space:pre">err 있음</text>
+<line x1="632" y1="100" x2="700" y2="128" stroke="#067647" stroke-width="1.8" marker-end="url(#s5-green)"/>
+<text x="634" y="134" font-size="10.5" fill="#067647" font-weight="700" text-anchor="start" style="white-space:pre">err = null</text>
+<rect x="704" y="14" width="276" height="52" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="842.0" y="35.55" font-size="13.5" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">if (err) return 처리(err);</text>
+<text x="842.0" y="52.55" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">오류 처리 후 반드시 return</text>
+<rect x="704" y="104" width="276" height="52" rx="10" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="842.0" y="125.7" font-size="14" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">data 사용</text>
+<text x="842.0" y="142.7" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">정상 결과 처리</text>
+<text x="20" y="26" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">에러 우선 콜백 (error-first callback) — Node.js 콜백 API 의 공통 약속</text></svg></div>
+<div class="box info"><div class="box-t">왜 return 으로 결과를 받을 수 없을까?</div><p>비동기 함수는 작업을 "예약"만 하고 바로 끝납니다. 결과는 함수가 끝난 <b>뒤</b>에 생기므로 return 할 수 없습니다. 그래서 결과를 받을 함수(콜백)를 미리 넘겨 둡니다.</p></div>
+<h3>예제 · 3중 콜백 회원가입</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>register_callback.mjs  ·  가짜 saveDB · sendEmail · getResult 포함</b></div><pre><span class="cm">// 실행할 수 있도록 가짜 saveDB · sendEmail · getResult 를 미리 준비해 두었다</span>
+<span class="kw">function</span> register(user, done) {
+  saveDB(user, (err, saved) =&gt; {
+    <span class="kw">if</span> (err) <span class="kw">return</span> done(err);
+    sendEmail(saved, (err, mailed) =&gt; {
+      <span class="kw">if</span> (err) <span class="kw">return</span> done(err);
+      getResult(mailed, (err, result) =&gt; {
+        <span class="kw">if</span> (err) <span class="kw">return</span> done(err);
+        done(<span class="kw">null</span>, result);
+      });
+    });
+  });
+}
+
+register({ name: <span class="st">'andy'</span>, email: <span class="st">'andy@test.com'</span> }, (err, result) =&gt; {
+  <span class="ob">console</span>.log(err ? <span class="st">'실패 : '</span> + err.message : <span class="st">'결과 : '</span> + result);
+});</pre></div><div class="res"><div class="res-t">실행 결과 (node register_callback.mjs)</div><pre>[DB] 저장 : andy
+[메일] 발송 : andy@test.com
+결과 : andy님 가입 완료 (id: 101)</pre></div>
+<div class="fig"><svg viewBox="0 0 1000 272" role="img" aria-label="콜백 지옥과 문제점" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s6-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s6-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s6-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s6-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s6-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><rect x="20" y="34" width="520" height="230" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="34" y="56" font-size="12.5" fill="#334155" font-weight="700" text-anchor="start" style="white-space:pre">register(user, done)</text>
+<rect x="66" y="78" width="428" height="178" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.4"/>
+<text x="80" y="100" font-size="12.5" fill="#B42318" font-weight="700" text-anchor="start" style="white-space:pre">saveDB(user, (err, saved) =&gt; {</text>
+<text x="96" y="116" font-size="11" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">if (err) return done(err);</text>
+<rect x="112" y="122" width="336" height="126" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.4"/>
+<text x="126" y="144" font-size="12.5" fill="#B42318" font-weight="700" text-anchor="start" style="white-space:pre">sendEmail(saved, (err, mailed) =&gt; {</text>
+<text x="142" y="160" font-size="11" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">if (err) return done(err);</text>
+<rect x="158" y="166" width="244" height="74" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.4"/>
+<text x="172" y="188" font-size="12.5" fill="#B42318" font-weight="700" text-anchor="start" style="white-space:pre">getResult(mailed, (err, result) =&gt; {</text>
+<text x="188" y="204" font-size="11" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">if (err) return done(err);</text>
+<rect x="204" y="210" width="152" height="30" rx="10" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="280.0" y="228.75" font-size="12.5" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">done(null, result);</text>
+<text x="20" y="22" font-size="13.5" fill="#B42318" font-weight="800" text-anchor="start" style="white-space:pre">콜백 지옥 (callback hell) — 순서가 필요한 비동기 작업을 콜백으로 이으면</text>
+<rect x="580" y="34" width="400" height="50" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="780.0" y="54.7" font-size="14" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">가독성</text>
+<text x="780.0" y="71.7" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">단계가 늘수록 오른쪽으로 깊어지는 피라미드</text>
+<rect x="580" y="92" width="400" height="50" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="780.0" y="112.7" font-size="14" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">에러 처리</text>
+<text x="780.0" y="129.7" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">단계마다 if (err) 반복 · 빠뜨리면 오류가 사라짐</text>
+<rect x="580" y="150" width="400" height="50" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="780.0" y="170.7" font-size="14" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">제어의 역전</text>
+<text x="780.0" y="187.7" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">내 콜백을 언제 · 몇 번 부를지 상대 함수에 맡김</text>
+<rect x="580" y="208" width="400" height="50" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="780.0" y="228.7" font-size="14" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">순서 변경</text>
+<text x="780.0" y="245.7" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">단계 추가 · 교체 시 중첩 구조 전체를 수정</text></svg></div>
+<div class="box tip"><div class="box-t">수업 팁</div><p>"쿠폰 발급 단계를 하나 더 넣어 보자"고 제안해 콜백 지옥이 얼마나 빨리 깊어지는지 직접 느끼게 한 뒤, 같은 흐름을 Promise 체이닝으로 바꿉니다(04 · 05 단원).</p></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 02</span><b>에러 우선 콜백과 콜백 지옥</b><span class="min">약 25분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>andy 가입 성공 (id 101)</li><li>이메일이 잘못된 bora 는 "이메일 형식 오류"</li><li>없는 파일 읽기 → ENOENT</li></ul><p class="muted">실습 폴더의 <code>02_callback_pattern.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 02_callback_pattern.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t4" aria-labelledby="b-t4"><h2>04 · Promise 기초</h2><p class="lead">"나중에 생길 결과" 를 담는 객체</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>Promise 의 세 상태(대기 · 이행 · 거부)와 settled 의 의미를 안다.</li><li>new Promise 와 resolve · reject 로 Promise 를 만들고 then · catch 로 결과를 받을 수 있다.</li><li>executor 는 즉시, then · catch 콜백은 나중에(마이크로태스크) 실행됨을 안다.</li></ul></div>
+<h3>개념</h3>
+<p>Promise 는 "이 작업의 결과를 <b>나중에</b> 알려 주겠다"는 약속 객체입니다. 함수가 결과 대신 Promise 를 바로 돌려주면, 받는 쪽이 <code>then</code> 으로 다음 할 일을 붙입니다. 콜백과 달리 <b>제어권이 호출한 쪽에 남습니다</b>.</p>
+<div class="fig"><svg viewBox="0 0 1000 300" role="img" aria-label="Promise 상태 변화" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s7-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s7-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s7-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s7-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s7-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s7-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><text x="20" y="22" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">Promise 의 세 가지 상태</text>
+<path d="M640,34 L644,26 L756,26 L760,34" fill="none" stroke="#64748B" stroke-width="1.4"/>
+<text x="700" y="18" font-size="11.5" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">settled (결정됨) — 한 번 정해지면 다시 바뀌지 않는다</text><g transform="translate(0,30)"><rect x="20" y="96" width="230" height="76" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="135.0" y="120.7" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">new Promise(executor)</text>
+<text x="135.0" y="138.2" font-size="11.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">executor 는 즉시 실행</text>
+<text x="135.0" y="155.7" font-size="11.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">(resolve, reject) =&gt; { … }</text>
+<line x1="252" y1="134" x2="326" y2="134" stroke="#64748B" stroke-width="1.8" marker-end="url(#s7-gray)"/>
+<circle cx="400" cy="134" r="70" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+<text x="400" y="132" font-size="18" fill="#1D4ED8" font-weight="800" text-anchor="middle" style="white-space:pre">대기</text>
+<text x="400" y="152" font-size="12" fill="#64748B" font-weight="600" text-anchor="middle" style="white-space:pre">pending</text>
+<circle cx="700" cy="62" r="56" fill="#067647" stroke="#067647" stroke-width="2"/>
+<text x="700" y="60" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle" style="white-space:pre">이행</text>
+<text x="700" y="79.5" font-size="11.5" fill="#E0E7FF" font-weight="600" text-anchor="middle" style="white-space:pre">fulfilled</text>
+<circle cx="700" cy="208" r="56" fill="#B42318" stroke="#B42318" stroke-width="2"/>
+<text x="700" y="206" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle" style="white-space:pre">거부</text>
+<text x="700" y="225.5" font-size="11.5" fill="#E0E7FF" font-weight="600" text-anchor="middle" style="white-space:pre">rejected</text>
+<line x1="462" y1="104" x2="642" y2="70" stroke="#067647" stroke-width="1.8" marker-end="url(#s7-green)"/>
+<text x="552" y="74" font-size="11.5" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">resolve(값)</text>
+<line x1="462" y1="164" x2="642" y2="200" stroke="#B42318" stroke-width="1.8" marker-end="url(#s7-red)"/>
+<text x="552" y="206" font-size="11.5" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">reject(에러)</text>
+<rect x="800" y="36" width="180" height="52" rx="10" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="890.0" y="57.55" font-size="13.5" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">.then(값 =&gt; …)</text>
+<text x="890.0" y="74.55" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">이행 값을 받음</text>
+<rect x="800" y="182" width="180" height="52" rx="10" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.6"/>
+<text x="890.0" y="203.55" font-size="13.5" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">.catch(err =&gt; …)</text>
+<text x="890.0" y="220.55" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">거부 이유를 받음</text>
+<line x1="758" y1="62" x2="796" y2="62" stroke="#067647" stroke-width="1.8" marker-end="url(#s7-green)"/>
+<line x1="758" y1="208" x2="796" y2="208" stroke="#B42318" stroke-width="1.8" marker-end="url(#s7-red)"/>
+<rect x="800" y="110" width="180" height="50" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="890.0" y="130.65" font-size="13" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">.finally(() =&gt; …)</text>
+<text x="890.0" y="147.15" font-size="10.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">어느 쪽이든 실행</text>
+<path d="M770,88 C780,110 784,120 796,128" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#s7-amber)"/>
+<path d="M770,182 C780,160 784,150 796,144" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#s7-amber)"/></g></svg></div>
+<div class="tw"><table><thead><tr><th>상태</th><th>뜻</th><th>이후</th></tr></thead><tbody><tr><td>대기 (pending)</td><td>아직 결과 없음</td><td>resolve 또는 reject 를 기다림</td></tr><tr><td>이행 (fulfilled)</td><td><code>resolve(값)</code> 호출됨</td><td><code>then</code> 콜백이 값을 받음</td></tr><tr><td>거부 (rejected)</td><td><code>reject(에러)</code> 호출 또는 throw</td><td><code>catch</code> 콜백이 에러를 받음</td></tr><tr><td>settled</td><td>이행 또는 거부로 결정됨</td><td>다시 바뀌지 않음 — 이후의 resolve · reject 는 무시</td></tr></tbody></table></div>
+<h3>예제 · Promise 만들기 — myWork</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>promise_basic.mjs</b></div><pre><span class="kw">import</span> { inspect } <span class="kw">from</span> <span class="st">'node:util'</span>;
+
+<span class="kw">function</span> myWork(work) {
+  <span class="kw">return</span> <span class="kw">new</span> <span class="ob">Promise</span>((resolve, reject) =&gt; {
+    <span class="kw">if</span> (work === <span class="st">'done'</span>) {
+      resolve(<span class="st">'게임 가능'</span>);
+    } <span class="kw">else</span> {
+      reject(<span class="kw">new</span> <span class="ob">Error</span>(<span class="st">'게임 불가능'</span>));
+    }
+  });
+}
+
+<span class="kw">const</span> p = <span class="kw">new</span> <span class="ob">Promise</span>(resolve =&gt; <span class="ob">setTimeout</span>(() =&gt; resolve(<span class="st">'완료'</span>), 100));
+<span class="ob">console</span>.log(<span class="st">'생성 직후 :'</span>, inspect(p));               <span class="cm">// 아직 결과 없음</span>
+
+myWork(<span class="st">'done'</span>).then(value =&gt; <span class="ob">console</span>.log(<span class="st">'then :'</span>, value));
+myWork(<span class="st">'doing'</span>).<span class="kw">catch</span>(err =&gt; <span class="ob">console</span>.log(<span class="st">'catch :'</span>, err.message));
+
+p.then(v =&gt; <span class="ob">console</span>.log(<span class="st">'100ms 뒤 :'</span>, inspect(p)));</pre></div><div class="res"><div class="res-t">실행 결과 (node promise_basic.mjs)</div><pre>생성 직후 : Promise { &lt;pending&gt; }
+then : 게임 가능
+catch : 게임 불가능
+100ms 뒤 : Promise { '완료' }</pre></div>
+<p class="cap">거부 이유는 문자열보다 <code>new Error(메시지)</code> 로 — 오류가 난 위치(스택)가 함께 남습니다.</p>
+<h3>바로 결정된 Promise 와 최신 문법</h3>
+<div class="tw"><table><thead><tr><th>코드</th><th>의미</th></tr></thead><tbody><tr><td><code>Promise.resolve(값)</code></td><td>이미 이행된 Promise</td></tr><tr><td><code>Promise.reject(new Error('…'))</code></td><td>이미 거부된 Promise</td></tr><tr><td><code>Promise.withResolvers()</code></td><td>ES2024 · Node.js 22+ — { promise, resolve, reject } 를 한 번에 받아 바깥에서 결정</td></tr></tbody></table></div>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>with_resolvers.mjs</b></div><pre><span class="cm">// ES2024 · Node.js 22+ : resolve · reject 를 바깥에서 쓰고 싶을 때</span>
+<span class="kw">const</span> { promise, resolve } = <span class="ob">Promise</span>.withResolvers();
+<span class="ob">setTimeout</span>(() =&gt; resolve(<span class="st">'나중에 이행'</span>), 50);
+<span class="ob">console</span>.log(<span class="kw">await</span> promise);</pre></div><div class="res"><div class="res-t">실행 결과 (node with_resolvers.mjs)</div><pre>나중에 이행</pre></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 03</span><b>Promise 만들기 · 상태 확인</b><span class="min">약 20분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>생성 직후 Promise { &lt;pending&gt; }</li><li>myWork 성공 · 실패 결과</li><li>resolve 두 번 → 첫 번째 값만</li><li>이행 뒤 Promise { '게임 가능' }</li></ul><p class="muted">실습 폴더의 <code>03_promise_basics.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 03_promise_basics.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t5" aria-labelledby="b-t5"><h2>05 · then 체이닝과 에러 처리</h2><p class="lead">콜백 지옥을 위에서 아래로 읽히는 한 줄 흐름으로</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>then 이 새 Promise 를 반환하는 원리와 값 전달 규칙을 안다.</li><li>Promise 를 중첩하지 않고 체이닝으로 연결할 수 있다.</li><li>catch · finally 로 오류를 처리하고, 처리할 수 없는 오류는 다시 던질 수 있다.</li></ul></div>
+<h3>개념</h3>
+<div class="fig"><svg viewBox="0 0 1000 236" role="img" aria-label="Promise 체이닝과 에러 흐름" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s8-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s8-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s8-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s8-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s8-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s8-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><rect x="20" y="40" width="210" height="56" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="125.0" y="63.7" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">saveDB(user)</text>
+<text x="125.0" y="80.7" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">Promise</text>
+<rect x="270" y="40" width="210" height="56" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="375.0" y="63.7" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">.then(sendEmail)</text>
+<text x="375.0" y="80.7" font-size="11" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">새 Promise</text>
+<rect x="520" y="40" width="210" height="56" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="625.0" y="63.7" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">.then(getResult)</text>
+<text x="625.0" y="80.7" font-size="11" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">새 Promise</text>
+<rect x="770" y="40" width="210" height="56" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="875.0" y="63.7" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">.then(console.log)</text>
+<text x="875.0" y="80.7" font-size="11" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">새 Promise</text>
+<line x1="232" y1="68" x2="266" y2="68" stroke="#067647" stroke-width="1.8" marker-end="url(#s8-green)"/>
+<text x="140" y="116" font-size="11" fill="#067647" font-weight="700" text-anchor="start" style="white-space:pre">↳ { …user, id }</text>
+<line x1="482" y1="68" x2="516" y2="68" stroke="#067647" stroke-width="1.8" marker-end="url(#s8-green)"/>
+<text x="390" y="116" font-size="11" fill="#067647" font-weight="700" text-anchor="start" style="white-space:pre">↳ { …user, mailed }</text>
+<line x1="732" y1="68" x2="766" y2="68" stroke="#067647" stroke-width="1.8" marker-end="url(#s8-green)"/>
+<text x="640" y="116" font-size="11" fill="#067647" font-weight="700" text-anchor="start" style="white-space:pre">↳ 'andy님 가입 완료'</text>
+<text x="20" y="116" font-size="11" fill="#0F172A" font-weight="600" text-anchor="middle" style="white-space:pre"></text>
+<rect x="270" y="170" width="460" height="54" rx="10" fill="#B42318" stroke="#B42318" stroke-width="1.6"/>
+<text x="500.0" y="192.7" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">.catch(err =&gt; …)</text>
+<text x="500.0" y="209.7" font-size="11" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">어느 단계에서든 거부 · throw 되면 남은 then 을 건너뛰고 여기로</text>
+<rect x="770" y="170" width="210" height="54" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+<text x="875.0" y="192.55" font-size="13.5" fill="#B45309" font-weight="700" text-anchor="middle" style="white-space:pre">.finally(() =&gt; …)</text>
+<text x="875.0" y="209.55" font-size="11" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">성공 · 실패 모두 마지막에</text>
+<path d="M60,98 L60,140 L300,140 L320,166" fill="none" stroke="#B42318" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#s8-red)"/>
+<path d="M310,98 L310,140 L310,140 L330,166" fill="none" stroke="#B42318" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#s8-red)"/>
+<path d="M560,98 L560,140 L560,140 L580,166" fill="none" stroke="#B42318" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#s8-red)"/>
+<line x1="732" y1="197" x2="766" y2="197" stroke="#B45309" stroke-width="1.8" marker-end="url(#s8-amber)"/>
+<text x="20" y="24" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">then 은 항상 새 Promise 를 돌려준다 → 콜백의 return 값(↳)이 다음 then 으로 전달된다</text>
+<text x="20" y="160" font-size="12" fill="#B42318" font-weight="800" text-anchor="start" style="white-space:pre">문제 발생 시</text></svg></div>
+<div class="tw"><table><thead><tr><th>then 콜백이 …</th><th>다음 then 이 받는 값</th></tr></thead><tbody><tr><td>일반 값을 return</td><td>그 값</td></tr><tr><td>Promise 를 return</td><td>그 Promise 가 끝날 때까지 기다린 결과 값</td></tr><tr><td>아무것도 return 하지 않음</td><td><code>undefined</code></td></tr><tr><td>throw 또는 거부된 Promise return</td><td>남은 then 을 건너뛰고 가장 가까운 catch 로</td></tr></tbody></table></div>
+<h3>예제 ① 회원가입을 Promise 로</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>register_promise.mjs  ·  가짜 saveDB · sendEmail · getResult 포함</b></div><pre><span class="cm">// saveDB · sendEmail · getResult 가 Promise 를 돌려주는 버전</span>
+<span class="kw">function</span> registerByPromise(user) {
+  <span class="kw">const</span> result = saveDB(user)
+    .then(sendEmail)
+    .then(getResult);
+  <span class="ob">console</span>.log(result);          <span class="cm">// 아직 결과가 아닌 Promise { &lt;pending&gt; }</span>
+  <span class="kw">return</span> result;
+}
+
+<span class="kw">const</span> myUser = { email: <span class="st">'andy@test.com'</span>, password: <span class="st">'1234'</span>, name: <span class="st">'andy'</span> };
+<span class="kw">const</span> result = registerByPromise(myUser);
+result.then(<span class="ob">console</span>.log);       <span class="cm">// 결과는 then 으로 받는다</span></pre></div><div class="res"><div class="res-t">실행 결과 (node register_promise.mjs)</div><pre>Promise { &lt;pending&gt; }
+[DB] 저장 : andy
+[메일] 발송 : andy@test.com
+andy님 가입 완료 (id: 101)</pre></div>
+<p class="cap"><code>console.log(result)</code> 가 결과 대신 <code>Promise { &lt;pending&gt; }</code> 를 출력합니다. 결과는 <code>then</code> 으로만 받을 수 있습니다.</p>
+<h3>예제 ② 중첩하지 말고 연결하기</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>nesting.mjs</b></div><pre><span class="kw">const</span> delay = (ms, v) =&gt; <span class="kw">new</span> <span class="ob">Promise</span>(r =&gt; <span class="ob">setTimeout</span>(() =&gt; r(v), ms));
+<span class="kw">const</span> myWork = () =&gt; delay(50, <span class="st">'게임 가능'</span>);
+<span class="kw">const</span> playGame = result =&gt; delay(50, result + <span class="st">' → 게임 시작!'</span>);
+
+<span class="cm">// ✗ 중첩 : 콜백 지옥이 되돌아오고, 바깥 체인은 안쪽을 기다리지 않는다</span>
+<span class="cm">// myWork().then(result =&gt; { playGame(result).then(val =&gt; console.log(val)); });</span>
+
+<span class="cm">// ✓ 연결 : 함수를 then 에 넘겨 평평하게</span>
+myWork()
+  .then(playGame)
+  .then(<span class="ob">console</span>.log);</pre></div><div class="res"><div class="res-t">실행 결과 (node nesting.mjs)</div><pre>게임 가능 → 게임 시작!</pre></div>
+<h3>예제 ③ catch · finally</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>catch_finally.mjs  ·  이메일 형식이 잘못된 경우</b></div><pre><span class="kw">function</span> registerByPromise(user) {
+  <span class="kw">return</span> saveDB(user)
+    .then(sendEmail)
+    .then(getResult)
+    .<span class="kw">catch</span>(err =&gt; {
+      <span class="ob">console</span>.log(<span class="st">'오류 기록 :'</span>, err.message);
+      <span class="kw">throw</span> err;                         <span class="cm">// ✓ 처리할 수 없으면 다시 던진다</span>
+    })
+    .<span class="kw">finally</span>(() =&gt; <span class="ob">console</span>.log(<span class="st">'완료!'</span>));  <span class="cm">// 성공 · 실패와 무관하게 실행</span>
+}
+
+registerByPromise({ email: <span class="st">'andy-test.com'</span>, name: <span class="st">'andy'</span> })
+  .then(<span class="ob">console</span>.log)
+  .<span class="kw">catch</span>(err =&gt; <span class="ob">console</span>.log(<span class="st">'호출한 쪽에서 받음 :'</span>, err.message));</pre></div><div class="res"><div class="res-t">실행 결과 (node catch_finally.mjs)</div><pre>오류 기록 : 이메일 형식 오류
+완료!
+호출한 쪽에서 받음 : 이메일 형식 오류</pre></div>
+<div class="box warn"><div class="box-t">.catch(error => new Error(error)) 는 오류를 삼킨다</div><p>catch 가 값을 return 하면 체인은 "성공"으로 회복됩니다. Error 객체를 return 하면 그 Error 가 다음 then 의 <b>정상 값</b>이 되어 호출한 쪽은 실패를 알 수 없습니다.</p><div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>catch_trap.mjs</b></div><pre><span class="kw">const</span> fail = () =&gt; <span class="ob">Promise</span>.reject(<span class="kw">new</span> <span class="ob">Error</span>(<span class="st">'저장 실패'</span>));
+
+<span class="cm">// ✗ .catch(error =&gt; new Error(error)) — Error 를 return 하면 "성공 값" 이 된다</span>
+fail()
+  .<span class="kw">catch</span>(error =&gt; <span class="kw">new</span> <span class="ob">Error</span>(error))
+  .then(v =&gt; <span class="ob">console</span>.log(<span class="st">'then 으로 들어옴! 값이 Error?'</span>, v <span class="kw">instanceof</span> <span class="ob">Error</span>));</pre></div><div class="res"><div class="res-t">실행 결과 (node catch_trap.mjs)</div><pre>then 으로 들어옴! 값이 Error? true</pre></div><p>처리할 수 없으면 기록 후 <code>throw</code> 로 다시 던지고, 의도적으로 회복할 때만 의미 있는 대체값(예 : 0, 빈 배열)을 return 합니다. 원인을 보존하려면 <code>new Error('회원가입 실패', { cause: err })</code> (ES2022).</p></div>
+<h3>예제 ④ then 의 두 번째 인자 vs catch</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>then_second_arg.mjs</b></div><pre><span class="cm">// then(성공, 실패) 의 실패 콜백은 "같은 then 의 성공 콜백" 에서 난 오류를 못 잡는다</span>
+<span class="ob">Promise</span>.resolve(<span class="st">'done'</span>)
+  .then(
+    value =&gt; { <span class="kw">throw</span> <span class="kw">new</span> <span class="ob">Error</span>(<span class="st">'성공 콜백 안에서 오류'</span>); },
+    err =&gt; <span class="ob">console</span>.log(<span class="st">'두 번째 인자 :'</span>, err.message)   <span class="cm">// 실행되지 않음</span>
+  )
+  .<span class="kw">catch</span>(err =&gt; <span class="ob">console</span>.log(<span class="st">'catch 가 잡음 :'</span>, err.message));</pre></div><div class="res"><div class="res-t">실행 결과 (node then_second_arg.mjs)</div><pre>catch 가 잡음 : 성공 콜백 안에서 오류</pre></div>
+<p class="cap"><code>then(성공, 실패)</code> 문법 자체가 틀린 것은 아니지만, 성공 콜백에서 생긴 오류는 같은 then 의 실패 콜백이 잡지 못합니다. 체인 끝의 <code>catch</code> 가 더 안전합니다.</p>
+<div class="box info"><div class="box-t">처리되지 않은 거부 (unhandled rejection)</div><p>catch 가 없는 거부된 Promise 가 있으면 Node.js 15 이후로는 오류를 출력하고 <b>프로세스를 종료</b>합니다. 서버라면 서비스가 멈춥니다. 모든 체인 끝에는 catch(또는 async 함수의 try / catch)를 둡니다.</p></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 04</span><b>then 체이닝</b><span class="min">약 25분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>회원가입 3단계가 체인으로 실행</li><li>값 전달 1 → 2 → 20, return 없으면 undefined</li><li>게임 가능 → 게임 시작!</li></ul><p class="muted">실습 폴더의 <code>04_promise_chaining.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 04_promise_chaining.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 05</span><b>Promise 에러 처리</b><span class="min">약 25분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>catch · finally 동작</li><li>함정 : Error 가 then 으로 도착 → 다시 던지기로 수정</li><li>대체값 0원으로 계속 진행</li><li>두 번째 인자는 못 잡고 catch 가 잡음</li></ul><p class="muted">실습 폴더의 <code>05_promise_error_handling.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 05_promise_error_handling.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t6" aria-labelledby="b-t6"><h2>06 · async / await</h2><p class="lead">Promise 를 동기 코드처럼 읽고 쓰기</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>async 함수는 항상 Promise 를 반환하고, await 는 그 함수 안에서만 기다림을 설명할 수 있다.</li><li>try / catch / finally 로 비동기 오류를 처리할 수 있다.</li><li>반복문에서 순서대로 기다릴 때 forEach 대신 for…of 를 쓰는 이유를 안다.</li></ul></div>
+<h3>개념</h3>
+<div class="tw"><table><thead><tr><th>규칙</th><th>설명</th></tr></thead><tbody><tr><td><code>async function f() {}</code></td><td>항상 Promise 를 반환. return 값 → 이행 값, throw → 거부</td></tr><tr><td><code>await promise</code></td><td>Promise 가 끝날 때까지 <b>이 함수만</b> 멈추고, 이행 값을 꺼내 줌. 거부되면 그 자리에서 throw</td></tr><tr><td>쓸 수 있는 곳</td><td>async 함수 안, 또는 ES 모듈(.mjs) 파일 최상위 (ES2022 최상위 await)</td></tr><tr><td>오류 처리</td><td>try / catch / finally — 동기 코드와 같은 방식</td></tr></tbody></table></div>
+<div class="fig"><svg viewBox="0 0 1000 232" role="img" aria-label="await 동작 타임라인" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s9-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s9-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s9-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s9-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s9-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s9-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><text x="20" y="24" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">await 는 "그 async 함수만" 잠시 멈춘다 — 이벤트 루프와 다른 코드는 계속 실행된다</text>
+<text x="20" y="74" font-size="13" fill="#6D28D9" font-weight="800" text-anchor="start" style="white-space:pre">showName()</text>
+<text x="20" y="152" font-size="13" fill="#1D4ED8" font-weight="800" text-anchor="start" style="white-space:pre">다른 코드</text>
+<text x="20" y="222" font-size="12" fill="#64748B" font-weight="700" text-anchor="start" style="white-space:pre">시간 →</text>
+<line x1="120" y1="212" x2="980" y2="212" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="120" y="54" width="210" height="32" rx="5" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.4"/><text x="225.0" y="74.32" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">시작 → await myName()</text>
+<rect x="334" y="54" width="380" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="524" y="75" font-size="12" fill="#64748B" font-weight="700" text-anchor="middle" style="white-space:pre">일시 정지 (myName 의 Promise 대기 중)</text>
+<rect x="718" y="54" width="262" height="32" rx="5" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.4"/><text x="849.0" y="74.32" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">재개 → console.log(name)</text>
+<rect x="334" y="132" width="170" height="32" rx="5" fill="#2563EB" stroke="#2563EB" stroke-width="1.4"/><text x="419.0" y="152.14" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">console.log('다음 줄')</text>
+<rect x="512" y="132" width="200" height="32" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/><text x="612.0" y="152.14" font-size="11.5" fill="#1D4ED8" font-weight="700" text-anchor="middle" style="white-space:pre">다른 요청 · 타이머 처리</text>
+<line x1="330" y1="88" x2="336" y2="128" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s9-blue)"/>
+<text x="345" y="112" font-size="11" fill="#2563EB" font-weight="700" text-anchor="start" style="white-space:pre">Promise 를 반환하고 즉시 돌아감</text>
+<line x1="716" y1="140" x2="724" y2="92" stroke="#067647" stroke-width="1.8" marker-end="url(#s9-green)"/>
+<text x="732" y="120" font-size="11" fill="#067647" font-weight="700" text-anchor="start" style="white-space:pre">이행되면 이어서 실행</text></svg></div>
+<h3>예제 ① async 함수의 반환값</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>async_basic.mjs</b></div><pre><span class="kw">const</span> myName = () =&gt; <span class="kw">new</span> <span class="ob">Promise</span>(r =&gt; <span class="ob">setTimeout</span>(() =&gt; r(<span class="st">'andy'</span>), 100));
+
+<span class="kw">async</span> <span class="kw">function</span> showName() {
+  <span class="kw">const</span> name = <span class="kw">await</span> myName();     <span class="cm">// 이 함수만 잠시 멈춤</span>
+  <span class="ob">console</span>.log(name);
+  <span class="kw">return</span> name;
+}
+
+<span class="ob">console</span>.log(showName());           <span class="cm">// Promise { &lt;pending&gt; } 가 먼저 출력</span>
+<span class="ob">console</span>.log(<span class="st">'다음 줄은 기다리지 않고 바로 실행'</span>);</pre></div><div class="res"><div class="res-t">실행 결과 (node async_basic.mjs)</div><pre>Promise { &lt;pending&gt; }
+다음 줄은 기다리지 않고 바로 실행
+andy</pre></div>
+<h3>예제 ② 1초마다 1 ~ 10 출력</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>count.mjs</b></div><pre><span class="kw">import</span> { <span class="ob">setTimeout</span> as sleep } <span class="kw">from</span> <span class="st">'node:timers/promises'</span>;
+
+<span class="cm">// Node 내장 timers/promises 의 setTimeout : ms 뒤 값으로 이행되는 Promise</span>
+<span class="kw">async</span> <span class="kw">function</span> countOneToTen() {
+  <span class="kw">for</span> (<span class="kw">let</span> x = 1; x &lt;= 10; x++) {
+    <span class="kw">const</span> result = <span class="kw">await</span> sleep(1000, <span class="st">`${x}초 대기중...`</span>);   <span class="cm">// sleep(ms, 값) → ms 뒤 값으로 이행</span>
+    <span class="ob">console</span>.log(result);
+  }
+  <span class="ob">console</span>.log(<span class="st">'완료'</span>);
+}
+
+<span class="kw">await</span> countOneToTen();             <span class="cm">// .mjs 는 파일 최상위에서 await 가능 (ES2022)</span></pre></div><div class="res"><div class="res-t">실행 결과 (node count.mjs)</div><pre>1초 대기중...
+2초 대기중...
+3초 대기중...
+4초 대기중...
+5초 대기중...
+6초 대기중...
+7초 대기중...
+8초 대기중...
+9초 대기중...
+10초 대기중...
+완료</pre></div>
+<h3>예제 ③ try / catch / finally</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>try_catch.mjs</b></div><pre><span class="kw">const</span> dataPromise = <span class="ob">Promise</span>.reject(<span class="kw">new</span> <span class="ob">Error</span>(<span class="st">'네트워크 오류'</span>));
+
+<span class="kw">async</span> <span class="kw">function</span> main() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> data = <span class="kw">await</span> dataPromise;   <span class="cm">// 거부되면 여기서 throw 된 것처럼 동작</span>
+    <span class="ob">console</span>.log(data);
+  } <span class="kw">catch</span> (error) {
+    <span class="ob">console</span>.log(<span class="st">'catch :'</span>, error.message);
+  } <span class="kw">finally</span> {
+    <span class="ob">console</span>.log(<span class="st">'finally : 정리'</span>);
+  }
+}
+main();</pre></div><div class="res"><div class="res-t">실행 결과 (node try_catch.mjs)</div><pre>catch : 네트워크 오류
+finally : 정리</pre></div>
+<h3>예제 ④ forEach 함정</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>foreach_trap.mjs</b></div><pre><span class="kw">import</span> { <span class="ob">setTimeout</span> as sleep } <span class="kw">from</span> <span class="st">'node:timers/promises'</span>;
+<span class="kw">const</span> items = [{ name: <span class="st">'사과'</span>, ms: 150 }, { name: <span class="st">'바나나'</span>, ms: 50 }];
+
+<span class="cm">// ✗ forEach 는 콜백의 Promise 를 기다리지 않는다</span>
+items.forEach(<span class="kw">async</span> item =&gt; <span class="ob">console</span>.log(<span class="st">'forEach :'</span>, <span class="kw">await</span> sleep(item.ms, item.name)));
+<span class="ob">console</span>.log(<span class="st">'forEach 반복 끝 (먼저 출력됨)'</span>);
+<span class="kw">await</span> sleep(200);
+
+<span class="cm">// ✓ 순서대로 기다려야 하면 for...of</span>
+<span class="kw">for</span> (<span class="kw">const</span> item <span class="kw">of</span> items) <span class="ob">console</span>.log(<span class="st">'for...of :'</span>, <span class="kw">await</span> sleep(item.ms, item.name));
+<span class="ob">console</span>.log(<span class="st">'for...of 반복 끝'</span>);</pre></div><div class="res"><div class="res-t">실행 결과 (node foreach_trap.mjs)</div><pre>forEach 반복 끝 (먼저 출력됨)
+forEach : 바나나
+forEach : 사과
+for...of : 사과
+for...of : 바나나
+for...of 반복 끝</pre></div>
+<p class="cap">forEach 는 콜백이 돌려주는 Promise 를 기다리지 않습니다. "반복 끝"이 먼저 나오고, 결과도 배열 순서가 아니라 먼저 끝난 순서(바나나 → 사과)입니다.</p>
+<div class="box warn"><div class="box-t">"async/await 는 내부적으로 제너레이터를 사용한다" 는 설명에 대해</div><p>async/await 가 도입되기 전에는 제너레이터 + Promise 로 같은 효과를 흉내 냈고, 변환 도구(Babel 등)도 그렇게 바꿨습니다. 현재 엔진(V8 등)은 async 함수를 직접 구현하므로 <b>"Promise 위에서 동작하는 문법"</b>으로 이해하면 충분합니다.</p></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 06</span><b>async / await</b><span class="min">약 25분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>showName() 의 반환값은 Promise { &lt;pending&gt; }</li><li>0.2초마다 1 ~ 5 → 완료</li><li>catch · finally 출력</li><li>forEach 는 반복 끝이 먼저 · for…of 는 순서대로</li></ul><p class="muted">실습 폴더의 <code>06_async_await.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 06_async_await.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t7" aria-labelledby="b-t7"><h2>07 · 여러 Promise 다루기</h2><p class="lead">순차 vs 병렬, 그리고 all · allSettled · race · any</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>서로 독립적인 작업을 Promise.all 로 동시에 실행해 시간을 줄일 수 있다.</li><li>all · allSettled · race · any 가 언제 이행 · 거부되는지 구분할 수 있다.</li><li>race 와 AbortSignal 로 시간 제한을 만들 수 있다.</li></ul></div>
+<h3>순차 vs 병렬</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>all_vs_seq.mjs</b></div><pre><span class="kw">import</span> { <span class="ob">setTimeout</span> as sleep } <span class="kw">from</span> <span class="st">'node:timers/promises'</span>;
+<span class="kw">const</span> request = (name, ms) =&gt; sleep(ms, name + <span class="st">' 데이터'</span>);
+<span class="kw">const</span> time = t =&gt; <span class="st">'약 '</span> + <span class="ob">Math</span>.round((<span class="ob">performance</span>.now() - t) / 100) * 100 + <span class="st">'ms'</span>;
+
+<span class="kw">let</span> t = <span class="ob">performance</span>.now();
+<span class="kw">const</span> a = <span class="kw">await</span> request(<span class="st">'회원'</span>, 300);          <span class="cm">// 순차 : 하나씩 기다림</span>
+<span class="kw">const</span> b = <span class="kw">await</span> request(<span class="st">'주문'</span>, 200);
+<span class="kw">const</span> c = <span class="kw">await</span> request(<span class="st">'공지'</span>, 100);
+<span class="ob">console</span>.log(<span class="st">'순차'</span>, time(t), [a, b, c]);
+
+t = <span class="ob">performance</span>.now();                         <span class="cm">// 병렬 : 먼저 모두 시작하고 한꺼번에 기다림</span>
+<span class="kw">const</span> all = <span class="kw">await</span> <span class="ob">Promise</span>.all([request(<span class="st">'회원'</span>, 300), request(<span class="st">'주문'</span>, 200), request(<span class="st">'공지'</span>, 100)]);
+<span class="ob">console</span>.log(<span class="st">'병렬'</span>, time(t), all);</pre></div><div class="res"><div class="res-t">실행 결과 (node all_vs_seq.mjs)</div><pre>순차 약 600ms [ '회원 데이터', '주문 데이터', '공지 데이터' ]
+병렬 약 300ms [ '회원 데이터', '주문 데이터', '공지 데이터' ]</pre></div>
+<div class="box warn"><div class="box-t">앞 결과가 필요한 작업은 all 로 동시에 실행하지 않는다</div><p>예를 들어 <code>Promise.all([saveDB(myUser), sendEmail(myUser), getResult(myUser)])</code> 는 저장 → 메일 → 결과 순서가 필요한 작업을 동시에 시작합니다. 아직 저장되지 않은 회원에게 메일이 갈 수 있습니다. <b>all 은 서로 기다릴 필요가 없는 작업에만</b> 사용합니다(예 : 회원 정보 · 공지 · 배너를 동시에 조회).</p></div>
+<h3>네 가지 조합 메서드</h3>
+<div class="fig"><svg viewBox="0 0 1000 402" role="img" aria-label="Promise 조합 메서드 비교" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s10-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s10-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s10-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s10-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s10-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s10-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><text x="20" y="22" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">작업 A ✓300ms · B ✗100ms · C ✓200ms 를 동시에 시작했을 때</text>
+<line x1="230.0" y1="36" x2="230.0" y2="380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="230.0" y="392" font-size="11" fill="#64748B" font-weight="600" text-anchor="middle" style="white-space:pre">0ms</text>
+<line x1="390.0" y1="36" x2="390.0" y2="380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="390.0" y="392" font-size="11" fill="#64748B" font-weight="600" text-anchor="middle" style="white-space:pre">100ms</text>
+<line x1="550.0" y1="36" x2="550.0" y2="380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="550.0" y="392" font-size="11" fill="#64748B" font-weight="600" text-anchor="middle" style="white-space:pre">200ms</text>
+<line x1="710.0" y1="36" x2="710.0" y2="380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="710.0" y="392" font-size="11" fill="#64748B" font-weight="600" text-anchor="middle" style="white-space:pre">300ms</text>
+<text x="214" y="64" font-size="12" fill="#334155" font-weight="700" text-anchor="end" style="white-space:pre">작업 A</text>
+<rect x="230" y="46" width="478.0" height="24" rx="5" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/><text x="469.0" y="61.96" font-size="11" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">✓ 이행 300ms</text>
+<text x="214" y="94" font-size="12" fill="#334155" font-weight="700" text-anchor="end" style="white-space:pre">작업 B</text>
+<rect x="230" y="76" width="158.0" height="24" rx="5" fill="#FEF3F2" stroke="#FCA5A5" stroke-width="1.4"/><text x="309.0" y="91.96" font-size="11" fill="#B42318" font-weight="700" text-anchor="middle" style="white-space:pre">✗ 거부 100ms</text>
+<text x="214" y="124" font-size="12" fill="#334155" font-weight="700" text-anchor="end" style="white-space:pre">작업 C</text>
+<rect x="230" y="106" width="318.0" height="24" rx="5" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.4"/><text x="389.0" y="121.96" font-size="11" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">✓ 이행 200ms</text>
+<text x="20" y="170" font-size="13.5" fill="#6D28D9" font-weight="800" text-anchor="start" style="white-space:pre">Promise.all</text>
+<text x="20" y="188" font-size="10.5" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">하나라도 실패하면 그 즉시 실패</text>
+<line x1="230" y1="166" x2="390.0" y2="166" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round"/>
+<circle cx="390.0" cy="166" r="8" fill="#B42318"/>
+<text x="406.0" y="171" font-size="12.5" fill="#B42318" font-weight="800" text-anchor="start" style="white-space:pre">100ms → 거부 : B 의 오류</text>
+<text x="20" y="226" font-size="13.5" fill="#6D28D9" font-weight="800" text-anchor="start" style="white-space:pre">Promise.allSettled</text>
+<text x="20" y="244" font-size="10.5" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">절대 거부 안 됨 · 모두 끝날 때까지</text>
+<line x1="230" y1="222" x2="710.0" y2="222" stroke="#86EFAC" stroke-width="6" stroke-linecap="round"/>
+<circle cx="710.0" cy="222" r="8" fill="#067647"/>
+<text x="726.0" y="227" font-size="12.5" fill="#067647" font-weight="800" text-anchor="start" style="white-space:pre">300ms → [A✓, B✗, C✓] 결과 모두</text>
+<text x="20" y="282" font-size="13.5" fill="#6D28D9" font-weight="800" text-anchor="start" style="white-space:pre">Promise.race</text>
+<text x="20" y="300" font-size="10.5" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">성공이든 실패든 가장 먼저 끝난 것</text>
+<line x1="230" y1="278" x2="390.0" y2="278" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round"/>
+<circle cx="390.0" cy="278" r="8" fill="#B42318"/>
+<text x="406.0" y="283" font-size="12.5" fill="#B42318" font-weight="800" text-anchor="start" style="white-space:pre">100ms → 거부 : B (가장 먼저 결정)</text>
+<text x="20" y="338" font-size="13.5" fill="#6D28D9" font-weight="800" text-anchor="start" style="white-space:pre">Promise.any</text>
+<text x="20" y="356" font-size="10.5" fill="#64748B" font-weight="600" text-anchor="start" style="white-space:pre">실패는 무시 · 모두 실패면 AggregateError</text>
+<line x1="230" y1="334" x2="550.0" y2="334" stroke="#86EFAC" stroke-width="6" stroke-linecap="round"/>
+<circle cx="550.0" cy="334" r="8" fill="#067647"/>
+<text x="566.0" y="339" font-size="12.5" fill="#067647" font-weight="800" text-anchor="start" style="white-space:pre">200ms → 이행 : C (첫 성공)</text></svg></div>
+<div class="tw"><table><thead><tr><th>메서드</th><th>이행되는 때</th><th>거부되는 때</th><th>쓰는 곳</th></tr></thead><tbody><tr><td><code>Promise.all</code></td><td>모두 이행 → 결과 배열(넣은 순서)</td><td>하나라도 거부되면 즉시</td><td>모두 필요한 독립 작업</td></tr><tr><td><code>Promise.allSettled</code></td><td>모두 끝나면 항상 (ES2020)</td><td>거부되지 않음</td><td>일부 실패해도 되는 작업 · 결과 보고</td></tr><tr><td><code>Promise.race</code></td><td>가장 먼저 결정된 것이 이행이면</td><td>가장 먼저 결정된 것이 거부면</td><td>시간 제한</td></tr><tr><td><code>Promise.any</code></td><td>가장 먼저 이행된 것 (ES2021)</td><td>모두 거부 → AggregateError</td><td>여러 서버 중 하나만 되면 될 때</td></tr></tbody></table></div>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>combinators.mjs</b></div><pre><span class="kw">import</span> { <span class="ob">setTimeout</span> as sleep } <span class="kw">from</span> <span class="st">'node:timers/promises'</span>;
+<span class="kw">const</span> ok = (name, ms) =&gt; sleep(ms, name);
+<span class="kw">const</span> fail = (name, ms) =&gt; sleep(ms).then(() =&gt; { <span class="kw">throw</span> <span class="kw">new</span> <span class="ob">Error</span>(name + <span class="st">' 실패'</span>); });
+<span class="kw">const</span> tasks = () =&gt; [ok(<span class="st">'A'</span>, 300), fail(<span class="st">'B'</span>, 100), ok(<span class="st">'C'</span>, 200)];
+
+<span class="kw">await</span> <span class="ob">Promise</span>.all(tasks()).<span class="kw">catch</span>(e =&gt; <span class="ob">console</span>.log(<span class="st">'all        →'</span>, e.message));
+<span class="kw">const</span> settled = <span class="kw">await</span> <span class="ob">Promise</span>.allSettled(tasks());
+<span class="ob">console</span>.log(<span class="st">'allSettled →'</span>, settled.map(r =&gt; r.status === <span class="st">'fulfilled'</span> ? r.value : r.reason.message));
+<span class="kw">await</span> <span class="ob">Promise</span>.race(tasks()).<span class="kw">catch</span>(e =&gt; <span class="ob">console</span>.log(<span class="st">'race       →'</span>, e.message));
+<span class="ob">console</span>.log(<span class="st">'any        →'</span>, <span class="kw">await</span> <span class="ob">Promise</span>.any(tasks()));</pre></div><div class="res"><div class="res-t">실행 결과 (node combinators.mjs)</div><pre>all        → B 실패
+allSettled → [ 'A', 'B 실패', 'C' ]
+race       → B 실패
+any        → C</pre></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 07</span><b>순차 vs 병렬 · 조합 메서드</b><span class="min">약 30분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>순차 약 600ms · 병렬 약 300ms</li><li>all 은 200ms 에 즉시 실패</li><li>allSettled 결과 3개</li><li>race 시간 제한 · any 첫 성공 · AggregateError</li></ul><p class="muted">실습 폴더의 <code>07_promise_all_race.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 07_promise_all_race.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t8" aria-labelledby="b-t8"><h2>08 · Node.js 비동기 API</h2><p class="lead">promisify · fs/promises · events.once · fetch</p>
+<div class="goals"><div class="goals-t">학습 목표</div><ul><li>콜백 방식 함수를 util.promisify 로 Promise 함수로 바꿀 수 있다.</li><li>node:fs/promises · node:timers/promises · events.once 를 사용할 수 있다.</li><li>fetch 로 API 를 호출하고 res.ok 확인 · 시간 제한 · 오류 처리를 할 수 있다.</li></ul></div>
+<div class="fig"><svg viewBox="0 0 1000 414" role="img" aria-label="Node.js Promise API 와 fetch 흐름" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s11-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker><marker id="s11-pur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="s11-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#067647"/></marker><marker id="s11-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="s11-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B42318"/></marker><marker id="s11-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs><text x="20" y="24" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">콜백 API 를 Promise 로 — Node.js 는 대부분의 모듈에 Promise 버전을 함께 제공한다</text>
+<rect x="20" y="40" width="300" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="170.0" y="65.9" font-size="13" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">fs.readFile(path, cb)</text>
+<line x1="322" y1="62" x2="384" y2="62" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s11-pur)"/>
+<rect x="388" y="40" width="592" height="44" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="684.0" y="65.9" font-size="13" fill="#6D28D9" font-weight="700" text-anchor="middle" style="white-space:pre">import { readFile } from 'node:fs/promises'</text>
+<rect x="20" y="96" width="300" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="170.0" y="121.9" font-size="13" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">setTimeout(cb, ms)</text>
+<line x1="322" y1="118" x2="384" y2="118" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s11-pur)"/>
+<rect x="388" y="96" width="592" height="44" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="684.0" y="121.9" font-size="13" fill="#6D28D9" font-weight="700" text-anchor="middle" style="white-space:pre">import { setTimeout } from 'node:timers/promises'</text>
+<rect x="20" y="152" width="300" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="170.0" y="177.9" font-size="13" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">emitter.on('ready', cb)</text>
+<line x1="322" y1="174" x2="384" y2="174" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s11-pur)"/>
+<rect x="388" y="152" width="592" height="44" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="684.0" y="177.9" font-size="13" fill="#6D28D9" font-weight="700" text-anchor="middle" style="white-space:pre">await once(emitter, 'ready')  // node:events</text>
+<rect x="20" y="208" width="300" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="170.0" y="233.9" font-size="13" fill="#334155" font-weight="700" text-anchor="middle" style="white-space:pre">옛 라이브러리 fn(a, b, cb)</text>
+<line x1="322" y1="230" x2="384" y2="230" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#s11-pur)"/>
+<rect x="388" y="208" width="592" height="44" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+<text x="684.0" y="233.9" font-size="13" fill="#6D28D9" font-weight="700" text-anchor="middle" style="white-space:pre">const fnAsync = util.promisify(fn)</text>
+<text x="20" y="284" font-size="13.5" fill="#334155" font-weight="800" text-anchor="start" style="white-space:pre">HTTP 요청 — fetch (Node.js 18+ 내장 · 브라우저와 같은 API)</text>
+<rect x="20" y="300" width="210" height="56" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="125.0" y="323.65" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">fetch(url, { signal })</text>
+<text x="125.0" y="340.15" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">Response 를 주는 Promise</text>
+<line x1="232" y1="328" x2="256" y2="328" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s11-blue)"/>
+<rect x="260" y="300" width="170" height="56" rx="10" fill="#B45309" stroke="#B45309" stroke-width="1.6"/>
+<text x="345.0" y="323.65" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">res.ok 확인</text>
+<text x="345.0" y="340.15" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">404 · 500 도 이행됨!</text>
+<line x1="432" y1="328" x2="456" y2="328" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s11-blue)"/>
+<rect x="460" y="300" width="170" height="56" rx="10" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/>
+<text x="545.0" y="323.65" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" style="white-space:pre">await res.json()</text>
+<text x="545.0" y="340.15" font-size="10.5" fill="#E0E7FF" font-weight="500" text-anchor="middle" style="white-space:pre">본문도 비동기로 읽기</text>
+<line x1="632" y1="328" x2="656" y2="328" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s11-blue)"/>
+<rect x="660" y="300" width="150" height="56" rx="10" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="735.0" y="323.65" font-size="13" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">데이터 변환</text>
+<text x="735.0" y="340.15" font-size="10.5" fill="#64748B" font-weight="500" text-anchor="middle" style="white-space:pre">map · filter</text>
+<line x1="812" y1="328" x2="836" y2="328" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s11-blue)"/>
+<rect x="840" y="300" width="130" height="56" rx="10" fill="#ECFDF3" stroke="#86EFAC" stroke-width="1.6"/>
+<text x="905.0" y="331.9" font-size="13" fill="#067647" font-weight="700" text-anchor="middle" style="white-space:pre">화면 · 저장</text>
+<path d="M300,358 C300,392 330,396 350,396" fill="none" stroke="#B42318" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="358" y="400" font-size="12" fill="#B42318" font-weight="700" text-anchor="start" style="white-space:pre">ok 가 false 면 throw  ·  시간 초과(AbortSignal.timeout) → TimeoutError  → catch</text></svg></div>
+<h3>예제 ① promisify 와 fs/promises</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>promisify.mjs</b></div><pre><span class="kw">import</span> { promisify } <span class="kw">from</span> <span class="st">'node:util'</span>;
+<span class="kw">import</span> { readFile } <span class="kw">from</span> <span class="st">'node:fs/promises'</span>;
+
+<span class="cm">// 에러 우선 콜백 함수 → Promise 함수</span>
+<span class="kw">function</span> legacyAdd(a, b, callback) {
+  <span class="ob">setTimeout</span>(() =&gt; callback(<span class="kw">null</span>, a + b), 50);
+}
+<span class="kw">const</span> addAsync = promisify(legacyAdd);
+<span class="ob">console</span>.log(<span class="st">'promisify :'</span>, <span class="kw">await</span> addAsync(2, 3));
+
+<span class="cm">// 처음부터 Promise 를 주는 fs/promises</span>
+<span class="kw">const</span> text = <span class="kw">await</span> readFile(<span class="kw">import</span>.meta.filename, <span class="st">'utf8'</span>);
+<span class="ob">console</span>.log(<span class="st">'fs/promises : 첫 줄 ='</span>, text.split(<span class="st">'\n'</span>)[0]);</pre></div><div class="res"><div class="res-t">실행 결과 (node promisify.mjs)</div><pre>promisify : 5
+fs/promises : 첫 줄 = import { promisify } from 'node:util';</pre></div>
+<h3>예제 ② API 호출 — fetch 로 영화 순위 받기</h3>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>fetch_then.mjs  ·  url = 연습용 로컬 서버</b></div><pre><span class="cm">// Node.js 내장 fetch. url 은 연습용 로컬 서버 주소</span>
+<span class="ob">fetch</span>(url)
+  .then(res =&gt; {
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> <span class="ob">Error</span>(<span class="st">'HTTP '</span> + res.status);   <span class="cm">// fetch 는 404 · 500 에도 이행되므로 직접 확인</span>
+    <span class="kw">return</span> res.json();
+  })
+  .then(data =&gt; data.articleList)
+  .then(articles =&gt; articles.map((article, idx) =&gt; ({ title: article.title, rank: idx + 1 })))
+  .then(results =&gt; {
+    <span class="kw">for</span> (<span class="kw">const</span> movieInfo <span class="kw">of</span> results) {
+      <span class="ob">console</span>.log(<span class="st">`[${movieInfo.rank}위] ${movieInfo.title}`</span>);
+    }
+  })
+  .<span class="kw">catch</span>(err =&gt; <span class="ob">console</span>.log(<span class="st">'&lt;&lt;에러발생&gt;&gt;'</span>, err.message));</pre></div><div class="res"><div class="res-t">실행 결과 (node fetch_then.mjs)</div><pre>[1위] 별빛 수사대
+[2위] 마지막 정거장
+[3위] 한여름의 파도
+[4위] 새벽 배달부
+[5위] 서울 야간비행</pre></div>
+<div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>fetch_async.mjs  ·  async / await + 시간 제한</b></div><pre><span class="cm">// 같은 일을 async / await 로 + 시간 제한</span>
+<span class="kw">async</span> <span class="kw">function</span> getTopMovies(n) {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="ob">fetch</span>(url, { signal: <span class="ob">AbortSignal</span>.timeout(3000) });
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> <span class="ob">Error</span>(<span class="st">'HTTP '</span> + res.status);
+  <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+  <span class="kw">return</span> data.articleList.slice(0, n).map((article, idx) =&gt; <span class="st">`${idx + 1}위 ${article.title}`</span>);
+}
+
+<span class="kw">try</span> {
+  <span class="ob">console</span>.log(<span class="kw">await</span> getTopMovies(3));
+  <span class="kw">await</span> <span class="ob">fetch</span>(slowUrl, { signal: <span class="ob">AbortSignal</span>.timeout(300) });   <span class="cm">// 800ms 걸리는 주소</span>
+} <span class="kw">catch</span> (err) {
+  <span class="ob">console</span>.log(<span class="st">'오류 종류 :'</span>, err.name);                         <span class="cm">// TimeoutError</span>
+}</pre></div><div class="res"><div class="res-t">실행 결과 (node fetch_async.mjs)</div><pre>[ '1위 별빛 수사대', '2위 마지막 정거장', '3위 한여름의 파도' ]
+오류 종류 : TimeoutError</pre></div>
+<div class="tw"><table><thead><tr><th></th><th>axios</th><th>fetch (Node.js 내장)</th></tr></thead><tbody><tr><td>설치</td><td><code>npm install axios</code></td><td>필요 없음 (Node.js 18+ · 브라우저와 같은 API)</td></tr><tr><td>HTTP 오류(404 · 500)</td><td>자동으로 거부</td><td><b>이행됨</b> → <code>res.ok</code> 를 확인해 직접 throw</td></tr><tr><td>응답 본문</td><td><code>res.data</code> (자동 변환)</td><td><code>await res.json()</code> — 한 번 더 기다림</td></tr><tr><td>시간 제한</td><td><code>timeout</code> 옵션</td><td><code>signal: AbortSignal.timeout(ms)</code> → TimeoutError</td></tr></tbody></table></div>
+<div class="box info"><div class="box-t">연습용 API 서버</div><p>외부 서비스에 의존하지 않도록 실습 09 는 실행하면 내 컴퓨터에 <b>연습용 API 서버</b>를 잠시 켜서 인터넷 없이도 같은 흐름(영화 순위 TOP N)을 연습합니다. 영화 제목은 가상 데이터입니다.</p></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 08</span><b>promisify · fs/promises · events.once</b><span class="min">약 25분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>promisify 결과와 오류</li><li>memo 파일 3개 저장 → 동시에 읽기 → summary.json</li><li>ready 이벤트 수신</li><li>lab-data 정리</li></ul><p class="muted">실습 폴더의 <code>08_node_promise_api.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 08_node_promise_api.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 09</span><b>fetch 로 영화 순위 TOP N</b><span class="min">약 30분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>[1위] ~ [5위] 출력</li><li>fetch 는 500 에도 이행 → getJSON 이 오류로 처리</li><li>AbortSignal.timeout → TimeoutError</li><li>Promise.all 로 두 요청 동시에</li></ul><p class="muted">실습 폴더의 <code>09_fetch_api.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 09_fetch_api.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+</section><section class="panel" role="tabpanel" id="t9" aria-labelledby="b-t9"><h2>09 · 비교 · 정리</h2><p class="lead">같은 일을 세 가지 방식으로, 그리고 언제 무엇을 쓰는가</p>
+<h3>callback · Promise · async/await 비교</h3>
+<div class="tw"><table><thead><tr><th>구분</th><th>callback</th><th>Promise</th><th>async / await</th></tr></thead><tbody><tr><td>결과 받기</td><td>콜백의 매개변수</td><td><code>then(값 =&gt; …)</code></td><td><code>const 값 = await …</code></td></tr><tr><td>에러 처리</td><td>콜백마다 <code>if (err)</code></td><td><code>catch()</code> 한 곳</td><td><code>try / catch</code> 블록</td></tr><tr><td>순서대로 연결</td><td>콜백 안에 중첩 (콜백 지옥)</td><td><code>then</code> 체이닝</td><td>위에서 아래로 await</td></tr><tr><td>여러 작업 동시에</td><td>직접 개수를 세어야 함</td><td><code>Promise.all</code> 등</td><td><code>await Promise.all(…)</code></td></tr><tr><td>가독성</td><td>간단할 때는 괜찮으나 점점 복잡</td><td>좋음</td><td>가장 좋음 (동기 코드와 비슷)</td></tr><tr><td>쓰는 곳</td><td>이벤트 리스너 · 옛 Node API</td><td>라이브러리 반환값 · 조합</td><td>대부분의 새 코드 (기본 선택)</td></tr></tbody></table></div>
+<div class="cmp3">
+<div><div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>callback</b></div><pre><span class="kw">function</span> getData(callback) {
+  <span class="kw">const</span> data = { age: 30, name: <span class="st">'andy'</span> };
+  callback(data);
+}
+
+getData((data) =&gt; {
+  <span class="ob">console</span>.log(data);
+});</pre></div><div class="res"><div class="res-t">실행 결과 (node compare_callback.mjs)</div><pre>{ age: 30, name: 'andy' }</pre></div></div><div><div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>promise</b></div><pre><span class="kw">const</span> dataPromise = <span class="ob">Promise</span>.resolve({
+  age: 30, name: <span class="st">'andy'</span>
+});
+
+dataPromise
+  .then((data) =&gt; {
+    <span class="ob">console</span>.log(data);
+  })
+  .<span class="kw">catch</span>((error) =&gt; {
+    <span class="ob">console</span>.log(error);
+  });</pre></div><div class="res"><div class="res-t">실행 결과 (node compare_promise.mjs)</div><pre>{ age: 30, name: 'andy' }</pre></div></div><div><div class="code"><div class="code-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>async / await</b></div><pre><span class="kw">const</span> dataPromise = <span class="ob">Promise</span>.resolve({
+  age: 30, name: <span class="st">'andy'</span>
+});
+
+<span class="kw">async</span> <span class="kw">function</span> main() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> data = <span class="kw">await</span> dataPromise;
+    <span class="ob">console</span>.log(data);
+  } <span class="kw">catch</span> (error) {
+    <span class="ob">console</span>.log(error);
+  }
+}
+
+main();</pre></div><div class="res"><div class="res-t">실행 결과 (node compare_async.mjs)</div><pre>{ age: 30, name: 'andy' }</pre></div></div>
+</div>
+<h3>상황별 선택 기준</h3>
+<div class="tw"><table><thead><tr><th>상황</th><th>선택</th></tr></thead><tbody><tr><td>앞 결과가 다음 작업에 필요</td><td><code>await</code> 를 차례로 (for…of 포함)</td></tr><tr><td>서로 독립적인 작업 여러 개</td><td><code>await Promise.all([...])</code></td></tr><tr><td>일부가 실패해도 나머지 결과가 필요</td><td><code>Promise.allSettled</code></td></tr><tr><td>가장 빠른 응답 하나 / 시간 제한</td><td><code>Promise.race</code> · <code>Promise.any</code> · <code>AbortSignal.timeout(ms)</code></td></tr><tr><td>콜백 방식 옛 함수</td><td><code>util.promisify(fn)</code> 또는 <code>node:*/promises</code> 모듈</td></tr><tr><td>반복되는 이벤트 (클릭 · 데이터 수신)</td><td>콜백(이벤트 리스너) — 한 번만 기다릴 때는 <code>events.once</code></td></tr></tbody></table></div>
+<h3>자주 하는 실수</h3>
+<div class="tw"><table><thead><tr><th>실수</th><th>증상</th><th>해결</th></tr></thead><tbody><tr><td>await 없이 async 함수 호출</td><td>값 대신 Promise { &lt;pending&gt; }</td><td><code>await</code> 또는 <code>then</code></td></tr><tr><td>then 안에서 Promise 를 만들고 return 누락</td><td>다음 then 이 undefined · 기다리지 않음</td><td>Promise 를 return</td></tr><tr><td><code>.catch(e =&gt; new Error(e))</code></td><td>오류가 성공 값으로 바뀌어 사라짐</td><td><code>throw</code> 로 다시 던지기</td></tr><tr><td>forEach 안에서 await</td><td>반복이 먼저 끝나고 순서가 뒤섞임</td><td><code>for…of</code> 또는 <code>Promise.all(arr.map(…))</code></td></tr><tr><td>독립 작업을 하나씩 await</td><td>불필요하게 느림</td><td><code>Promise.all</code></td></tr><tr><td>fetch 결과의 <code>res.ok</code> 미확인</td><td>500 오류가 정상 데이터처럼 처리됨</td><td><code>if (!res.ok) throw …</code></td></tr><tr><td>catch 없는 Promise</td><td>Node.js 프로세스 종료 (unhandled rejection)</td><td>체인 끝 catch · try / catch</td></tr><tr><td>에러 콜백 후 return 누락</td><td>콜백이 두 번 호출됨</td><td><code>return callback(err)</code></td></tr></tbody></table></div>
+<div class="practice"><div class="pr-h"><span class="pill">실습 10</span><b>종합 — 회원가입 처리 파이프라인</b><span class="min">약 40분</span></div><div class="pr-b"><div class="pr-l">완성 기준</div><ul><li>검증 실패는 즉시 중단</li><li>메일 서버 실패 시 지수 백오프로 재시도</li><li>메일 · 쿠폰은 allSettled 로 일부 실패 허용</li><li>console.table 과 요약 한 줄</li></ul><p class="muted">실습 폴더의 <code>10_signup_pipeline.mjs</code> 을 열어 TODO 순서대로 작성 → 터미널에서 <code>node 10_signup_pipeline.mjs</code> 로 실행해 완성 기준과 비교합니다.</p></div></div>
+<h3>확인 문제</h3>
+<p class="muted">문제를 누르면 정답이 펼쳐집니다.</p>
+<details class="q"><summary><span class="qn">Q1</span>자바스크립트는 싱글 스레드인데 Node.js 서버가 많은 요청을 동시에 처리할 수 있는 이유는?</summary><p>파일 · 네트워크처럼 기다리는 일은 libuv 와 운영체제에 맡기고, 메인 스레드는 그동안 다른 요청의 코드를 실행하기 때문. 작업이 끝나면 이벤트 루프가 콜백을 실행한다.</p></details><details class="q"><summary><span class="qn">Q2</span>console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D'); 의 출력 순서는?</summary><p>A → D → C → B. 동기 코드가 먼저, 그다음 마이크로태스크(Promise), 마지막에 타이머.</p></details><details class="q"><summary><span class="qn">Q3</span>에러 우선 콜백에서 오류 처리 뒤 return 을 빠뜨리면?</summary><p>아래의 성공 처리 코드까지 실행되어 콜백이 두 번 호출되거나 잘못된 결과가 전달된다.</p></details><details class="q"><summary><span class="qn">Q4</span>Promise 의 세 가지 상태와 settled 의 의미는?</summary><p>대기(pending) · 이행(fulfilled) · 거부(rejected). 이행 또는 거부로 결정된 상태를 settled 라 하며 다시 바뀌지 않는다.</p></details><details class="q"><summary><span class="qn">Q5</span>then 콜백에서 Promise 를 return 하면 다음 then 은 무엇을 받는가?</summary><p>그 Promise 가 끝날 때까지 기다렸다가 이행 값을 받는다.</p></details><details class="q"><summary><span class="qn">Q6</span>.catch(error => new Error(error)) 가 위험한 이유는?</summary><p>Error 객체가 성공 값으로 다음 then 에 전달되어 호출한 쪽이 실패를 알 수 없다(오류 삼킴). 다시 throw 해야 한다.</p></details><details class="q"><summary><span class="qn">Q7</span>async 함수의 반환값은? 그 안에서 throw 하면?</summary><p>항상 Promise. return 값은 이행 값, throw 는 거부가 된다.</p></details><details class="q"><summary><span class="qn">Q8</span>회원 · 공지 · 배너 조회(각 300 · 200 · 100ms)를 가장 빨리 끝내려면?</summary><p>await Promise.all([회원(), 공지(), 배너()]) — 약 300ms. 하나씩 await 하면 약 600ms.</p></details><details class="q"><summary><span class="qn">Q9</span>Promise.all 과 allSettled 의 차이는?</summary><p>all 은 하나라도 거부되면 즉시 거부, allSettled 는 모두 끝날 때까지 기다려 각 결과의 status(fulfilled / rejected)를 준다.</p></details><details class="q"><summary><span class="qn">Q10</span>fetch 로 받은 응답이 500 일 때 catch 로 가지 않는 이유와 해결책은?</summary><p>fetch 는 네트워크 실패에서만 거부되고 HTTP 오류 응답은 이행된다. res.ok 가 false 면 직접 throw 한다.</p></details></section>
+<div class="pager"><button id="prev">←</button><button id="next">→</button></div>
+</div><script>
+(function(){
+  const btns=[...document.querySelectorAll('.tabs button')], panels=[...document.querySelectorAll('.panel')];
+  const prev=document.getElementById('prev'), next=document.getElementById('next');
+  let cur=0;
+  function show(i, push){
+    cur=Math.max(0,Math.min(i,btns.length-1));
+    btns.forEach((b,k)=>b.setAttribute('aria-selected',k===cur));
+    panels.forEach((p,k)=>p.classList.toggle('on',k===cur));
+    prev.disabled=cur===0; next.disabled=cur===btns.length-1;
+    prev.textContent=cur>0?'← '+btns[cur-1].textContent:'←';
+    next.textContent=cur<btns.length-1?btns[cur+1].textContent+' →':'→';
+    if(btns[cur].scrollIntoView) btns[cur].scrollIntoView({block:'nearest',inline:'center'});
+    if(push){ try{history.replaceState(null,'','#'+panels[cur].id);}catch(e){} window.scrollTo({top:0}); }
+  }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
+  prev.addEventListener('click',()=>show(cur-1,true));
+  next.addEventListener('click',()=>show(cur+1,true));
+  document.addEventListener('keydown',e=>{ if(e.target.closest('summary')||e.target.closest('.demo'))return; if(e.key==='ArrowRight')show(cur+1,true); if(e.key==='ArrowLeft')show(cur-1,true); });
+  const h=location.hash.slice(1), idx=panels.findIndex(p=>p.id===h);
+  show(idx>=0?idx:0,false);
+})();
+
+// 이벤트 루프 단계별 보기
+(function(){
+  const code=["console.log('A 동기 시작');","setTimeout(() => console.log('E …'), 0);","Promise.resolve().then(() => console.log('D …'));","process.nextTick(() => console.log('C …'));","console.log('B 동기 끝');"];
+  const S=[
+    {l:-1,st:[],nt:[],pr:[],tm:[],o:[],n:'시작 전 : 위에서부터 한 줄씩 콜 스택에서 실행합니다.'},
+    {l:0,st:["console.log('A')"],nt:[],pr:[],tm:[],o:['A'],n:'동기 코드 → 바로 실행 · A 출력'},
+    {l:1,st:['setTimeout(cb, 0)'],nt:[],pr:[],tm:['cb → E'],o:['A'],n:'타이머를 등록만 하고 다음 줄로. cb 는 timers 단계에서 실행될 예정'},
+    {l:2,st:['Promise…then(cb)'],nt:[],pr:['cb → D'],tm:['cb → E'],o:['A'],n:'이미 이행된 Promise 라도 then 콜백은 Promise 마이크로태스크 큐로'},
+    {l:3,st:['process.nextTick(cb)'],nt:['cb → C'],pr:['cb → D'],tm:['cb → E'],o:['A'],n:'nextTick 콜백은 nextTick 큐로 (Node 전용 · 가장 높은 우선순위)'},
+    {l:4,st:["console.log('B')"],nt:['cb → C'],pr:['cb → D'],tm:['cb → E'],o:['A','B'],n:'마지막 동기 코드 · B 출력'},
+    {l:-1,st:['cb → C'],nt:[],pr:['cb → D'],tm:['cb → E'],o:['A','B','C'],n:'스크립트 끝 → 이벤트 루프로 넘어가기 전에 nextTick 큐부터 비움 · C'},
+    {l:-1,st:['cb → D'],nt:[],pr:[],tm:['cb → E'],o:['A','B','C','D'],n:'이어서 Promise 마이크로태스크 큐를 비움 · D'},
+    {l:-1,st:['cb → E'],nt:[],pr:[],tm:[],o:['A','B','C','D','E'],n:'이벤트 루프 timers 단계 → 타이머 콜백 실행 · E.  결과 : A → B → C → D → E'}
+  ];
+  const root=document.getElementById('loop-demo'); if(!root) return;
+  let k=0; const $=id=>document.getElementById(id);
+  const chips=(a,c)=>a.map(t=>'<div class="chip '+c+'">'+t+'</div>').join('');
+  function draw(){
+    const s=S[k];
+    $('l-code').innerHTML=code.map((c,i)=>i===s.l?'<span class="hl">'+c+'</span>':c).join('\n');
+    $('l-st').innerHTML=chips(s.st,'b'); $('l-nt').innerHTML=chips(s.nt,''); $('l-pr').innerHTML=chips(s.pr,'');
+    $('l-tm').innerHTML=chips(s.tm,'a'); $('l-o').innerHTML=s.o.map(t=>'<div>'+t+'</div>').join('');
+    $('l-n').textContent=k+' / '+(S.length-1)+' 단계 — '+s.n;
+  }
+  root.addEventListener('click',e=>{const a=e.target.dataset.l; if(!a)return;
+    if(a==='next')k=Math.min(k+1,S.length-1); if(a==='prev')k=Math.max(k-1,0); if(a==='reset')k=0; draw();});
+  draw();
+})();
+</script></body></html>

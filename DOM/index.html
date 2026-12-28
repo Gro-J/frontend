@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DOM 실습 세트</title><style>
+:root{--ink:#1f2328;--sub:#59636e;--line:#d1d9e0;--bg:#f6f8fa;--acc:#0969da;--l1:#1a7f37;--l2:#9a6700;--l3:#cf222e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+header.top{background:#24292f;color:#fff;padding:28px 32px}
+header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;color:#c9d1d9}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+nav.toc{width:250px;flex:none;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:20px 12px 40px;border-right:1px solid var(--line);font-size:14px}
+nav.toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav.toc a:hover{background:var(--bg)}
+nav.toc .n{color:var(--sub);margin-right:6px;font-variant-numeric:tabular-nums}
+main{flex:1;min-width:0;padding:24px 32px 80px}
+section.unit{border-top:2px solid var(--ink);padding-top:18px;margin-top:40px}
+section.unit:first-of-type{margin-top:8px}
+h2{font-size:22px;margin:0 0 6px}
+h2 .no{color:var(--acc);margin-right:8px}
+h3{font-size:16px;margin:22px 0 6px}
+.folder{color:var(--sub);font-size:13px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.box h4{margin:0 0 6px;font-size:14px}
+.box ul{margin:0;padding-left:20px}
+code{font-family:Consolas,"D2Coding",monospace;background:#eff2f5;border-radius:4px;padding:1px 5px;font-size:.92em}
+pre{background:#0d1117;color:#e6edf3;border-radius:8px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.5;margin:6px 0}
+pre code{background:none;padding:0;color:inherit}
+pre.out{background:#f6f8fa;color:var(--ink);border:1px solid var(--line)}
+.lv{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;color:#fff;margin-right:6px;vertical-align:1px}
+.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}
+table{border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.prob{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.prob .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prob .head b{font-size:16px}
+.prob .head .grow{flex:1}
+.prob p{margin:6px 0}
+.prob ul{margin:6px 0}
+a.open{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 10px;text-decoration:none;color:var(--acc);white-space:nowrap}
+a.open:hover{background:var(--bg)}
+.lbl{font-size:13px;font-weight:700;color:var(--sub);margin-top:10px}
+.fix{border-left:4px solid var(--l2);background:#fff8c5;padding:8px 12px;border-radius:6px;margin:8px 0}
+label.done{font-size:13px;color:var(--sub);white-space:nowrap;cursor:pointer}
+.prob.is-done{background:#f0fff4;border-color:#aceebb}
+.bar{height:8px;background:#30363d;border-radius:99px;margin-top:12px;max-width:420px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#3fb950;transition:width .2s}
+footer{color:var(--sub);font-size:13px;margin-top:48px}
+@media (max-width:860px){nav.toc{display:none}main{padding:18px}}
+@media print{nav.toc{display:none}header.top{background:none;color:#000}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header class="top"><h1>DOM 실습 세트 – 선택부터 조작까지</h1>
+<p>16개 단원 · 94문제 · 단원 번호 순서대로 진행합니다. 진행 상황: <b id="cnt">0</b> / 94</p>
+<div class="bar"><i id="bar"></i></div></header>
+<div class="wrap"><nav class="toc"><a href="#how"><b>시작하기</b></a><a href="#u01"><span class="n">01</span>getElementById() 기본 선택</a><a href="#u02"><span class="n">02</span>getElementsByClassName() 기본</a><a href="#u03"><span class="n">03</span>getElementsByTagName() 기본</a><a href="#u04"><span class="n">04</span>querySelector() 기본</a><a href="#u05"><span class="n">05</span>querySelectorAll() 기본</a><a href="#u06"><span class="n">06</span>HTMLCollection vs NodeList</a><a href="#u07"><span class="n">07</span>getElementsByTagName() 심화</a><a href="#u08"><span class="n">08</span>getElementsByClassName() 심화</a><a href="#u09"><span class="n">09</span>querySelector() &amp; querySelectorAll() 종합</a><a href="#u10"><span class="n">10</span>DOM 트리 탐색 – 부모 · 자식 · 형제</a><a href="#u11"><span class="n">11</span>createElement · appendChild · prepend · DocumentFragment</a><a href="#u12"><span class="n">12</span>insertBefore · append · insertAdjacentHTML</a><a href="#u13"><span class="n">13</span>요소 제거와 교체</a><a href="#u14"><span class="n">14</span>HTML 속성(attribute) vs DOM 프로퍼티(property)</a><a href="#u15"><span class="n">15</span>classList 와 style</a><a href="#u16"><span class="n">16</span>Node vs Element – childNodes · children · firstChild</a></nav>
+<main>
+<section class="unit" id="how">
+  <h2>시작하기</h2>
+  <div class="box"><h4>실습 방법</h4><ol>
+    <li>압축을 푼 <code>DOM_실습세트</code> 폴더를 VS Code 로 엽니다.</li>
+    <li>단원 폴더의 문제 파일을 열고, <code>&lt;script&gt;</code> 안의 <code>// 여기에 코드를 작성하세요</code> 자리에 코드를 작성합니다.</li>
+    <li>파일을 Chrome 으로 열거나 VS Code 에서 마우스 오른쪽 버튼 → <b>Open with Live Server</b> 로 엽니다.</li>
+    <li><b>F12 → Console 탭</b>에서 출력과 오류를 확인합니다. 화면이 바뀌는 문제는 화면도 함께 확인합니다.</li>
+    <li>설명이나 예측을 적는 문제는 파일 안 <code>// 답</code> 주석 아래에 적습니다.</li>
+    <li>다 풀었으면 이 페이지에서 <b>완료</b>를 체크합니다. (이 브라우저에만 저장됩니다)</li>
+  </ol></div>
+  <div class="box"><h4>난이도</h4>
+    <span class="lv lv1">초급</span> 기본 사용법 &nbsp; <span class="lv lv2">중급</span> 응용 · 동작 원리 &nbsp; <span class="lv lv3">고급</span> 실전 · 함정 피하기
+  </div>
+</section>
+
+<section class="unit" id="u01">
+  <h2><span class="no">01</span>getElementById() 기본 선택</h2>
+  <div class="folder">폴더: 01_getElementById/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>id 로 요소 하나를 선택합니다.</li><li>선택한 요소의 글자(innerText)와 스타일(style)을 바꿉니다.</li><li>버튼 클릭 · 입력값 · 타이머와 함께 사용합니다.</li></ul></div>
+  
+<div class="prob" data-key="01-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 인사말 바꾸기</b><span class="grow"></span>
+  <a class="open" href="01_getElementById/문제01_인사말_바꾸기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="01-1" /> 완료</label></div>
+  <p>페이지가 열리면 <code>&quot;환영합니다!&quot;</code> 라는 글자를 <code>&quot;DOM 공부를 시작합니다!&quot;</code> 로 바꾸세요.</p>
+  <div class="folder">01_getElementById/문제01_인사말_바꾸기.html</div>
+</div>
+<div class="prob" data-key="01-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 색상 바꾸기</b><span class="grow"></span>
+  <a class="open" href="01_getElementById/문제02_색상_바꾸기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="01-2" /> 완료</label></div>
+  <p><code>id=&quot;box&quot;</code> 를 가진 요소의 배경색을 파란색으로 바꾸세요.</p>
+  <div class="folder">01_getElementById/문제02_색상_바꾸기.html</div>
+</div>
+<div class="prob" data-key="01-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 버튼 클릭 시 텍스트 변경</b><span class="grow"></span>
+  <a class="open" href="01_getElementById/문제03_버튼_클릭_텍스트_변경.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="01-3" /> 완료</label></div>
+  <p>버튼을 클릭하면 <code>&lt;p id=&quot;result&quot;&gt;</code> 의 내용을 <code>&quot;클릭되었습니다!&quot;</code> 로 바꾸세요.</p>
+  <div class="folder">01_getElementById/문제03_버튼_클릭_텍스트_변경.html</div>
+</div>
+<div class="prob" data-key="01-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 입력값 반영하기</b><span class="grow"></span>
+  <a class="open" href="01_getElementById/문제04_입력값_반영하기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="01-4" /> 완료</label></div>
+  <p>입력창에 값을 입력하고 버튼을 누르면 <code>&lt;h2&gt;</code> 의 글자가 입력한 내용으로 바뀌도록 만드세요.</p>
+  <div class="folder">01_getElementById/문제04_입력값_반영하기.html</div>
+</div>
+<div class="prob" data-key="01-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 다크모드 버튼</b><span class="grow"></span>
+  <a class="open" href="01_getElementById/문제05_다크모드_버튼.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="01-5" /> 완료</label></div>
+  <p>버튼을 누르면 아래 요소의 배경색이 흰색 → 검정색, 글자색은 검정색 → 흰색으로 바뀌도록 다크모드를 만드세요. 다시 누르면 원래대로 돌아와야 합니다.</p>
+  <div class="folder">01_getElementById/문제05_다크모드_버튼.html</div>
+</div>
+<div class="prob" data-key="01-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 실시간 시계</b><span class="grow"></span>
+  <a class="open" href="01_getElementById/문제06_실시간_시계.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="01-6" /> 완료</label></div>
+  <p>페이지가 열리면 <code>id=&quot;clock&quot;</code> 요소에 현재 시간을 <code>시:분:초</code> 형식으로 1초마다 갱신해 보여 주세요. (힌트: <code>setInterval()</code>)</p>
+  <div class="folder">01_getElementById/문제06_실시간_시계.html</div>
+</div>
+</section>
+<section class="unit" id="u02">
+  <h2><span class="no">02</span>getElementsByClassName() 기본</h2>
+  <div class="folder">폴더: 02_getElementsByClassName/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>class 이름으로 여러 요소를 한꺼번에 선택합니다.</li><li>반환된 HTMLCollection 을 <code>for</code> 문으로 순회합니다.</li><li>여러 요소에 스타일 · 글자 · 이벤트를 한 번에 적용합니다.</li></ul></div>
+  
+<div class="prob" data-key="02-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 모든 항목을 빨간색으로</b><span class="grow"></span>
+  <a class="open" href="02_getElementsByClassName/문제01_모든_항목_빨간색.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="02-1" /> 완료</label></div>
+  <p><code>class=&quot;item&quot;</code> 인 요소를 모두 선택하고, 글자 색을 빨간색으로 바꾸세요.</p>
+  <div class="folder">02_getElementsByClassName/문제01_모든_항목_빨간색.html</div>
+</div>
+<div class="prob" data-key="02-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 항목 개수 세기</b><span class="grow"></span>
+  <a class="open" href="02_getElementsByClassName/문제02_항목_개수_세기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="02-2" /> 완료</label></div>
+  <p><code>class=&quot;item&quot;</code> 을 가진 요소의 <strong>개수</strong>를 콘솔에 출력하세요.</p>
+  <div class="folder">02_getElementsByClassName/문제02_항목_개수_세기.html</div>
+</div>
+<div class="prob" data-key="02-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 모든 항목에 번호 붙이기</b><span class="grow"></span>
+  <a class="open" href="02_getElementsByClassName/문제03_번호_붙이기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="02-3" /> 완료</label></div>
+  <p><code>class=&quot;line&quot;</code> 인 각 요소의 글자 앞에 번호를 붙이세요.</p><p>예: <code>&quot;1. 첫 줄&quot;</code>, <code>&quot;2. 두 번째 줄&quot;</code>, <code>&quot;3. 세 번째 줄&quot;</code></p>
+  <div class="folder">02_getElementsByClassName/문제03_번호_붙이기.html</div>
+</div>
+<div class="prob" data-key="02-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 마우스를 올리면 강조</b><span class="grow"></span>
+  <a class="open" href="02_getElementsByClassName/문제04_마우스_오버_강조.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="02-4" /> 완료</label></div>
+  <p><code>class=&quot;highlight&quot;</code> 인 모든 요소에 마우스를 올리면 배경색이 노란색으로 바뀌도록 하세요.</p>
+  <div class="folder">02_getElementsByClassName/문제04_마우스_오버_강조.html</div>
+</div>
+<div class="prob" data-key="02-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 버튼 클릭 시 여러 스타일 변경</b><span class="grow"></span>
+  <a class="open" href="02_getElementsByClassName/문제05_버튼_클릭_다중_스타일.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="02-5" /> 완료</label></div>
+  <p>버튼을 클릭하면 <code>class=&quot;box&quot;</code> 인 모든 요소의 배경색을 파란색, 글자색을 흰색으로 바꾸세요.</p>
+  <div class="folder">02_getElementsByClassName/문제05_버튼_클릭_다중_스타일.html</div>
+</div>
+<div class="prob" data-key="02-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 특정 class 가 있는 요소만 변경</b><span class="grow"></span>
+  <a class="open" href="02_getElementsByClassName/문제06_특정_class만_변경.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="02-6" /> 완료</label></div>
+  <p><code>class=&quot;tag hot&quot;</code> 처럼 class 가 여러 개인 요소 중, <code>hot</code> 클래스가 들어 있는 요소만 골라 테두리를 빨간색으로 바꾸세요.</p>
+  <div class="folder">02_getElementsByClassName/문제06_특정_class만_변경.html</div>
+</div>
+</section>
+<section class="unit" id="u03">
+  <h2><span class="no">03</span>getElementsByTagName() 기본</h2>
+  <div class="folder">폴더: 03_getElementsByTagName/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>태그 이름으로 여러 요소를 선택합니다.</li><li>특정 요소 <strong>안에서만</strong> 태그를 찾아 범위를 좁힙니다.</li><li><code>for</code> 와 <code>for...of</code> 로 HTMLCollection 을 순회합니다.</li></ul></div>
+  
+<div class="prob" data-key="03-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 문단 색상 바꾸기</b><span class="grow"></span>
+  <a class="open" href="03_getElementsByTagName/문제01_문단_색상_바꾸기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="03-1" /> 완료</label></div>
+  <p>모든 <code>&lt;p&gt;</code> 태그의 글자 색을 초록색으로 바꾸세요.</p>
+  <div class="folder">03_getElementsByTagName/문제01_문단_색상_바꾸기.html</div>
+</div>
+<div class="prob" data-key="03-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 이미지 개수 세기</b><span class="grow"></span>
+  <a class="open" href="03_getElementsByTagName/문제02_이미지_개수_세기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="03-2" /> 완료</label></div>
+  <p><code>&lt;img&gt;</code> 태그의 개수를 콘솔에 출력하세요.</p>
+  <div class="folder">03_getElementsByTagName/문제02_이미지_개수_세기.html</div>
+</div>
+<div class="prob" data-key="03-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 목록 항목에 번호 붙이기</b><span class="grow"></span>
+  <a class="open" href="03_getElementsByTagName/문제03_목록_번호_붙이기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="03-3" /> 완료</label></div>
+  <p>모든 <code>&lt;li&gt;</code> 항목 앞에 순서 번호를 붙이세요.</p><p>예: <code>&quot;1. 사과&quot;</code>, <code>&quot;2. 바나나&quot;</code>, ...</p>
+  <div class="folder">03_getElementsByTagName/문제03_목록_번호_붙이기.html</div>
+</div>
+<div class="prob" data-key="03-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 특정 영역 안의 span 만 바꾸기</b><span class="grow"></span>
+  <a class="open" href="03_getElementsByTagName/문제04_영역_안의_span만.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="03-4" /> 완료</label></div>
+  <p><code>id=&quot;box&quot;</code> 안에 있는 <code>&lt;span&gt;</code> 의 글자 색만 파란색으로 바꾸세요. 바깥 <code>&lt;span&gt;</code> 은 그대로 두어야 합니다.</p>
+  <div class="folder">03_getElementsByTagName/문제04_영역_안의_span만.html</div>
+</div>
+<div class="prob" data-key="03-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 표의 모든 셀 배경색 변경</b><span class="grow"></span>
+  <a class="open" href="03_getElementsByTagName/문제05_표_셀_배경색.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="03-5" /> 완료</label></div>
+  <p>모든 <code>&lt;td&gt;</code> 셀의 배경색을 연노랑(<code>lightyellow</code>)으로 바꾸세요.</p>
+  <div class="folder">03_getElementsByTagName/문제05_표_셀_배경색.html</div>
+</div>
+<div class="prob" data-key="03-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. for...of 로 반복하기</b><span class="grow"></span>
+  <a class="open" href="03_getElementsByTagName/문제06_for_of_반복.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="03-6" /> 완료</label></div>
+  <p>모든 <code>&lt;h2&gt;</code> 요소의 글자를 대문자로 바꾸세요. <code>for...of</code> 문과 <code>innerText.toUpperCase()</code> 를 사용합니다.</p>
+  <div class="folder">03_getElementsByTagName/문제06_for_of_반복.html</div>
+</div>
+</section>
+<section class="unit" id="u04">
+  <h2><span class="no">04</span>querySelector() 기본</h2>
+  <div class="folder">폴더: 04_querySelector/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>CSS 선택자(<code>.클래스</code>, <code>#아이디</code>, 태그, 조합)로 요소 하나를 선택합니다.</li><li>특정 요소 안에서 <code>querySelector</code> 를 불러 범위를 좁힙니다.</li><li>선택 결과가 <code>null</code> 일 때를 안전하게 처리합니다.</li></ul></div>
+  
+<div class="prob" data-key="04-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 클래스 선택자로 버튼 선택</b><span class="grow"></span>
+  <a class="open" href="04_querySelector/문제01_클래스_선택자.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="04-1" /> 완료</label></div>
+  <p>클래스가 <code>btn</code> 인 버튼을 선택해 글자를 <code>&quot;전송 완료&quot;</code> 로 바꾸세요.</p>
+  <div class="folder">04_querySelector/문제01_클래스_선택자.html</div>
+</div>
+<div class="prob" data-key="04-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 아이디 선택자로 색상 변경</b><span class="grow"></span>
+  <a class="open" href="04_querySelector/문제02_아이디_선택자.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="04-2" /> 완료</label></div>
+  <p><code>id=&quot;main-title&quot;</code> 요소를 선택해 글자 색을 빨간색으로 바꾸세요.</p>
+  <div class="folder">04_querySelector/문제02_아이디_선택자.html</div>
+</div>
+<div class="prob" data-key="04-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 태그 이름으로 첫 번째 문단 선택</b><span class="grow"></span>
+  <a class="open" href="04_querySelector/문제03_첫_번째_문단.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="04-3" /> 완료</label></div>
+  <p><code>&lt;p&gt;</code> 중 첫 번째 요소만 골라 글자를 <code>&quot;첫 문단입니다&quot;</code> 로 바꾸세요.</p>
+  <div class="folder">04_querySelector/문제03_첫_번째_문단.html</div>
+</div>
+<div class="prob" data-key="04-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 조합 선택자 사용</b><span class="grow"></span>
+  <a class="open" href="04_querySelector/문제04_조합_선택자.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="04-4" /> 완료</label></div>
+  <p><code>id=&quot;container&quot;</code> 안에서 클래스가 <code>highlight</code> 인 요소를 선택해 배경색을 노란색으로 바꾸세요.</p>
+  <div class="folder">04_querySelector/문제04_조합_선택자.html</div>
+</div>
+<div class="prob" data-key="04-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 특정 영역 안의 링크 선택</b><span class="grow"></span>
+  <a class="open" href="04_querySelector/문제05_영역_안의_링크.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="04-5" /> 완료</label></div>
+  <p><code>id=&quot;menu&quot;</code> 안에 있는 첫 번째 <code>&lt;a&gt;</code> 요소를 선택해 글자를 <code>&quot;메뉴 클릭&quot;</code> 으로 바꾸세요.</p>
+  <div class="folder">04_querySelector/문제05_영역_안의_링크.html</div>
+</div>
+<div class="prob" data-key="04-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 일치하는 요소가 없을 때 안전하게 처리</b><span class="grow"></span>
+  <a class="open" href="04_querySelector/문제06_null_안전_처리.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="04-6" /> 완료</label></div>
+  <p>클래스가 <code>none</code> 인 요소는 없습니다. 오류 없이, 요소가 없으면 콘솔에 <code>&quot;선택 실패&quot;</code> 가 들어간 문장을 출력하도록 작성하세요.</p>
+  <div class="folder">04_querySelector/문제06_null_안전_처리.html</div>
+</div>
+</section>
+<section class="unit" id="u05">
+  <h2><span class="no">05</span>querySelectorAll() 기본</h2>
+  <div class="folder">폴더: 05_querySelectorAll/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>CSS 선택자로 일치하는 요소를 <strong>모두</strong> 선택합니다.</li><li>NodeList 를 <code>forEach</code> 로 순회합니다.</li><li>속성 선택자, 범위 선택, 빈 결과 처리를 익힙니다.</li></ul></div>
+  
+<div class="prob" data-key="05-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. box 요소 모두에 테두리 적용</b><span class="grow"></span>
+  <a class="open" href="05_querySelectorAll/문제01_테두리_적용.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="05-1" /> 완료</label></div>
+  <p>클래스가 <code>box</code> 인 모든 요소에 빨간 테두리(<code>2px solid red</code>)를 적용하세요.</p>
+  <div class="folder">05_querySelectorAll/문제01_테두리_적용.html</div>
+</div>
+<div class="prob" data-key="05-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 모든 p 태그에 번호 붙이기</b><span class="grow"></span>
+  <a class="open" href="05_querySelectorAll/문제02_p_번호_붙이기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="05-2" /> 완료</label></div>
+  <p>모든 <code>&lt;p&gt;</code> 태그 앞에 <code>&quot;1. &quot;</code>, <code>&quot;2. &quot;</code> 형식으로 순서를 붙이세요.</p>
+  <div class="folder">05_querySelectorAll/문제02_p_번호_붙이기.html</div>
+</div>
+<div class="prob" data-key="05-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 특정 영역 안에서만 선택</b><span class="grow"></span>
+  <a class="open" href="05_querySelectorAll/문제03_영역_안에서만.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="05-3" /> 완료</label></div>
+  <p><code>id=&quot;section1&quot;</code> 안의 <code>.item</code> 요소만 골라 배경색을 연노랑(<code>lightyellow</code>)으로 바꾸세요.</p>
+  <div class="folder">05_querySelectorAll/문제03_영역_안에서만.html</div>
+</div>
+<div class="prob" data-key="05-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. input type=&quot;text&quot; 만 선택</b><span class="grow"></span>
+  <a class="open" href="05_querySelectorAll/문제04_text_입력창만.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="05-4" /> 완료</label></div>
+  <p><code>&lt;input type=&quot;text&quot;&gt;</code> 요소만 골라 배경색을 연하늘색(<code>lightblue</code>)으로 바꾸세요.</p>
+  <div class="folder">05_querySelectorAll/문제04_text_입력창만.html</div>
+</div>
+<div class="prob" data-key="05-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. forEach 로 클릭 이벤트 한꺼번에 등록</b><span class="grow"></span>
+  <a class="open" href="05_querySelectorAll/문제05_클릭_이벤트_일괄.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="05-5" /> 완료</label></div>
+  <p>클래스가 <code>btn</code> 인 버튼이 여러 개 있습니다. 어느 버튼을 클릭해도 <code>&quot;클릭됨&quot;</code> 알림(alert)이 뜨도록 하세요.</p>
+  <div class="folder">05_querySelectorAll/문제05_클릭_이벤트_일괄.html</div>
+</div>
+<div class="prob" data-key="05-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 일치하는 요소가 없을 때 안전하게 처리</b><span class="grow"></span>
+  <a class="open" href="05_querySelectorAll/문제06_빈_NodeList_처리.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="05-6" /> 완료</label></div>
+  <p>클래스가 <code>none</code> 인 요소는 없습니다. <code>querySelectorAll(&quot;.none&quot;)</code> 결과가 <strong>비어 있는지 확인</strong>하고, 비어 있으면 콘솔에 <code>&quot;선택된 요소 없음&quot;</code> 을 출력하세요.</p>
+  <div class="folder">05_querySelectorAll/문제06_빈_NodeList_처리.html</div>
+</div>
+</section>
+<section class="unit" id="u06">
+  <h2><span class="no">06</span>HTMLCollection vs NodeList</h2>
+  <div class="folder">폴더: 06_HTMLCollection_vs_NodeList/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>선택 메서드마다 돌려주는 객체(HTMLCollection / NodeList)를 구별합니다.</li><li>실시간(live) 컬렉션과 정적(static) 컬렉션의 차이를 직접 확인합니다.</li><li>반복 중 요소를 지울 때 안전한 방법을 익힙니다.</li></ul></div>
+  
+<div class="prob" data-key="06-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. HTMLCollection 과 NodeList 구별하기</b><span class="grow"></span>
+  <a class="open" href="06_HTMLCollection_vs_NodeList/문제01_컬렉션_구별.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="06-1" /> 완료</label></div>
+  <p><code>getElementsByTagName(&quot;p&quot;)</code> 와 <code>querySelectorAll(&quot;p&quot;)</code> 의 결과와 <code>.length</code> 를 콘솔에 각각 출력하세요. 결과 변수 이름은 <code>coll</code>, <code>nodes</code> 로 합니다.</p>
+  <div class="folder">06_HTMLCollection_vs_NodeList/문제01_컬렉션_구별.html</div>
+</div>
+<div class="prob" data-key="06-2">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 2. DOM 변경 후 .length 비교</b><span class="grow"></span>
+  <a class="open" href="06_HTMLCollection_vs_NodeList/문제02_length_비교.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="06-2" /> 완료</label></div>
+  <p>문제 1의 코드를 먼저 작성한 뒤, 아래 코드처럼 <code>&lt;p&gt;</code> 를 하나 추가하고 두 컬렉션의 <code>.length</code> 를 다시 출력하세요. 결과를 예측하고 이유를 주석으로 적어 보세요.</p>
+  <div class="folder">06_HTMLCollection_vs_NodeList/문제02_length_비교.html</div>
+</div>
+<div class="prob" data-key="06-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. HTMLCollection 반복 중 삭제 실험</b><span class="grow"></span>
+  <a class="open" href="06_HTMLCollection_vs_NodeList/문제03_반복_중_삭제_실험.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="06-3" /> 완료</label></div>
+  <p>아래 코드는 <code>getElementsByTagName()</code> 으로 모든 <code>&lt;li&gt;</code> 를 순회하며 <code>.remove()</code> 합니다. 실행해 보고 어떤 요소가 남는지, 왜 그런지 주석으로 적어 보세요.</p>
+  <div class="folder">06_HTMLCollection_vs_NodeList/문제03_반복_중_삭제_실험.html</div>
+</div>
+<div class="prob" data-key="06-4">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 4. 안전한 삭제 – 배열로 복사하기</b><span class="grow"></span>
+  <a class="open" href="06_HTMLCollection_vs_NodeList/문제04_Array_from_삭제.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="06-4" /> 완료</label></div>
+  <p>문제 3과 같은 HTML 에서 <code>Array.from()</code> 을 이용해 모든 <code>&lt;li&gt;</code> 를 빠짐없이 삭제하세요.</p>
+  <div class="folder">06_HTMLCollection_vs_NodeList/문제04_Array_from_삭제.html</div>
+</div>
+<div class="prob" data-key="06-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 뒤에서 앞으로 삭제하기</b><span class="grow"></span>
+  <a class="open" href="06_HTMLCollection_vs_NodeList/문제05_역순_삭제.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="06-5" /> 완료</label></div>
+  <p>문제 3과 같은 HTML 에서, 이번에는 인덱스를 <strong>뒤에서부터</strong> 줄여 가며 <code>.remove()</code> 하세요. 왜 이 방법이 안전한지 주석으로 적어 보세요.</p>
+  <div class="folder">06_HTMLCollection_vs_NodeList/문제05_역순_삭제.html</div>
+</div>
+<div class="prob" data-key="06-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. NodeList 의 정적 특성 실험</b><span class="grow"></span>
+  <a class="open" href="06_HTMLCollection_vs_NodeList/문제06_NodeList_정적_실험.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="06-6" /> 완료</label></div>
+  <p><code>querySelectorAll(&quot;.item&quot;)</code> 결과를 <code>staticItems</code> 에 담고, 순회하면서 <code>.item</code> 요소를 하나씩 더 추가하세요. 반복이 끝나면 아래 두 값을 출력하고, 차이가 나는 이유를 주석으로 적어 보세요.</p><p><code>console.log(staticItems.length);</code> / <code>console.log(document.querySelectorAll(&quot;.item&quot;).length);</code></p>
+  <div class="folder">06_HTMLCollection_vs_NodeList/문제06_NodeList_정적_실험.html</div>
+</div>
+</section>
+<section class="unit" id="u07">
+  <h2><span class="no">07</span>getElementsByTagName() 심화</h2>
+  <div class="folder">폴더: 07_getElementsByTagName_심화/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>반환 타입(HTMLCollection)과 범위 제한을 다시 확인합니다.</li><li>live 특성 때문에 생기는 문제와 해결 방법을 정리합니다.</li><li><code>&quot;*&quot;</code> 로 모든 요소를 선택합니다.</li></ul></div>
+  
+<div class="prob" data-key="07-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 태그 이름으로 요소 전체 선택하기</b><span class="grow"></span>
+  <a class="open" href="07_getElementsByTagName_심화/문제01_전체_선택.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="07-1" /> 완료</label></div>
+  <p>모든 <code>&lt;li&gt;</code> 요소를 선택해 콘솔에 출력하세요.</p>
+  <div class="folder">07_getElementsByTagName_심화/문제01_전체_선택.html</div>
+</div>
+<div class="prob" data-key="07-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 특정 상위 요소 안에서만 선택하기</b><span class="grow"></span>
+  <a class="open" href="07_getElementsByTagName_심화/문제02_상위_요소_안에서만.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="07-2" /> 완료</label></div>
+  <p><code>id=&quot;footer&quot;</code> 안에 있는 <code>&lt;li&gt;</code> 만 선택해 콘솔에 출력하세요.</p>
+  <div class="folder">07_getElementsByTagName_심화/문제02_상위_요소_안에서만.html</div>
+</div>
+<div class="prob" data-key="07-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 요소 추가 후 자동 갱신 확인</b><span class="grow"></span>
+  <a class="open" href="07_getElementsByTagName_심화/문제03_자동_갱신_확인.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="07-3" /> 완료</label></div>
+  <p><code>&lt;li&gt;</code> 를 모두 선택해 <code>.length</code> 를 출력한 뒤, 새 <code>&lt;li&gt;</code> 를 추가하고 같은 변수의 <code>.length</code> 를 다시 출력하세요.</p>
+  <div class="folder">07_getElementsByTagName_심화/문제03_자동_갱신_확인.html</div>
+</div>
+<div class="prob" data-key="07-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 반복 중 삭제할 때 생기는 문제</b><span class="grow"></span>
+  <a class="open" href="07_getElementsByTagName_심화/문제04_반복_중_삭제_문제.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="07-4" /> 완료</label></div>
+  <p><code>&lt;li&gt;</code> 를 <code>for</code> 문으로 순서대로 <code>.remove()</code> 해 보고, 삭제되지 않고 남는 요소와 이유를 주석으로 적어 보세요.</p>
+  <div class="folder">07_getElementsByTagName_심화/문제04_반복_중_삭제_문제.html</div>
+</div>
+<div class="prob" data-key="07-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. Array.from() 으로 복사 후 안전하게 삭제</b><span class="grow"></span>
+  <a class="open" href="07_getElementsByTagName_심화/문제05_복사_후_삭제.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="07-5" /> 완료</label></div>
+  <p>문제 4와 같은 HTML 에서 <code>Array.from()</code> 을 사용해 모든 <code>&lt;li&gt;</code> 를 삭제하세요.</p>
+  <div class="folder">07_getElementsByTagName_심화/문제05_복사_후_삭제.html</div>
+</div>
+<div class="prob" data-key="07-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. &quot;*&quot; 로 전체 태그 수 세기</b><span class="grow"></span>
+  <a class="open" href="07_getElementsByTagName_심화/문제06_전체_태그_수.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="07-6" /> 완료</label></div>
+  <p><code>getElementsByTagName(&quot;*&quot;)</code> 로 페이지 전체의 HTML 요소 개수를 콘솔에 출력하세요.</p>
+  <div class="folder">07_getElementsByTagName_심화/문제06_전체_태그_수.html</div>
+</div>
+</section>
+<section class="unit" id="u08">
+  <h2><span class="no">08</span>getElementsByClassName() 심화</h2>
+  <div class="folder">폴더: 08_getElementsByClassName_심화/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>범위 제한과 live 특성을 다시 확인합니다.</li><li>공백으로 여러 클래스를 동시에 지정하는 방법을 익힙니다.</li><li><code>Array.from()</code> 으로 배열 변환 후 <code>forEach</code> 와 안전한 삭제를 합니다.</li></ul></div>
+  
+<div class="prob" data-key="08-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 클래스 이름으로 요소 전부 선택하기</b><span class="grow"></span>
+  <a class="open" href="08_getElementsByClassName_심화/문제01_전부_선택.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="08-1" /> 완료</label></div>
+  <p><code>menu-item</code> 클래스를 가진 요소를 모두 선택해 콘솔에 출력하세요.</p>
+  <div class="folder">08_getElementsByClassName_심화/문제01_전부_선택.html</div>
+</div>
+<div class="prob" data-key="08-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 특정 영역 안에서만 클래스 선택</b><span class="grow"></span>
+  <a class="open" href="08_getElementsByClassName_심화/문제02_영역_안_클래스.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="08-2" /> 완료</label></div>
+  <p><code>id=&quot;footer&quot;</code> 안에 있는 <code>menu-item</code> 만 선택해 콘솔에 출력하세요.</p>
+  <div class="folder">08_getElementsByClassName_심화/문제02_영역_안_클래스.html</div>
+</div>
+<div class="prob" data-key="08-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 새 요소 추가 시 자동 반영 확인</b><span class="grow"></span>
+  <a class="open" href="08_getElementsByClassName_심화/문제03_추가_자동_반영.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="08-3" /> 완료</label></div>
+  <p><code>menu-item</code> 요소를 선택해 개수를 출력한 뒤, 새 <code>menu-item</code> 요소를 추가하고 같은 변수의 <code>.length</code> 를 다시 출력하세요.</p>
+  <div class="folder">08_getElementsByClassName_심화/문제03_추가_자동_반영.html</div>
+</div>
+<div class="prob" data-key="08-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 공백으로 여러 클래스 지정하기</b><span class="grow"></span>
+  <a class="open" href="08_getElementsByClassName_심화/문제04_여러_클래스_조건.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="08-4" /> 완료</label></div>
+  <p><code>menu-item</code> 과 <code>active</code> 두 클래스를 <strong>모두</strong> 가진 요소만 선택해, 선택된 개수를 콘솔에 출력하세요.</p>
+  <div class="folder">08_getElementsByClassName_심화/문제04_여러_클래스_조건.html</div>
+</div>
+<div class="prob" data-key="08-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. forEach 를 쓰기 위한 배열 변환</b><span class="grow"></span>
+  <a class="open" href="08_getElementsByClassName_심화/문제05_배열_변환_forEach.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="08-5" /> 완료</label></div>
+  <p><code>menu-item</code> 요소들의 글자를 <code>forEach()</code> 로 하나씩 콘솔에 출력하세요.</p>
+  <div class="folder">08_getElementsByClassName_심화/문제05_배열_변환_forEach.html</div>
+</div>
+<div class="prob" data-key="08-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 반복 중 삭제 오류 막기</b><span class="grow"></span>
+  <a class="open" href="08_getElementsByClassName_심화/문제06_삭제_오류_방지.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="08-6" /> 완료</label></div>
+  <p>문제 5와 같은 HTML 에서 모든 <code>menu-item</code> 요소를 <code>.remove()</code> 하세요. <code>for</code> 문 대신 배열로 바꾸어 빠짐없이 삭제해야 합니다.</p>
+  <div class="folder">08_getElementsByClassName_심화/문제06_삭제_오류_방지.html</div>
+</div>
+</section>
+<section class="unit" id="u09">
+  <h2><span class="no">09</span>querySelector() &amp; querySelectorAll() 종합</h2>
+  <div class="folder">폴더: 09_querySelector_종합/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>자손 · 다중 클래스 · 구조 · 속성 선택자를 조합해 원하는 요소를 정확히 선택합니다.</li><li><code>querySelector</code>(하나)와 <code>querySelectorAll</code>(모두)을 상황에 맞게 고릅니다.</li></ul></div>
+  
+<div class="prob" data-key="09-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 첫 번째 카드의 제목만 출력하기</b><span class="grow"></span>
+  <a class="open" href="09_querySelector_종합/문제01_첫_카드_제목.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="09-1" /> 완료</label></div>
+  <p><code>querySelector()</code> 로 **첫 번째 카드 안의 제목(<code>h2</code>)** 만 선택해 그 글자를 콘솔에 출력하세요.</p>
+  <div class="folder">09_querySelector_종합/문제01_첫_카드_제목.html</div>
+</div>
+<div class="prob" data-key="09-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 모든 카드의 제목 출력하기</b><span class="grow"></span>
+  <a class="open" href="09_querySelector_종합/문제02_모든_카드_제목.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="09-2" /> 완료</label></div>
+  <p><code>querySelectorAll()</code> 로 **모든 카드의 <code>.title</code> 글자를 한 줄씩** 출력하세요.</p>
+  <div class="folder">09_querySelector_종합/문제02_모든_카드_제목.html</div>
+</div>
+<div class="prob" data-key="09-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 두 클래스를 모두 가진 요소 선택하기</b><span class="grow"></span>
+  <a class="open" href="09_querySelector_종합/문제03_두_클래스_동시.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="09-3" /> 완료</label></div>
+  <p>클래스 <code>menu-item</code> 과 <code>active</code> 를 모두 가진 요소만 선택해 <code>&quot;활성화된 메뉴: 홈&quot;</code> 이 출력되도록 하세요.</p>
+  <div class="folder">09_querySelector_종합/문제03_두_클래스_동시.html</div>
+</div>
+<div class="prob" data-key="09-4">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 4. 짝수 번째 항목만 선택하기</b><span class="grow"></span>
+  <a class="open" href="09_querySelector_종합/문제04_짝수_번째_선택.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="09-4" /> 완료</label></div>
+  <p><code>querySelectorAll()</code> 과 <code>:nth-of-type()</code> 구조 선택자로 <strong>짝수 번째 메뉴 항목의 글자만</strong> 모두 출력하세요.</p>
+  <div class="folder">09_querySelector_종합/문제04_짝수_번째_선택.html</div>
+</div>
+<div class="prob" data-key="09-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 특정 부모 안에서만 선택하기</b><span class="grow"></span>
+  <a class="open" href="09_querySelector_종합/문제05_부모_안에서만.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="09-5" /> 완료</label></div>
+  <p><code>#footer</code> 안에 있는 링크만 선택해 <code>&quot;푸터에 있는 링크입니다&quot;</code> 라는 문장과 링크 글자를 함께 출력하세요.</p>
+  <div class="folder">09_querySelector_종합/문제05_부모_안에서만.html</div>
+</div>
+<div class="prob" data-key="09-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 보너스 – 속성 선택자 활용하기</b><span class="grow"></span>
+  <a class="open" href="09_querySelector_종합/문제06_속성_선택자.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="09-6" /> 완료</label></div>
+  <p><code>querySelector()</code> 와 속성 선택자로 <code>data-role=&quot;main&quot;</code> 요소를 선택해 <code>&quot;메인 콘텐츠입니다&quot;</code> 라는 문장과 요소 글자를 함께 출력하세요.</p>
+  <div class="folder">09_querySelector_종합/문제06_속성_선택자.html</div>
+</div>
+</section>
+<section class="unit" id="u10">
+  <h2><span class="no">10</span>DOM 트리 탐색 – 부모 · 자식 · 형제</h2>
+  <div class="folder">폴더: 10_DOM_트리_탐색/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li><code>parentNode</code>, <code>previousElementSibling</code>, <code>children</code> 으로 DOM 트리를 이동합니다.</li><li>클릭한 요소를 기준으로 <strong>같은 카드 안에서만</strong> 다른 요소를 찾습니다.</li><li><code>children</code> 과 <code>childNodes</code> 의 차이를 확인합니다.</li></ul></div>
+  
+<div class="prob" data-key="10-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. 버튼의 부모 요소 찾기</b><span class="grow"></span>
+  <a class="open" href="10_DOM_트리_탐색/문제01_부모_요소_찾기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="10-1" /> 완료</label></div>
+  <p><code>&lt;button&gt;</code> 을 선택한 뒤, 그 부모 요소의 <code>id</code> 를 콘솔에 출력하세요.</p>
+  <div class="folder">10_DOM_트리_탐색/문제01_부모_요소_찾기.html</div>
+</div>
+<div class="prob" data-key="10-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. 버튼 바로 앞 형제 요소 찾기</b><span class="grow"></span>
+  <a class="open" href="10_DOM_트리_탐색/문제02_앞_형제_찾기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="10-2" /> 완료</label></div>
+  <p>버튼 <strong>바로 앞에 있는 요소의 글자</strong>를 출력하세요.</p>
+  <div class="folder">10_DOM_트리_탐색/문제02_앞_형제_찾기.html</div>
+</div>
+<div class="prob" data-key="10-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 부모의 모든 자식 요소 순회하기</b><span class="grow"></span>
+  <a class="open" href="10_DOM_트리_탐색/문제03_자식_요소_순회.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="10-3" /> 완료</label></div>
+  <p>버튼의 부모를 기준으로, 그 안의 <strong>모든 자식 요소의 태그 이름(tagName)</strong> 을 순서대로 출력하세요.</p>
+  <div class="folder">10_DOM_트리_탐색/문제03_자식_요소_순회.html</div>
+</div>
+<div class="prob" data-key="10-4">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 4. 클릭한 카드 안의 이미지만 바꾸기</b><span class="grow"></span>
+  <a class="open" href="10_DOM_트리_탐색/문제04_카드_이미지_변경.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="10-4" /> 완료</label></div>
+  <p>버튼을 클릭하면 <strong>그 버튼과 같은 카드 안에 있는 이미지</strong>의 <code>src</code> 를 <code>&quot;new.jpg&quot;</code> 로 바꾸세요. 모든 카드가 아니라, 클릭한 버튼의 카드만 바뀌어야 합니다.</p>
+  <div class="folder">10_DOM_트리_탐색/문제04_카드_이미지_변경.html</div>
+</div>
+<div class="prob" data-key="10-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 보너스 – children 과 childNodes 구분</b><span class="grow"></span>
+  <a class="open" href="10_DOM_트리_탐색/문제05_children_childNodes.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="10-5" /> 완료</label></div>
+  <p><code>.children</code> 과 <code>.childNodes</code> 의 결과를 먼저 예측해 보고, 각각의 내용과 길이를 콘솔에 출력해 확인하세요.</p>
+  <div class="folder">10_DOM_트리_탐색/문제05_children_childNodes.html</div>
+</div>
+</section>
+<section class="unit" id="u11">
+  <h2><span class="no">11</span>createElement · appendChild · prepend · DocumentFragment</h2>
+  <div class="folder">폴더: 11_요소_생성과_추가/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li><code>createElement()</code> 로 새 요소를 만들고 글자를 넣습니다.</li><li><code>appendChild()</code>(맨 뒤) 와 <code>prepend()</code>(맨 앞) 로 붙입니다.</li><li><code>DocumentFragment</code> 로 여러 요소를 모아 한 번에 붙입니다.</li></ul></div>
+  
+<div class="prob" data-key="11-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. appendChild() 로 메뉴 항목 추가</b><span class="grow"></span>
+  <a class="open" href="11_요소_생성과_추가/문제01_appendChild_추가.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="11-1" /> 완료</label></div>
+  <p><code>&quot;Contact&quot;</code> 글자를 가진 <code>&lt;li&gt;</code> 를 만들어 <code>ul#menu</code> 의 <strong>맨 뒤</strong>에 추가하세요.</p>
+  <div class="folder">11_요소_생성과_추가/문제01_appendChild_추가.html</div>
+</div>
+<div class="prob" data-key="11-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. prepend() 로 맨 앞에 넣기</b><span class="grow"></span>
+  <a class="open" href="11_요소_생성과_추가/문제02_prepend_맨_앞.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="11-2" /> 완료</label></div>
+  <p><code>&quot;News&quot;</code> 글자를 가진 <code>&lt;li&gt;</code> 를 만들어 <code>ul#menu</code> 의 <strong>맨 앞</strong>에 추가하세요.</p>
+  <div class="folder">11_요소_생성과_추가/문제02_prepend_맨_앞.html</div>
+</div>
+<div class="prob" data-key="11-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. 반복문으로 여러 항목 추가</b><span class="grow"></span>
+  <a class="open" href="11_요소_생성과_추가/문제03_반복문_추가.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="11-3" /> 완료</label></div>
+  <p><code>&quot;Item 1&quot;</code> 부터 <code>&quot;Item 5&quot;</code> 까지의 글자를 가진 <code>&lt;li&gt;</code> 를 반복문으로 만들어 <code>ul#menu</code> 뒤에 <strong>순서대로</strong> 추가하세요. 반복문 안에서 <code>appendChild()</code> 로 바로 DOM 에 붙입니다.</p>
+  <div class="folder">11_요소_생성과_추가/문제03_반복문_추가.html</div>
+</div>
+<div class="prob" data-key="11-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. DocumentFragment 로 한 번에 추가</b><span class="grow"></span>
+  <a class="open" href="11_요소_생성과_추가/문제04_Fragment_추가.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="11-4" /> 완료</label></div>
+  <p>문제 3과 같은 결과를 만들되, 이번에는 <code>DocumentFragment</code> 를 사용하세요. 반복문에서는 <code>fragment</code> 에만 추가하고, 마지막에 한 번만 <code>appendChild()</code> 로 DOM 에 넣습니다.</p>
+  <div class="folder">11_요소_생성과_추가/문제04_Fragment_추가.html</div>
+</div>
+<div class="prob" data-key="11-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 새 댓글을 맨 위에 추가</b><span class="grow"></span>
+  <a class="open" href="11_요소_생성과_추가/문제05_댓글_맨_위.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="11-5" /> 완료</label></div>
+  <p><code>&quot;새 댓글입니다&quot;</code> 글자를 가진 <code>&lt;li&gt;</code> 를 만들어 <code>ul#comments</code> 의 <strong>맨 위</strong>에 추가하세요.</p>
+  <div class="folder">11_요소_생성과_추가/문제05_댓글_맨_위.html</div>
+</div>
+<div class="prob" data-key="11-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 1000개 항목을 추가하는 두 방법 비교</b><span class="grow"></span>
+  <a class="open" href="11_요소_생성과_추가/문제06_1000개_추가_비교.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="11-6" /> 완료</label></div>
+  <p><code>ul#menu</code> 에 <code>&quot;항목 1&quot;</code> 부터 <code>&quot;항목 1000&quot;</code> 까지 1000개의 <code>&lt;li&gt;</code> 를 추가하는 코드를 두 가지로 작성하세요.</p><ul><li>방법 1: 반복문에서 <code>appendChild()</code> 로 바로 DOM 에 붙이기</li><li>방법 2: <code>DocumentFragment</code> 에 모은 뒤 한 번에 붙이기</li></ul><p>한 방법을 실행할 때는 다른 방법을 주석 처리하고, 두 방법의 차이를 주석으로 설명하세요.</p>
+  <div class="folder">11_요소_생성과_추가/문제06_1000개_추가_비교.html</div>
+</div>
+</section>
+<section class="unit" id="u12">
+  <h2><span class="no">12</span>insertBefore · append · insertAdjacentHTML</h2>
+  <div class="folder">폴더: 12_요소_삽입_메서드/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>원하는 위치(기준 요소 앞, 안쪽 앞/뒤, 바깥 앞/뒤)에 요소를 넣습니다.</li><li><code>append()</code> 로 글자와 요소를 함께 넣습니다.</li><li>HTML 문자열을 넣을 때의 보안 문제(XSS)를 이해합니다.</li></ul></div>
+  
+<div class="prob" data-key="12-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. insertBefore() 로 중간에 넣기</b><span class="grow"></span>
+  <a class="open" href="12_요소_삽입_메서드/문제01_insertBefore_중간.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="12-1" /> 완료</label></div>
+  <p><code>&quot;🍓 Strawberry&quot;</code> 글자를 가진 새 <code>&lt;li&gt;</code> 를 <code>&quot;🍌 Banana&quot;</code> 앞에 넣으세요.</p>
+  <div class="folder">12_요소_삽입_메서드/문제01_insertBefore_중간.html</div>
+</div>
+<div class="prob" data-key="12-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. append() 로 글자와 요소 함께 넣기</b><span class="grow"></span>
+  <a class="open" href="12_요소_삽입_메서드/문제02_append_글자_요소.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="12-2" /> 완료</label></div>
+  <p><code>div#message</code> 안에 <code>&quot;✅ 완료되었습니다&quot;</code> 라는 글자와 <code>&lt;span&gt;</code> 요소를 <strong>한 번에</strong> 넣으세요. <code>&lt;span&gt;</code> 안에는 <code>&quot;상세 보기&quot;</code> 가 들어가야 합니다.</p>
+  <div class="folder">12_요소_삽입_메서드/문제02_append_글자_요소.html</div>
+</div>
+<div class="prob" data-key="12-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. insertAdjacentHTML() 로 네 위치에 넣기</b><span class="grow"></span>
+  <a class="open" href="12_요소_삽입_메서드/문제03_insertAdjacentHTML_네_위치.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="12-3" /> 완료</label></div>
+  <p><code>div#content</code> 를 기준으로 다음 HTML 을 각각 넣으세요.</p><ul><li><code>&quot;beforebegin&quot;</code> → <code>&lt;p&gt;👋 앞에 인사&lt;/p&gt;</code></li><li><code>&quot;afterbegin&quot;</code> → <code>&lt;p&gt;💬 맨 앞 메시지&lt;/p&gt;</code></li><li><code>&quot;beforeend&quot;</code> → <code>&lt;p&gt;📌 맨 끝 공지&lt;/p&gt;</code></li><li><code>&quot;afterend&quot;</code> → <code>&lt;p&gt;✅ 끝났어요&lt;/p&gt;</code></li></ul>
+  <div class="folder">12_요소_삽입_메서드/문제03_insertAdjacentHTML_네_위치.html</div>
+</div>
+<div class="prob" data-key="12-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. DocumentFragment 와 insertBefore() 함께 쓰기</b><span class="grow"></span>
+  <a class="open" href="12_요소_삽입_메서드/문제04_Fragment_insertBefore.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="12-4" /> 완료</label></div>
+  <p><code>&quot;Item 1&quot;</code> 부터 <code>&quot;Item 5&quot;</code> 까지의 <code>&lt;li&gt;</code> 를 만들어 <code>&quot;기존 항목&quot;</code> 앞에 <strong>한 번에</strong> 넣으세요. DOM 은 한 번만 바뀌어야 합니다.</p>
+  <div class="folder">12_요소_삽입_메서드/문제04_Fragment_insertBefore.html</div>
+</div>
+<div class="prob" data-key="12-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 사용자 입력을 안전하게 출력하기</b><span class="grow"></span>
+  <a class="open" href="12_요소_삽입_메서드/문제05_입력값_안전_출력.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="12-5" /> 완료</label></div>
+  <p>입력창의 값을 읽어 <code>&lt;ul id=&quot;comments&quot;&gt;</code> 에 새 <code>&lt;li&gt;</code> 로 추가하세요. 입력값에 <code>&lt;script&gt;</code> 같은 코드가 들어 있을 수 있으므로, <strong>HTML 로 해석되지 않고 글자 그대로 보이도록</strong> 안전하게 처리해야 합니다.</p><p>생각해 볼 점: 입력값을 <code>insertAdjacentHTML()</code> 에 그대로 넣으면 어떤 문제가 생길까요?</p>
+  <div class="folder">12_요소_삽입_메서드/문제05_입력값_안전_출력.html</div>
+</div>
+</section>
+<section class="unit" id="u13">
+  <h2><span class="no">13</span>요소 제거와 교체</h2>
+  <div class="folder">폴더: 13_요소_제거와_교체/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li><code>remove()</code> 와 <code>removeChild()</code> 로 요소를 지웁니다.</li><li><code>replaceChild()</code> 로 요소를 바꿉니다.</li><li>없는 요소를 지울 때의 오류와 사용자 입력 출력 시 보안을 처리합니다.</li></ul></div>
+  
+<div class="prob" data-key="13-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. remove() 로 요소 지우기</b><span class="grow"></span>
+  <a class="open" href="13_요소_제거와_교체/문제01_remove_지우기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="13-1" /> 완료</label></div>
+  <p><code>&quot;🍌 Banana&quot;</code> 항목만 DOM 에서 지우세요.</p>
+  <div class="folder">13_요소_제거와_교체/문제01_remove_지우기.html</div>
+</div>
+<div class="prob" data-key="13-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. removeChild() 로 자식 지우기</b><span class="grow"></span>
+  <a class="open" href="13_요소_제거와_교체/문제02_removeChild_지우기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="13-2" /> 완료</label></div>
+  <p><code>&quot;🍇 Grape&quot;</code> 항목을 <code>ul#fruits</code> 에서 지우세요. 이번에는 <code>removeChild()</code> 를 사용합니다.</p>
+  <div class="folder">13_요소_제거와_교체/문제02_removeChild_지우기.html</div>
+</div>
+<div class="prob" data-key="13-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. replaceChild() 로 바꾸기</b><span class="grow"></span>
+  <a class="open" href="13_요소_제거와_교체/문제03_replaceChild_교체.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="13-3" /> 완료</label></div>
+  <p><code>&quot;🍌 Banana&quot;</code> 를 <code>&quot;🍊 Orange&quot;</code> 로 바꾸세요. 새 <code>&lt;li&gt;</code> 를 만들어 <code>replaceChild()</code> 를 사용합니다.</p>
+  <div class="folder">13_요소_제거와_교체/문제03_replaceChild_교체.html</div>
+</div>
+<div class="prob" data-key="13-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. removeChild() 오류 막기</b><span class="grow"></span>
+  <a class="open" href="13_요소_제거와_교체/문제04_removeChild_오류_방지.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="13-4" /> 완료</label></div>
+  <p>아래 코드는 존재하지 않는 요소를 지우려고 해서 오류가 납니다. 먼저 실행해 Console 의 오류를 확인한 뒤, 조건문이나 <code>try...catch</code> 로 오류 없이 처리되도록 고치세요. 지울 수 없을 때는 콘솔에 안내 문장을 출력합니다.</p>
+  <div class="folder">13_요소_제거와_교체/문제04_removeChild_오류_방지.html</div>
+</div>
+<div class="prob" data-key="13-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 사용자 입력값을 안전하게 출력하기</b><span class="grow"></span>
+  <a class="open" href="13_요소_제거와_교체/문제05_입력값_안전_출력.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="13-5" /> 완료</label></div>
+  <p>입력창의 값을 <code>&lt;div id=&quot;output&quot;&gt;</code> 에 넣되, XSS 공격을 막으세요. (힌트: <code>innerHTML</code> 이 아닌 다른 속성을 사용합니다)</p>
+  <div class="folder">13_요소_제거와_교체/문제05_입력값_안전_출력.html</div>
+</div>
+<div class="prob" data-key="13-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 메시지를 시간차로 교체하기</b><span class="grow"></span>
+  <a class="open" href="13_요소_제거와_교체/문제06_메시지_교체.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="13-6" /> 완료</label></div>
+  <p>버튼을 클릭하면 <code>&quot;로딩 중...&quot;</code> 메시지를 <code>div#box</code> 에 추가하고, 2초 뒤 <code>&quot;완료되었습니다!&quot;</code> 로 교체되도록 하세요.</p>
+  <div class="folder">13_요소_제거와_교체/문제06_메시지_교체.html</div>
+</div>
+</section>
+<section class="unit" id="u14">
+  <h2><span class="no">14</span>HTML 속성(attribute) vs DOM 프로퍼티(property)</h2>
+  <div class="folder">폴더: 14_속성_vs_프로퍼티/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li><code>getAttribute()</code> / <code>setAttribute()</code> 와 <code>.value</code> / <code>.checked</code> 의 차이를 실험으로 확인합니다.</li><li>폼 요소의 <strong>현재 상태</strong>는 프로퍼티로 읽고 바꿔야 한다는 원칙을 익힙니다.</li></ul></div>
+  
+<div class="prob" data-key="14-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. getAttribute() 와 .value 의 차이 확인</b><span class="grow"></span>
+  <a class="open" href="14_속성_vs_프로퍼티/문제01_getAttribute_value.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="14-1" /> 완료</label></div>
+  <p>버튼을 클릭하면 <code>getAttribute(&quot;value&quot;)</code> 와 <code>input.value</code> 를 각각 콘솔에 출력하세요. 입력창 글자를 바꾼 뒤 다시 눌러 결과를 비교해 보세요.</p>
+  <div class="folder">14_속성_vs_프로퍼티/문제01_getAttribute_value.html</div>
+</div>
+<div class="prob" data-key="14-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. setAttribute() 로 값 바꾸기</b><span class="grow"></span>
+  <a class="open" href="14_속성_vs_프로퍼티/문제02_setAttribute_값_변경.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="14-2" /> 완료</label></div>
+  <p><code>setAttribute()</code> 로 입력창의 <code>value</code> 속성을 <code>&quot;속성으로 설정됨&quot;</code> 으로 바꾼 뒤, <code>input.value</code> 와 <code>getAttribute(&quot;value&quot;)</code> 를 출력해 비교하세요. 화면의 입력창도 함께 확인합니다.</p>
+  <div class="folder">14_속성_vs_프로퍼티/문제02_setAttribute_값_변경.html</div>
+</div>
+<div class="prob" data-key="14-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. .value 로 값 바꾸기</b><span class="grow"></span>
+  <a class="open" href="14_속성_vs_프로퍼티/문제03_value_값_변경.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="14-3" /> 완료</label></div>
+  <p>입력창의 <code>.value</code> 에 <code>&quot;DOM으로 설정됨&quot;</code> 을 넣은 뒤, <code>input.value</code> 와 <code>getAttribute(&quot;value&quot;)</code> 를 출력해 비교하세요.</p>
+  <div class="folder">14_속성_vs_프로퍼티/문제03_value_값_변경.html</div>
+</div>
+<div class="prob" data-key="14-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 사용자가 입력한 값 확인</b><span class="grow"></span>
+  <a class="open" href="14_속성_vs_프로퍼티/문제04_사용자_입력값.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="14-4" /> 완료</label></div>
+  <p>입력창에 <code>&quot;직접 입력&quot;</code> 이라고 타이핑한 뒤 버튼을 클릭하면, <code>.value</code> 와 <code>getAttribute(&quot;value&quot;)</code> 를 각각 콘솔에 출력하세요.</p>
+  <div class="folder">14_속성_vs_프로퍼티/문제04_사용자_입력값.html</div>
+</div>
+<div class="prob" data-key="14-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. .checked 와 getAttribute(&quot;checked&quot;) 비교</b><span class="grow"></span>
+  <a class="open" href="14_속성_vs_프로퍼티/문제05_checked_비교.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="14-5" /> 완료</label></div>
+  <p>버튼을 클릭하면 <code>checkbox.checked</code> 와 <code>getAttribute(&quot;checked&quot;)</code> 를 출력하세요. 체크박스를 클릭해 체크를 끈 뒤 다시 버튼을 눌러 두 값을 비교합니다.</p>
+  <div class="folder">14_속성_vs_프로퍼티/문제05_checked_비교.html</div>
+</div>
+<div class="prob" data-key="14-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. setAttribute(&quot;checked&quot;, false) 실험</b><span class="grow"></span>
+  <a class="open" href="14_속성_vs_프로퍼티/문제06_setAttribute_checked.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="14-6" /> 완료</label></div>
+  <p><code>setAttribute(&quot;checked&quot;, false)</code> 를 실행한 뒤 <code>getAttribute(&quot;checked&quot;)</code> 와 <code>checkbox.checked</code> 를 출력하세요. 화면의 체크 상태와도 비교하고, 체크를 끄려면 어떻게 해야 하는지 주석으로 적어 보세요.</p>
+  <div class="folder">14_속성_vs_프로퍼티/문제06_setAttribute_checked.html</div>
+</div>
+</section>
+<section class="unit" id="u15">
+  <h2><span class="no">15</span>classList 와 style</h2>
+  <div class="folder">폴더: 15_classList와_style/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li><code>className</code> 과 <code>classList</code> (add · toggle · contains) 로 클래스를 다룹니다.</li><li><code>style</code> 로 인라인 스타일을 직접 넣고, 클래스 방식과 비교합니다.</li></ul></div>
+  
+<div class="prob" data-key="15-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. className 으로 클래스 전체 바꾸기</b><span class="grow"></span>
+  <a class="open" href="15_classList와_style/문제01_className_교체.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="15-1" /> 완료</label></div>
+  <p><code>&quot;box active&quot;</code> 클래스를 <code>&quot;box highlight&quot;</code> 로 바꾸세요.</p>
+  <div class="folder">15_classList와_style/문제01_className_교체.html</div>
+</div>
+<div class="prob" data-key="15-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. classList.add() 로 상태 추가</b><span class="grow"></span>
+  <a class="open" href="15_classList와_style/문제02_classList_add.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="15-2" /> 완료</label></div>
+  <p>버튼을 클릭하면 <code>&quot;selected&quot;</code> 클래스가 추가되도록 하세요.</p>
+  <div class="folder">15_classList와_style/문제02_classList_add.html</div>
+</div>
+<div class="prob" data-key="15-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. classList.toggle() 로 다크 모드 전환</b><span class="grow"></span>
+  <a class="open" href="15_classList와_style/문제03_classList_toggle.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="15-3" /> 완료</label></div>
+  <p>버튼을 클릭할 때마다 <code>&lt;body&gt;</code> 에 <code>&quot;dark-mode&quot;</code> 클래스가 붙었다 떨어지도록 하세요.</p>
+  <div class="folder">15_classList와_style/문제03_classList_toggle.html</div>
+</div>
+<div class="prob" data-key="15-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. style 로 인라인 스타일 직접 넣기</b><span class="grow"></span>
+  <a class="open" href="15_classList와_style/문제04_style_인라인.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="15-4" /> 완료</label></div>
+  <p><code>div.box</code> 에 자바스크립트로 <code>background-color</code> 를 <code>&quot;lightblue&quot;</code>, <code>border-radius</code> 를 <code>&quot;10px&quot;</code> 로 넣으세요.</p>
+  <div class="folder">15_classList와_style/문제04_style_인라인.html</div>
+</div>
+<div class="prob" data-key="15-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. 여러 요소에 스타일 vs 클래스 비교</b><span class="grow"></span>
+  <a class="open" href="15_classList와_style/문제05_스타일_vs_클래스.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="15-5" /> 완료</label></div>
+  <p>10개의 <code>.item</code> 요소에 <code>color: red</code> 와 <code>font-weight: bold</code> 를 적용하세요. <code>&lt;style&gt;</code> 에 클래스를 만들어 <code>classList.add()</code> 로 적용하는 방법과, <code>style</code> 로 하나씩 넣는 방법 중 어느 쪽이 더 좋은지 이유를 주석으로 적어 보세요.</p>
+  <div class="folder">15_classList와_style/문제05_스타일_vs_클래스.html</div>
+</div>
+<div class="prob" data-key="15-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. classList.contains() 로 조건 나누기</b><span class="grow"></span>
+  <a class="open" href="15_classList와_style/문제06_classList_contains.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="15-6" /> 완료</label></div>
+  <p>버튼을 클릭했을 때, 버튼에 <code>&quot;active&quot;</code> 클래스가 있으면 <code>&quot;비활성화됨&quot;</code>, 없으면 <code>&quot;활성화됨&quot;</code> 을 콘솔에 출력하세요.</p>
+  <div class="folder">15_classList와_style/문제06_classList_contains.html</div>
+</div>
+</section>
+<section class="unit" id="u16">
+  <h2><span class="no">16</span>Node vs Element – childNodes · children · firstChild</h2>
+  <div class="folder">폴더: 16_Node_vs_Element/</div>
+  <div class="box"><h4>학습 목표</h4><ul><li>줄바꿈 · 공백도 텍스트 노드라는 것을 확인합니다.</li><li><code>nodeType</code>, <code>nodeName</code>, <code>nodeValue</code> 로 노드 종류를 구별합니다.</li><li>텍스트 노드를 걸러 요소만 다룹니다.</li></ul></div>
+  
+<div class="prob" data-key="16-1">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 1. childNodes 와 children 의 길이 비교</b><span class="grow"></span>
+  <a class="open" href="16_Node_vs_Element/문제01_길이_비교.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="16-1" /> 완료</label></div>
+  <p><code>menu.childNodes.length</code> 와 <code>menu.children.length</code> 는 각각 얼마일까요? 먼저 예측해 주석에 적고, 실행해서 확인하세요.</p>
+  <div class="folder">16_Node_vs_Element/문제01_길이_비교.html</div>
+</div>
+<div class="prob" data-key="16-2">
+  <div class="head"><span class="lv lv1">초급</span><b>문제 2. firstChild vs firstElementChild</b><span class="grow"></span>
+  <a class="open" href="16_Node_vs_Element/문제02_firstChild_비교.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="16-2" /> 완료</label></div>
+  <p>두 문장의 차이를 설명하고, 출력 결과를 예측한 뒤 실행해서 확인하세요.</p><p><code>console.log(menu.firstChild);</code> / <code>console.log(menu.firstElementChild);</code></p>
+  <div class="folder">16_Node_vs_Element/문제02_firstChild_비교.html</div>
+</div>
+<div class="prob" data-key="16-3">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 3. nodeType 으로 구조 분석</b><span class="grow"></span>
+  <a class="open" href="16_Node_vs_Element/문제03_nodeType_분석.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="16-3" /> 완료</label></div>
+  <p>아래 코드를 실행하면 어떤 숫자들이 나올까요? 그 숫자가 무엇을 뜻하는지 주석으로 적어 보세요.</p>
+  <div class="folder">16_Node_vs_Element/문제03_nodeType_분석.html</div>
+</div>
+<div class="prob" data-key="16-4">
+  <div class="head"><span class="lv lv2">중급</span><b>문제 4. 텍스트 노드를 건너뛰고 클래스 추가</b><span class="grow"></span>
+  <a class="open" href="16_Node_vs_Element/문제04_텍스트_건너뛰기.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="16-4" /> 완료</label></div>
+  <p>아래 코드는 오류가 납니다. 먼저 실행해 Console 의 오류를 확인한 뒤, 오류 없이 모든 <code>&lt;li&gt;</code> 에만 <code>&quot;highlight&quot;</code> 클래스가 붙도록 고치세요.</p>
+  <div class="folder">16_Node_vs_Element/문제04_텍스트_건너뛰기.html</div>
+</div>
+<div class="prob" data-key="16-5">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 5. nodeName · nodeValue 활용</b><span class="grow"></span>
+  <a class="open" href="16_Node_vs_Element/문제05_nodeName_nodeValue.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="16-5" /> 완료</label></div>
+  <p><code>menu.firstChild</code> 는 텍스트 노드입니다. 아래 두 출력 결과를 예측해 주석에 적고, 실행해서 확인하세요.</p><p><code>console.log(first.nodeName);</code> / <code>console.log(first.nodeValue);</code></p>
+  <div class="folder">16_Node_vs_Element/문제05_nodeName_nodeValue.html</div>
+</div>
+<div class="prob" data-key="16-6">
+  <div class="head"><span class="lv lv3">고급</span><b>문제 6. 요소 노드만 골라 출력하기</b><span class="grow"></span>
+  <a class="open" href="16_Node_vs_Element/문제06_요소만_필터링.html" target="_blank">파일 열기</a>
+  <label class="done"><input type="checkbox" data-key="16-6" /> 완료</label></div>
+  <p><code>ul#menu</code> 의 <code>childNodes</code> 중 텍스트 노드가 아닌 것(요소)만 골라 <code>console.log()</code> 하세요.</p>
+  <div class="folder">16_Node_vs_Element/문제06_요소만_필터링.html</div>
+</div>
+</section>
+<footer>DOM 실습 세트 · 16개 단원 94문제</footer>
+</main></div>
+<script>
+(function () {
+  var KEY = "dom-practice-set-v1", state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+  var boxes = document.querySelectorAll("input[data-key]");
+  function paint() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.checked = !!state[b.dataset.key];
+      b.closest(".prob").classList.toggle("is-done", b.checked);
+      if (b.checked) done++;
+    });
+    document.getElementById("cnt").textContent = done;
+    document.getElementById("bar").style.width = (done / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("change", function () {
+      state[b.dataset.key] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body></html>

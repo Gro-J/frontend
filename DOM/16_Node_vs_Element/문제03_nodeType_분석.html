@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>16-3 nodeType 으로 구조 분석</title>
+    <!--
+      [16] Node vs Element – childNodes · children · firstChild · 문제 3 (중급)
+      nodeType 으로 구조 분석
+
+      아래 코드를 실행하면 어떤 숫자들이 나올까요? 그 숫자가 무엇을 뜻하는지 주석으로 적어 보세요.
+
+      브라우저로 열고 F12 → Console 탭에서 결과를 확인합니다.
+    -->
+  </head>
+  <body>
+    <ul id="menu">
+      <li>Home</li>
+      <li>About</li>
+    </ul>
+
+    <script>
+      const menu = document.getElementById("menu");
+
+      for (const node of menu.childNodes) {
+        console.log(node.nodeType);
+      }
+
+      // 답(숫자의 뜻):
+      // 
+    </script>
+  </body>
+</html>
