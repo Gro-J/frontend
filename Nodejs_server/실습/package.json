@@ -1,0 +1,17 @@
+{
+  "name": "nodejs-server-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js 서버 실습 (http · Express · 게시판 API)",
+  "scripts": {
+    "bench": "node 05_blocking_benchmark.mjs",
+    "board": "node 10_board_project/server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
