@@ -1,0 +1,10 @@
+.shell { max-width: 860px; margin: 0 auto; padding: 16px; font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.6; }
+.shell > .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #2f66b0; }
+.shell > .bar select, .shell > .bar button { font: inherit; padding: 4px 10px; }
+.shell > .bar code { color: #5a606b; }
+.stage { min-height: 160px; margin: 16px 0; padding: 16px; border: 1px solid #dcdfe4; border-radius: 8px; }
+.result { padding: 12px 16px; border-radius: 8px; background: #f6f7f8; }
+.result ul { margin: 6px 0 0; padding-left: 20px; }
+.result .ok { color: #17396b; }
+.result .no { color: #6440a0; font-weight: bold; }
+.err { color: #6440a0; font-weight: bold; }

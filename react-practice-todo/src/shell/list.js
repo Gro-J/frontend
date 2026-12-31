@@ -1,0 +1,16 @@
+export const list = [
+  { id: 'P1_Jsx', dir: 'practice01', title: '1-1 JSX' },
+  { id: 'P2_Component', dir: 'practice01', title: '1-2 컴포넌트' },
+  { id: 'P3_Props', dir: 'practice01', title: '1-3 props' },
+  { id: 'P4_Event', dir: 'practice01', title: '1-4 이벤트' },
+  { id: 'P5_State', dir: 'practice01', title: '1-5 state' },
+  { id: 'P6_Conditional', dir: 'practice01', title: '1-6 조건부 화면' },
+  { id: 'P7_Form', dir: 'practice01', title: '1-7 폼' },
+  { id: 'P8_Immutable', dir: 'practice01', title: '1-8 불변성' },
+  { id: 'R1_Routes', dir: 'practice02', title: '2-1 Routes' },
+  { id: 'R2_NavLink', dir: 'practice02', title: '2-2 NavLink' },
+  { id: 'R3_NotFound', dir: 'practice02', title: '2-3 없는 주소' },
+  { id: 'R4_Outlet', dir: 'practice02', title: '2-4 Outlet' },
+  { id: 'R5_Params', dir: 'practice02', title: '2-5 useParams' },
+  { id: 'R6_Search', dir: 'practice02', title: '2-6 쿼리스트링' },
+];
