@@ -10,7 +10,14 @@ function App() {
   // TODO 1: mode가 'front'이면 <Front />만 contents에 넣으세요.
   // TODO 2: mode가 'back'이면 <Back />만 contents에 넣으세요.
   // TODO 3: 그 밖에는 <Front />와 <Back />을 모두 넣으세요. (Fragment로 묶기)
-  let contents = null;
+  let contents;
+  if (mode === 'front') {
+     contents = <Front/>
+  } else if(mode === 'back') {
+    contents = <Back/>
+  } else {
+    contents = <><Front /><Back /></>
+  }
 
   return (<>
     <h2>기술 목록 ({mode})</h2>
